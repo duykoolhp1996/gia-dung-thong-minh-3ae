@@ -1551,8 +1551,9 @@
         }
         const statusBadge = `<span class="badge ${statusClass}">${statusText}</span>`;
 
-        const partnerPrice = landedWithVat * 1.30;
-        const partnerProfit = partnerPrice - landedWithVat;
+        const partnerPrice = Math.ceil(((landedExVat / 0.70) * 1.08) / 1000) * 1000;
+        const partnerNetRev = partnerPrice / 1.08;
+        const partnerProfit = partnerNetRev - landedExVat;
         window.latestSkuData[sku.code] = {
           fobRmbOrig: sku.fobRmb,
           fobVnd,
@@ -1745,12 +1746,12 @@
         `Giá vốn chưa VAT: <strong>${fmtVND(data.landedExVat)}</strong><br>` +
         `Thuế NK: <strong>${data.hasFormE ? "0% (Form E)" : "20% (Ko Form E)"}</strong> + VAT 8% + Hợp quy`;
 
-      // 1b. Giá bán cho Đối tác (= Giá về kho + 30%)
+      // 1b. Giá bán cho Đối tác (Biên lãi gộp 30% DT)
       document.getElementById("lbPartnerPrice").textContent = fmtVND(data.partnerPrice);
       document.getElementById("lbPartnerDetail").innerHTML =
-        `Công thức: <strong>Giá về kho + 30%</strong><br>` +
+        `Công thức: <strong>Biên lãi gộp 30% DT (+8% VAT)</strong><br>` +
         `Lãi gộp bán đối tác: <strong style="color:#047857">+${fmtVND(data.partnerProfit)}/cái</strong><br>` +
-        `Thấp hơn giá bán lẻ đề xuất: <strong>${fmtVND(data.targetPrice - data.partnerPrice)}</strong>`;
+        `Thấp hơn giá bán lẻ trực tiếp: <strong>${fmtVND(data.retailPrice - data.partnerPrice)}</strong>`;
 
       // 2. Giá Bán lẻ & Giá TMĐT (+10%)
       document.getElementById("lbPrice").textContent = fmtVND(data.targetPrice);
@@ -2094,7 +2095,7 @@
                   <tr><td>Dự phòng hàng lỗi / bảo hành (4%)</td><td>${fmtVND(defectReserve)}</td></tr>
                   <tr><td>Thuế VAT khâu NK (8% trên CIF+NK)</td><td>${fmtVND(vatImport)}</td></tr>
                   <tr><td><strong>Tổng Giá Về Kho (Landed + VAT)</strong></td><td style="color:var(--primary)">${fmtVND(landedWithVat)}</td></tr>
-                  <tr><td><strong>Giá Bán Cho Đối Tác (= Về kho + 30%)</strong></td><td style="color:#047857">${fmtVND(landedWithVat * 1.30)}</td></tr>
+                  <tr><td><strong>Giá Bán Cho Đối Tác (Lãi gộp 30% DT)</strong></td><td style="color:#047857">${fmtVND(Math.ceil(((landedExVat / 0.70) * 1.08) / 1000) * 1000)}</td></tr>
                 </table>
               </div>
 
