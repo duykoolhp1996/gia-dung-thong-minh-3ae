@@ -410,8 +410,8 @@
         const vatImport = Math.round(costExVat * 0.08);
         const costWithVat = costExVat + vatImport;
 
-        // Giá gửi COD đối tác = Giá về kho (+VAT) + 30% (làm tròn nghìn đồng)
-        const codPrice = Math.round((costWithVat * 1.30) / 1000) * 1000;
+        // Giá gửi COD đối tác đạt Biên lãi gộp 30% trên Doanh thu thuần (chưa VAT), sau đó cộng 8% VAT bán ra
+        const codPrice = Math.ceil(((costExVat / 0.70) * 1.08) / 1000) * 1000;
         const vatOut = Math.round(codPrice - (codPrice / 1.08));
         const netRev = codPrice - vatOut;
         const grossProfit = netRev - costExVat;
@@ -484,7 +484,7 @@
               <div class="kpi-box green">
                 <div class="kpi-lbl">Giá gửi COD đối tác (Đã gồm VAT)</div>
                 <div class="kpi-val">${fmt(codPrice)} / sp</div>
-                <div class="kpi-note"><strong>Ghi chú:</strong> = Giá về kho + 30% (Đã gồm VAT 8% + Cước VC về kho)</div>
+                <div class="kpi-note"><strong>Ghi chú:</strong> Biên lãi gộp 30% DT (Đã gồm VAT 8% + Cước VC về kho)</div>
               </div>
               <div class="kpi-box amber">
                 <div class="kpi-lbl">Giá bán lẻ &amp; TMĐT (+10%)</div>
@@ -548,7 +548,7 @@
               </tbody>
             </table>
 
-            <div class="sec-title green">2. Bảng giá gửi COD đối tác &amp; VAT bán (Tính theo đơn giá 1 sản phẩm — Giá về kho + 30%)</div>
+            <div class="sec-title green">2. Bảng giá gửi COD đối tác &amp; VAT bán (Tính theo đơn giá 1 sản phẩm — Lãi gộp 30% DT)</div>
             <table>
               <thead class="green-head">
                 <tr>
@@ -566,7 +566,7 @@
                     <div class="item-sub">Đã gồm cước vận chuyển trọn gói về kho 3AE (tạm tính 2.000 USD/lô)</div>
                   </td>
                   <td class="tr"><strong>${fmt(codPrice)}</strong></td>
-                  <td><strong>Giá giao đối tác trọn gói (≈ Về kho + 30%)</strong></td>
+                  <td><strong>Giá giao đối tác trọn gói (Lãi gộp 30% DT)</strong></td>
                 </tr>
                 <tr>
                   <td class="tc"><strong>2</strong></td>
