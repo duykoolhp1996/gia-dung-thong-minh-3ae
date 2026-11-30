@@ -347,9 +347,9 @@
     const EXCHANGE_RMB = 3933;
     const EXCHANGE_USD = 25990;
     const TOTAL_LOT_QTY = 2303;
-    const SHIPPING_TOTAL_USD = 2000; // Tạm tính 2.000 USD cho cả lô 2.303 sp
-    const SHIPPING_TOTAL_VND = SHIPPING_TOTAL_USD * EXCHANGE_USD; // 51.980.000 đ
-    const SHIPPING_PER_UNIT = Math.round(SHIPPING_TOTAL_VND / TOTAL_LOT_QTY); // 22.571 đ/sp
+    const SHIPPING_TOTAL_USD = 7900; // Honglin: 2 cont 40 (3.950 USD x 2)
+    const SHIPPING_TOTAL_VND = SHIPPING_TOTAL_USD * EXCHANGE_USD; // 205.321.000 đ
+    const SHIPPING_PER_UNIT = Math.round(SHIPPING_TOTAL_VND / TOTAL_LOT_QTY); // 89.154 đ/sp
     const CBM_PER_UNIT = 0.05412;
     const B2C_PRICE = 999000;
 
@@ -477,9 +477,9 @@
                 <div class="kpi-note">${fmt(fobVnd)} / sp (× ${EXCHANGE_RMB.toLocaleString("vi-VN")} đ)</div>
               </div>
               <div class="kpi-box">
-                <div class="kpi-lbl">Cước VC tạm tính (2.000 USD)</div>
+                <div class="kpi-lbl">Cước VC Honglin (2 cont 40)</div>
                 <div class="kpi-val">${fmt(SHIPPING_PER_UNIT)} / sp</div>
-                <div class="kpi-note">Phân bổ ~${allocUsd} USD (${fmt(totalShip)}/lô ${p.qty} sp)</div>
+                <div class="kpi-note">2 × 3.950 USD = 7.900 USD (~${allocUsd} USD / ${fmt(totalShip)} cho mã này)</div>
               </div>
               <div class="kpi-box green">
                 <div class="kpi-lbl">Giá gửi COD đối tác (Đã gồm VAT)</div>
@@ -518,12 +518,12 @@
                 <tr>
                   <td class="tc"><strong>2</strong></td>
                   <td>
-                    <div class="item-main">Chi phí vận chuyển tạm tính (2.000 USD / lô 2.303 sp)</div>
-                    <div class="item-sub">Cước vận chuyển quốc tế Ningbo → Cảng VN &amp; trung chuyển về kho 3AE</div>
+                    <div class="item-main">Chi phí vận chuyển Honglin (2 cont 40 = 7.900 USD)</div>
+                    <div class="item-sub">POL: Ningbo → POD: Hồ Chí Minh (2 × 3.950 USD/cont 40 — 70 khối/cont)</div>
                   </td>
                   <td class="tr"><strong>${fmt(SHIPPING_PER_UNIT)}</strong></td>
                   <td class="tr"><strong>${fmt(totalShip)}</strong></td>
-                  <td>2.000 USD × ${EXCHANGE_USD.toLocaleString("vi-VN")} đ ÷ 2.303 sp (~${allocUsd} USD cho mã này)</td>
+                  <td>7.900 USD × ${EXCHANGE_USD.toLocaleString("vi-VN")} đ ÷ 2.303 sp (~${allocUsd} USD cho mã này)</td>
                 </tr>
                 <tr>
                   <td class="tc"><strong>3</strong></td>
@@ -563,7 +563,7 @@
                   <td class="tc"><strong>1</strong></td>
                   <td>
                     <div class="item-main">Giá gửi COD đối tác (ĐÃ GỒM 8% VAT)</div>
-                    <div class="item-sub">Đã gồm cước vận chuyển trọn gói về kho 3AE (tạm tính 2.000 USD/lô)</div>
+                    <div class="item-sub">Đã gồm cước vận chuyển Honglin Ningbo → HCM (2 cont 40 = 7.900 USD)</div>
                   </td>
                   <td class="tr"><strong>${fmt(codPrice)}</strong></td>
                   <td><strong>Giá giao đối tác trọn gói (Lãi gộp 30% DT)</strong></td>

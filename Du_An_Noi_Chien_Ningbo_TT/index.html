@@ -1408,11 +1408,7 @@
       tiktok: { name: "TikTok Shop Thường", feePct: 0.17, fixedFee: 6000 }
     };
 
-    const LOGISTICS_PER_CBM = 353000; // 2x40HC FCL (~44tr / 124.65 CBM)
-    const WAREHOUSE_PER_CBM = 225000;
-    const FREIGHT_CIF_PER_CBM = 100280; // Ocean freight ~12.5tr / 124.65 CBM
-    const QCVN_AND_LABEL_PER_UNIT = 19540 + 3000; // 45tr hợp quy nhóm 1700W / 2.303 cái + 3k tem CR/nhãn phụ
-    const DEFECT_RESERVE_PCT = 0.04;
+    const SHIPPING_HONGLIN_PER_UNIT = Math.round((7900 * 25990) / 2303); // 89.154 đ/sp (2 cont 40 = 7.900 USD)
     const TAX_ECOM_PCT = 0.015; // 1% VAT + 0.5% PIT
     const RETURN_LOSS_PCT = 0.025; // 2.5%
 
@@ -1459,18 +1455,16 @@
 
     function calcLandedWithVat(sku, discountPct, hasFormE, rate) {
       const fobVnd = sku.fobRmb * (1 - discountPct / 100) * rate;
-      const cifVnd = fobVnd + sku.cbmPerUnit * FREIGHT_CIF_PER_CBM;
+      const cifVnd = fobVnd + SHIPPING_HONGLIN_PER_UNIT;
       const importDutyRate = hasFormE ? 0 : 0.20;
       const importDuty = cifVnd * importDutyRate;
-      const vatImport = (cifVnd + importDuty) * 0.08;
-      const logAndWh = sku.cbmPerUnit * (LOGISTICS_PER_CBM + WAREHOUSE_PER_CBM);
-      const baseExVat = fobVnd + importDuty + logAndWh + QCVN_AND_LABEL_PER_UNIT;
-      const withDefectExVat = baseExVat * (1 + DEFECT_RESERVE_PCT);
+      const landedExVat = fobVnd + importDuty + SHIPPING_HONGLIN_PER_UNIT;
+      const vatImport = Math.round(landedExVat * 0.08);
       return {
         fobVnd,
         vatImport,
-        landedExVat: withDefectExVat,
-        landedWithVat: withDefectExVat + vatImport
+        landedExVat,
+        landedWithVat: landedExVat + vatImport
       };
     }
 
@@ -2021,13 +2015,10 @@
         const fobVndOrig = sku.fobRmb * rate;
         const fobRmbDisc = sku.fobRmb * (1 - discountPct / 100);
         const fobVnd = fobRmbDisc * rate;
-        const cifVnd = fobVnd + sku.cbmPerUnit * FREIGHT_CIF_PER_CBM;
+        const cifVnd = fobVnd + SHIPPING_HONGLIN_PER_UNIT;
         const importDuty = hasFormE ? 0 : cifVnd * 0.20;
-        const vatImport = (cifVnd + importDuty) * 0.08;
-        const logAndWh = sku.cbmPerUnit * (LOGISTICS_PER_CBM + WAREHOUSE_PER_CBM);
-        const baseExVat = fobVnd + importDuty + logAndWh + QCVN_AND_LABEL_PER_UNIT;
-        const defectReserve = baseExVat * DEFECT_RESERVE_PCT;
-        const landedExVat = baseExVat + defectReserve;
+        const landedExVat = fobVnd + importDuty + SHIPPING_HONGLIN_PER_UNIT;
+        const vatImport = Math.round(landedExVat * 0.08);
         const landedWithVat = landedExVat + vatImport;
 
         const calcChannel = (platKey) => {
@@ -2090,9 +2081,7 @@
                 <table class="kv-table">
                   <tr><td>Giá FOB bảng gốc (${sku.fobRmb} RMB)</td><td>${fmtVND(fobVndOrig)}</td></tr>
                   <tr><td>Thuế Nhập khẩu (${hasFormE ? "0% Form E" : "20% MFN"})</td><td>${fmtVND(importDuty)}</td></tr>
-                  <tr><td>Cước 2×40HC + Local + Lưu kho 1,5 tháng</td><td>${fmtVND(logAndWh)}</td></tr>
-                  <tr><td>Hợp quy QCVN 4/9 + Tem CR + Nhãn phụ</td><td>${fmtVND(QCVN_AND_LABEL_PER_UNIT)}</td></tr>
-                  <tr><td>Dự phòng hàng lỗi / bảo hành (4%)</td><td>${fmtVND(defectReserve)}</td></tr>
+                  <tr><td>Cước VC Honglin (2 cont 40 = 7.900 USD)</td><td>${fmtVND(SHIPPING_HONGLIN_PER_UNIT)}</td></tr>
                   <tr><td>Thuế VAT khâu NK (8% trên CIF+NK)</td><td>${fmtVND(vatImport)}</td></tr>
                   <tr><td><strong>Tổng Giá Về Kho (Landed + VAT)</strong></td><td style="color:var(--primary)">${fmtVND(landedWithVat)}</td></tr>
                   <tr><td><strong>Giá Bán Cho Đối Tác (Lãi gộp 30% DT)</strong></td><td style="color:#047857">${fmtVND(Math.ceil(((landedExVat / 0.70) * 1.08) / 1000) * 1000)}</td></tr>
