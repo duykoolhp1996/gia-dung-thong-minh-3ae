@@ -346,10 +346,10 @@
   <script>
     const EXCHANGE_RMB = 3933;
     const EXCHANGE_USD = 25990;
-    const TOTAL_LOT_QTY = 2303;
-    const SHIPPING_TOTAL_USD = 7900; // Honglin: 2 cont 40 (3.950 USD x 2)
-    const SHIPPING_TOTAL_VND = SHIPPING_TOTAL_USD * EXCHANGE_USD; // 205.321.000 đ
-    const SHIPPING_PER_UNIT = Math.round(SHIPPING_TOTAL_VND / TOTAL_LOT_QTY); // 89.154 đ/sp
+    const TOTAL_LOT_QTY = 1240;
+    const SHIPPING_TOTAL_USD = 3950; // Honglin: 1 cont 40 (3.950 USD)
+    const SHIPPING_TOTAL_VND = SHIPPING_TOTAL_USD * EXCHANGE_USD; // 102.660.500 đ
+    const SHIPPING_PER_UNIT = Math.round(SHIPPING_TOTAL_VND / TOTAL_LOT_QTY); // 82.791 đ/sp
     const CBM_PER_UNIT = 0.05412;
     const B2C_PRICE = 999000;
 
@@ -359,7 +359,7 @@
         title: "Nồi chiên không dầu 6.5L LED Cảm ứng — Ningbo TT 503A",
         shortSpec: "6.5L • 1700W • Bảng LED cảm ứng, thân Inox",
         img: "images/503A.png",
-        qty: 890,
+        qty: 480,
         fobRmb: 126,
         b2cPrice: 1500000,
         nwGw: "5.6 / 6.6 kg",
@@ -373,7 +373,7 @@
         title: "Nồi chiên không dầu 6.5L LED Cảm ứng — Ningbo TT 503A-D",
         shortSpec: "6.5L • 1700W • Bảng LED cảm ứng, thân Inox",
         img: "images/503A-D.png",
-        qty: 850,
+        qty: 460,
         fobRmb: 139,
         b2cPrice: 1600000,
         nwGw: "6.2 / 7.2 kg",
@@ -387,7 +387,7 @@
         title: "Nồi chiên không dầu 8.0L Cửa sổ kính — Ningbo TT 850AST",
         shortSpec: "8.0L • 1700W • LED cảm ứng + Cửa sổ kính quan sát",
         img: "images/850AST.png",
-        qty: 563,
+        qty: 300,
         fobRmb: 145,
         b2cPrice: 1600000,
         nwGw: "5.5 / 6.5 kg",
@@ -403,8 +403,16 @@
     }
 
     function renderSheets() {
+      const onlySku = new URLSearchParams(window.location.search).get("only");
+      if (onlySku) {
+        const tb = document.querySelector(".toolbar");
+        if (tb) tb.style.display = "none";
+        document.body.style.padding = "12px";
+        document.body.style.background = "#ffffff";
+      }
+      const list = onlySku ? PRODUCTS.filter(p => p.code === onlySku) : PRODUCTS;
       const container = document.getElementById("sheetsContainer");
-      container.innerHTML = PRODUCTS.map(p => {
+      container.innerHTML = list.map(p => {
         const fobVnd = p.fobRmb * EXCHANGE_RMB;
         const costExVat = fobVnd + SHIPPING_PER_UNIT;
         const vatImport = Math.round(costExVat * 0.08);
@@ -477,9 +485,9 @@
                 <div class="kpi-note">${fmt(fobVnd)} / sp (× ${EXCHANGE_RMB.toLocaleString("vi-VN")} đ)</div>
               </div>
               <div class="kpi-box">
-                <div class="kpi-lbl">Cước VC Honglin (2 cont 40)</div>
+                <div class="kpi-lbl">Cước VC Honglin (1 cont 40)</div>
                 <div class="kpi-val">${fmt(SHIPPING_PER_UNIT)} / sp</div>
-                <div class="kpi-note">2 × 3.950 USD = 7.900 USD (~${allocUsd} USD / ${fmt(totalShip)} cho mã này)</div>
+                <div class="kpi-note">1 × 3.950 USD = 3.950 USD (~${allocUsd} USD / ${fmt(totalShip)} cho mã này)</div>
               </div>
               <div class="kpi-box green">
                 <div class="kpi-lbl">Giá gửi COD đối tác (Đã gồm VAT)</div>
@@ -518,12 +526,12 @@
                 <tr>
                   <td class="tc"><strong>2</strong></td>
                   <td>
-                    <div class="item-main">Chi phí vận chuyển Honglin (2 cont 40 = 7.900 USD)</div>
-                    <div class="item-sub">POL: Ningbo → POD: Hồ Chí Minh (2 × 3.950 USD/cont 40 — 70 khối/cont)</div>
+                    <div class="item-main">Chi phí vận chuyển Honglin (1 cont 40 = 3.950 USD)</div>
+                    <div class="item-sub">POL: Ningbo → POD: Hồ Chí Minh (1 × 3.950 USD/cont 40 — 70 khối)</div>
                   </td>
                   <td class="tr"><strong>${fmt(SHIPPING_PER_UNIT)}</strong></td>
                   <td class="tr"><strong>${fmt(totalShip)}</strong></td>
-                  <td>7.900 USD × ${EXCHANGE_USD.toLocaleString("vi-VN")} đ ÷ 2.303 sp (~${allocUsd} USD cho mã này)</td>
+                  <td>3.950 USD × ${EXCHANGE_USD.toLocaleString("vi-VN")} đ ÷ 1.240 sp (~${allocUsd} USD cho mã này)</td>
                 </tr>
                 <tr>
                   <td class="tc"><strong>3</strong></td>
@@ -563,7 +571,7 @@
                   <td class="tc"><strong>1</strong></td>
                   <td>
                     <div class="item-main">Giá gửi COD đối tác (ĐÃ GỒM 8% VAT)</div>
-                    <div class="item-sub">Đã gồm cước vận chuyển Honglin Ningbo → HCM (2 cont 40 = 7.900 USD)</div>
+                    <div class="item-sub">Đã gồm cước vận chuyển Honglin Ningbo → HCM (1 cont 40 = 3.950 USD)</div>
                   </td>
                   <td class="tr"><strong>${fmt(codPrice)}</strong></td>
                   <td><strong>Giá giao đối tác trọn gói (Lãi gộp 30% DT)</strong></td>
