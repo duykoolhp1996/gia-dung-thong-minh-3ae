@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Research Hub — Sạc Dự Phòng 3AE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect width='28' height='28' rx='6' fill='%230F172A'/%3E%3Cpath d='M4 11.5L14 4L24 11.5' stroke='%23FCD10C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='6.5' y='11.5' width='15' height='12.5' rx='3' fill='%23FCD10C'/%3E%3Cpath d='M14.8 14L11.8 18.2H14.3L13.2 21.5L16.4 17.2H13.9L14.8 14Z' fill='%230F172A'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand" aria-label="3AE Product Research Hub">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <path d="M4 11.5L14 4L24 11.5" stroke="#FCD10C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20.5 6.2V9" stroke="#FCD10C" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="6.5" y="11.5" width="15" height="12.5" rx="3" fill="#FCD10C"/>
+              <path d="M14.8 14L11.8 18.2H14.3L13.2 21.5L16.4 17.2H13.9L14.8 14Z" fill="#0F172A"/>
+            </svg>
+          </span>
+          <span class="brand-title">3AE Product Research</span>
+        </a>
+        <a href="../landing_page_sac_du_phong/index.html" class="guide-link" title="Mở Cẩm nang Chọn Sạc dự phòng A–H">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Cẩm nang A–H</span>
+        </a>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnExportCsv" class="btn btn-ghost-dark" title="Xuất Excel CSV (UTF-8)">CSV</button>
+        <button type="button" id="btnExportJson" class="btn btn-ghost-dark" title="Sao lưu JSON">JSON</button>
+        <label class="btn btn-ghost-dark file-btn" title="Khôi phục từ file JSON">
+          <span>Import</span>
+          <input type="file" id="inputImportJson" accept=".json,application/json" hidden />
+        </label>
+        <button type="button" id="btnResetSeed" class="btn btn-ghost-dark" title="Khôi phục dữ liệu gốc">Reset</button>
+        <button type="button" id="btnOpenAddModal" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>Thêm sản phẩm</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Executive KPI & Pipeline Hero -->
+    <section class="hero" aria-label="Tổng quan nghiên cứu sản phẩm">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="hero-kicker">
+              <span class="dot"></span>
+              <span>3AE SOURCING &amp; R&amp;D</span>
+              <span class="sep">/</span>
+              <span id="heroMetaInfo">Shenzhen Baolifeng · REMAX · QA A–H</span>
+            </div>
+            <h1 class="hero-title">Chọn &amp; Research Sạc Dự Phòng</h1>
+          </div>
+
+          <div class="fx-pill" title="Tỷ giá quy đổi mặc định">
+            <span>USD/VNĐ</span>
+            <strong id="heroFxDisplay">25.500 ₫</strong>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card">
+            <span class="kpi-label">Tổng SKU</span>
+            <strong class="kpi-value" id="kpiTotalSkus">0</strong>
+          </div>
+          <button type="button" class="kpi-card kpi-card--interactive" id="kpiShortlistBtn" aria-pressed="false">
+            <span class="kpi-label">Shortlist ★</span>
+            <strong class="kpi-value kpi-value--yellow" id="kpiShortlisted">0</strong>
+          </button>
+          <div class="kpi-card">
+            <span class="kpi-label">Giá vốn TB (<span id="kpiMoqLabel">500</span> pcs)</span>
+            <strong class="kpi-value" id="kpiAvgLanded">—</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Điểm QA TB</span>
+            <strong class="kpi-value kpi-value--green" id="kpiAvgQa">0%</strong>
+          </div>
+        </div>
+
+        <div class="pipeline-strip" id="pipelineStrip" role="group" aria-label="Lọc theo trạng thái Research"></div>
+      </div>
+    </section>
+
+    <!-- Smart Filter, Search & MOQ Tier Bar -->
+    <section class="toolbar-wrap" aria-label="Bộ lọc và hiển thị">
+      <div class="container toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Tìm mã model, NCC, tính năng, 22.5W, MagSafe..." aria-label="Tìm kiếm sản phẩm" autocomplete="off" />
+            <button type="button" id="searchClear" class="search-clear" aria-label="Xóa tìm kiếm" hidden>&times;</button>
+          </div>
+
+          <div class="moq-group" role="group" aria-label="Chọn bậc số lượng MOQ">
+            <span class="moq-label">MOQ:</span>
+            <button type="button" class="moq-btn" data-moq="100" aria-pressed="false">100</button>
+            <button type="button" class="moq-btn is-active" data-moq="500" aria-pressed="true">500</button>
+            <button type="button" class="moq-btn" data-moq="1000" aria-pressed="false">1000</button>
+            <button type="button" class="moq-btn" data-moq="3000" aria-pressed="false">3000</button>
+          </div>
+
+          <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" id="btnViewCard" class="view-btn is-active" aria-pressed="true" title="Dạng thẻ">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+              <span>Thẻ</span>
+            </button>
+            <button type="button" id="btnViewTable" class="view-btn" aria-pressed="false" title="Dạng bảng gọn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+              </svg>
+              <span>Bảng</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-row toolbar-filters">
+          <select id="filterSupplier" class="select-ctrl" aria-label="Lọc nhà cung cấp"></select>
+          <select id="filterSegment" class="select-ctrl" aria-label="Lọc phân khúc"></select>
+          <select id="filterCapacity" class="select-ctrl" aria-label="Lọc dung lượng">
+            <option value="all">Dung lượng: Tất cả</option>
+            <option value="5000">5.000 mAh</option>
+            <option value="10000">10.000 mAh</option>
+            <option value="20000">20.000 mAh</option>
+            <option value="other">Khác</option>
+          </select>
+          <select id="sortSelect" class="select-ctrl" aria-label="Sắp xếp">
+            <option value="default">Sắp xếp: Mặc định</option>
+            <option value="price-asc">Giá thấp → cao</option>
+            <option value="price-desc">Giá cao → thấp</option>
+            <option value="qa-desc">Điểm QA cao → thấp</option>
+            <option value="margin-desc">Biên lợi nhuận cao → thấp</option>
+          </select>
+
+          <div class="quick-toggles">
+            <button type="button" id="toggleShortlist" class="chip-toggle" aria-pressed="false">★ Shortlist</button>
+            <button type="button" id="toggleCcc" class="chip-toggle" aria-pressed="false">CCC / 3C</button>
+            <button type="button" id="toggleNtc" class="chip-toggle" aria-pressed="false">NTC</button>
+            <button type="button" id="toggleWarning" class="chip-toggle" aria-pressed="false">⚠ Cảnh báo</button>
+          </div>
+
+          <div class="result-meta">
+            <span id="resultCount">0 / 0 SKU</span>
+            <button type="button" id="btnClearFilters" class="link-reset" hidden>Xóa lọc</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Product Workspace -->
+    <section class="container workspace" aria-label="Danh sách sản phẩm">
+      <div id="catalogContainer"></div>
+
+      <div id="emptyState" class="empty-state" role="status" hidden>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <h3>Không tìm thấy SKU phù hợp</h3>
+        <button type="button" id="btnEmptyReset" class="btn btn-dark">Hiển thị tất cả SKU</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Compare Bar -->
+  <div id="compareBar" class="compare-bar" role="region" aria-label="Thanh so sánh sản phẩm" hidden>
+    <div class="container compare-bar-inner">
+      <div class="compare-chips" id="compareChips"></div>
+      <div class="compare-actions">
+        <button type="button" id="btnClearCompare" class="btn btn-ghost-dark">Bỏ chọn</button>
+        <button type="button" id="btnOpenCompare" class="btn btn-primary" disabled>So sánh ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Research & QA Audit Drawer -->
+  <div id="drawerBackdrop" class="modal-backdrop" hidden>
+    <aside id="researchDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-badges" id="drawerBadges"></div>
+          <h2 id="drawerTitle" class="drawer-title"></h2>
+          <p id="drawerSubtitle" class="drawer-subtitle"></p>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" id="drawerStarBtn" class="icon-btn" aria-label="Đánh dấu Shortlist" aria-pressed="false">★</button>
+          <button type="button" id="drawerCloseBtn" class="icon-btn" aria-label="Đóng chi tiết">&times;</button>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="drawerBody"></div>
+
+      <div class="drawer-footer">
+        <span class="save-status" id="drawerSaveStatus">✓ Đã lưu tự động vào trình duyệt</span>
+        <div class="drawer-footer-actions">
+          <button type="button" id="drawerCompareBtn" class="btn btn-outline">So sánh</button>
+          <button type="button" id="drawerDoneBtn" class="btn btn-dark">Xong</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Side-by-Side Comparison Matrix Modal -->
+  <div id="compareBackdrop" class="modal-backdrop" hidden>
+    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+      <div class="modal-header">
+        <h2 id="compareModalTitle">So sánh SKU song song</h2>
+        <button type="button" id="compareCloseBtn" class="icon-btn" aria-label="Đóng bảng so sánh">&times;</button>
+      </div>
+      <div class="modal-body" id="compareMatrixBody"></div>
+    </div>
+  </div>
+
+  <!-- Add New Product Modal -->
+  <div id="addBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-header">
+        <h2 id="addModalTitle">Thêm sản phẩm Research mới</h2>
+        <button type="button" id="addCloseBtn" class="icon-btn" aria-label="Đóng form thêm sản phẩm">&times;</button>
+      </div>
+      <form id="addProductForm" class="modal-body form-grid">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Mã Model *</span>
+            <input type="text" name="model" required placeholder="VD: BLF-PB999 / ANKER-A123" />
+          </label>
+          <label class="field">
+            <span>Nhà cung cấp *</span>
+            <input type="text" name="supplier" required placeholder="VD: Shenzhen Baolifeng / REMAX" />
+          </label>
+        </div>
+
+        <div class="form-row-3">
+          <label class="field">
+            <span>Phân khúc</span>
+            <select name="segment">
+              <option value="22.5W + PD20W">22.5W + PD20W</option>
+              <option value="MagSafe 15W">MagSafe 15W</option>
+              <option value="35W">35W</option>
+              <option value="5V/2.1A">5V/2.1A</option>
+              <option value="Ngoài trời / Đèn">Ngoài trời / Đèn</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Dung lượng (mAh)</span>
+            <input type="number" name="capacityMah" value="10000" min="1000" step="1000" />
+          </label>
+          <label class="field">
+            <span>Công suất</span>
+            <input type="text" name="powerW" placeholder="VD: 22.5W + PD20W" value="22.5W + PD20W" />
+          </label>
+        </div>
+
+        <div class="form-row-4">
+          <label class="field">
+            <span>Giá 100 pcs ($)</span>
+            <input type="number" name="price100" step="0.01" min="0" placeholder="8.50" />
+          </label>
+          <label class="field">
+            <span>Giá 500 pcs ($)</span>
+            <input type="number" name="price500" step="0.01" min="0" placeholder="8.20" />
+          </label>
+          <label class="field">
+            <span>Giá 1000 pcs ($)</span>
+            <input type="number" name="price1000" step="0.01" min="0" placeholder="7.90" />
+          </label>
+          <label class="field">
+            <span>Giá 3000 pcs ($)</span>
+            <input type="number" name="price3000" step="0.01" min="0" placeholder="7.60" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Màu sắc (phân cách dấu phẩy)</span>
+            <input type="text" name="colors" placeholder="Đen, Trắng, Tím" value="Đen, Trắng" />
+          </label>
+          <div class="field">
+            <span>Chứng nhận &amp; NTC</span>
+            <div class="check-inline">
+              <label><input type="checkbox" name="certs" value="CCC" checked /> CCC</label>
+              <label><input type="checkbox" name="certs" value="CE" checked /> CE</label>
+              <label><input type="checkbox" name="certs" value="ROHS" checked /> ROHS</label>
+              <label><input type="checkbox" name="certs" value="FCC" /> FCC</label>
+              <label><input type="checkbox" name="hasNtc" value="1" /> NTC</label>
+            </div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Tính năng nổi bật</span>
+          <input type="text" name="features" placeholder="VD: Dây Type-C tích hợp, màn hình LED, vỏ ABS+PC V0..." />
+        </label>
+
+        <label class="field">
+          <span>Ghi chú / Link nguồn</span>
+          <textarea name="notes" rows="2" placeholder="Ghi chú báo giá, MOQ, màu sắc, link 1688..."></textarea>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" id="addCancelBtn" class="btn btn-outline">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu &amp; Thêm SKU</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./products_seed.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
