@@ -334,6 +334,37 @@
     });
   }
 
+  function openLightbox(src, caption) {
+    if (!src) return;
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxImg').alt = caption || 'Ảnh sản phẩm';
+    document.getElementById('lightboxCaption').textContent = caption || '';
+    document.getElementById('lightboxBackdrop').hidden = false;
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightboxBackdrop').hidden = true;
+    document.getElementById('lightboxImg').src = '';
+  }
+
+  function renderCardMedia(p) {
+    if (p.image) {
+      const cap = `${p.model} — ${p.variantLabel} (${p.supplier})`;
+      return `
+        <div class="sku-media" data-zoom-img="${esc(p.image)}" data-zoom-cap="${esc(cap)}" role="button" tabindex="0" aria-label="Phóng to ảnh ${esc(p.model)}">
+          <img src="${esc(p.image)}" alt="${esc(p.model)}" loading="lazy" />
+          <span class="sku-zoom-pill">🔍 Phóng to</span>
+        </div>
+      `;
+    }
+    return `
+      <div class="sku-media sku-media--empty" aria-label="Chưa có ảnh sản phẩm">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>${esc(p.supplier)} · Chưa có ảnh</span>
+      </div>
+    `;
+  }
+
   function renderCardView(products) {
     return `<div class="card-grid">${products.map(p => {
       const res = getResearch(p.id);
@@ -345,6 +376,7 @@
 
       return `
         <article class="sku-card ${isCompared ? 'sku-card--compared' : ''}" data-id="${esc(p.id)}">
+          ${renderCardMedia(p)}
           <div class="sku-head">
             <div>
               <div class="sku-model-row">
@@ -435,8 +467,15 @@
                   <td><button type="button" class="star-btn" data-star="${esc(p.id)}" aria-pressed="${res.shortlisted}" aria-label="Shortlist ${esc(p.model)}">★</button></td>
                   <td><input type="checkbox" data-compare="${esc(p.id)}" ${isCompared ? 'checked' : ''} aria-label="So sánh ${esc(p.model)}" /></td>
                   <td>
-                    <strong class="sku-model" data-open-drawer="${esc(p.id)}" role="button" tabindex="0">${esc(p.model)}</strong>
-                    <div class="sku-supplier">${esc(p.variantLabel)} ${p.warning ? '⚠' : ''}</div>
+                    <div class="table-model-cell">
+                      ${p.image
+                        ? `<img class="table-thumb" src="${esc(p.image)}" alt="${esc(p.model)}" loading="lazy" data-zoom-img="${esc(p.image)}" data-zoom-cap="${esc(p.model + ' — ' + p.variantLabel)}" />`
+                        : `<span class="table-thumb table-thumb--empty">N/A</span>`}
+                      <div>
+                        <strong class="sku-model" data-open-drawer="${esc(p.id)}" role="button" tabindex="0">${esc(p.model)}</strong>
+                        <div class="sku-supplier">${esc(p.variantLabel)} ${p.warning ? '⚠' : ''}</div>
+                      </div>
+                    </div>
                   </td>
                   <td>${esc(p.supplier)}<div class="sku-supplier">${esc(p.catalogBatch)}</div></td>
                   <td><span class="badge badge-seg">${esc(p.segment)}</span></td>
@@ -582,6 +621,12 @@
 
     const body = document.getElementById('drawerBody');
     body.innerHTML = `
+      ${p.image ? `
+        <div class="drawer-photo-card" data-zoom-img="${esc(p.image)}" data-zoom-cap="${esc(p.model + ' — ' + p.variantLabel + ' (' + p.supplier + ')')}" role="button" tabindex="0" aria-label="Phóng to ảnh ${esc(p.model)}">
+          <img src="${esc(p.image)}" alt="${esc(p.model)}" />
+          <span class="sku-zoom-pill">🔍 Nhấn để xem ảnh lớn</span>
+        </div>
+      ` : ''}
       ${p.warning ? `<div class="sku-warning" style="margin-bottom:1rem;"><strong>⚠ Cảnh báo nguồn hàng:</strong> ${esc(p.warning)}</div>` : ''}
 
       <div class="drawer-section">
@@ -782,7 +827,11 @@
           <thead>
             <tr>
               <th>Tiêu chí</th>
-              ${skus.map(p => `<td><strong>${esc(p.model)}</strong><div class="sku-supplier">${esc(p.supplier)} · ${esc(p.catalogBatch)}</div></td>`).join('')}
+              ${skus.map(p => `<td>
+                ${p.image ? `<img class="compare-thumb" src="${esc(p.image)}" alt="${esc(p.model)}" data-zoom-img="${esc(p.image)}" data-zoom-cap="${esc(p.model + ' — ' + p.variantLabel)}" />` : ''}
+                <strong>${esc(p.model)}</strong>
+                <div class="sku-supplier">${esc(p.supplier)} · ${esc(p.catalogBatch)}</div>
+              </td>`).join('')}
             </tr>
           </thead>
           <tbody>
@@ -1064,6 +1113,7 @@
         variantLabel: `${cap}mAh · ${powerW}`,
         supplier,
         catalogBatch: 'Tự thêm',
+        image: String(fd.get('image') || '').trim(),
         segment: String(fd.get('segment') || 'Khác'),
         capacityMah: cap,
         powerW,
@@ -1127,9 +1177,26 @@
       showToast('Đã khôi phục dữ liệu gốc');
     });
 
+    // Lightbox global delegation & close
+    document.addEventListener('click', e => {
+      const target = e.target.closest('[data-zoom-img]');
+      if (target) {
+        e.stopPropagation();
+        openLightbox(target.dataset.zoomImg, target.dataset.zoomCap || '');
+      }
+    });
+    document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'lightboxBackdrop') closeLightbox();
+    });
+
     // Global Escape key
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (!document.getElementById('lightboxBackdrop').hidden) {
+          closeLightbox();
+          return;
+        }
         closeDrawer();
         document.getElementById('compareBackdrop').hidden = true;
         document.getElementById('addBackdrop').hidden = true;
