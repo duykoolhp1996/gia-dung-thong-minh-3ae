@@ -327,7 +327,7 @@
   /* KPI Strip */
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     margin-bottom: 24px;
   }
@@ -1046,12 +1046,6 @@
         <div class="kpi-sub" id="kpi-safe-sub">
           Về kho (+VAT NK 8%): 3.396.651.304 đ + Dự trù: 94.386.777 đ
         </div>
-      </div>
-
-      <div class="kpi-card kpi-green">
-        <div class="kpi-label">Lãi gộp PKD (3 lô đầu + Quạt)</div>
-        <div class="kpi-value num" id="kpi-profit">+1.241.589.240 đ</div>
-        <div class="kpi-sub" id="kpi-profit-sub">3 lô đầu: +1.241.589.240 đ • Lô 4 mô phỏng bên dưới</div>
       </div>
     </section>
 
@@ -1800,11 +1794,6 @@
       document.getElementById('all-sum-vat').textContent = fmt(BASE_VAT + sumVat);
       document.getElementById('all-sum-net').textContent = fmt(BASE_NET + sumNet);
       document.getElementById('all-sum-profit').textContent = '+' + fmt(allProfit);
-
-      document.getElementById('kpi-profit').textContent = '+' + fmt(allProfit);
-      document.getElementById('kpi-profit-sub').textContent = hasPositiveInput
-        ? `3 lô đầu: +1,242 tỷ + Quạt mô phỏng: ${sumProfit >= 0 ? '+' : ''}${(sumProfit / 1e6).toFixed(1)} tr`
-        : '3 lô đầu: +1.241.589.240 đ (Chưa nhập giá COD Lô 4)';
 
       const batch4ProfitEl = document.getElementById('batch4-card-profit');
       if (hasPositiveInput) {
