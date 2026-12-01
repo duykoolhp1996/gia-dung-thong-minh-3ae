@@ -346,11 +346,11 @@
   <script>
     const EXCHANGE_RMB = 3933;
     const EXCHANGE_USD = 25990;
-    const TOTAL_LOT_QTY = 1240;
+    const TOTAL_LOT_QTY = 1280;
     const SHIPPING_TOTAL_USD = 3950; // Honglin: 1 cont 40 (3.950 USD)
     const SHIPPING_TOTAL_VND = SHIPPING_TOTAL_USD * EXCHANGE_USD; // 102.660.500 đ
-    const SHIPPING_PER_UNIT = Math.round(SHIPPING_TOTAL_VND / TOTAL_LOT_QTY); // 82.791 đ/sp
-    const CBM_PER_UNIT = 0.05412;
+    const SHIPPING_PER_UNIT = Math.round(SHIPPING_TOTAL_VND / TOTAL_LOT_QTY); // 80.204 đ/sp
+    const CBM_PER_UNIT = 0.0541229;
     const B2C_PRICE = 999000;
 
     const PRODUCTS = [
@@ -359,8 +359,9 @@
         title: "Nồi chiên không dầu 6.5L LED Cảm ứng — Ningbo TT 503A",
         shortSpec: "6.5L • 1700W • Bảng LED cảm ứng, thân Inox",
         img: "images/503A.png",
-        qty: 480,
+        qty: 427,
         fobRmb: 126,
+        codPrice: 899000,
         b2cPrice: 1500000,
         nwGw: "5.6 / 6.6 kg",
         sizeMm: "368 × 288 × 332 mm",
@@ -373,8 +374,9 @@
         title: "Nồi chiên không dầu 6.5L LED Cảm ứng — Ningbo TT 503A-D",
         shortSpec: "6.5L • 1700W • Bảng LED cảm ứng, thân Inox",
         img: "images/503A-D.png",
-        qty: 460,
+        qty: 427,
         fobRmb: 139,
+        codPrice: 949000,
         b2cPrice: 1600000,
         nwGw: "6.2 / 7.2 kg",
         sizeMm: "368 × 288 × 332 mm",
@@ -387,9 +389,10 @@
         title: "Nồi chiên không dầu 8.0L Cửa sổ kính — Ningbo TT 850AST",
         shortSpec: "8.0L • 1700W • LED cảm ứng + Cửa sổ kính quan sát",
         img: "images/850AST.png",
-        qty: 300,
+        qty: 426,
         fobRmb: 142,
-        b2cPrice: 1600000,
+        codPrice: 989000,
+        b2cPrice: 1699000,
         nwGw: "5.5 / 6.5 kg",
         sizeMm: "368 × 294 × 352 mm",
         ctnMm: "403 × 340 × 395 mm",
@@ -418,8 +421,8 @@
         const vatImport = Math.round(costExVat * 0.08);
         const costWithVat = costExVat + vatImport;
 
-        // Giá gửi COD đối tác đạt Biên lãi gộp 30% trên Doanh thu thuần (chưa VAT), sau đó cộng 8% VAT bán ra
-        const codPrice = Math.ceil(((costExVat / 0.70) * 1.08) / 1000) * 1000;
+        // Giá gửi COD đối tác (ưu tiên giá lẻ đẹp x9k nếu có, hoặc đạt Biên lãi gộp 30% trên Doanh thu thuần)
+        const codPrice = p.codPrice || Math.ceil(((costExVat / 0.70) * 1.08) / 1000) * 1000;
         const vatOut = Math.round(codPrice - (codPrice / 1.08));
         const netRev = codPrice - vatOut;
         const grossProfit = netRev - costExVat;
@@ -531,7 +534,7 @@
                   </td>
                   <td class="tr"><strong>${fmt(SHIPPING_PER_UNIT)}</strong></td>
                   <td class="tr"><strong>${fmt(totalShip)}</strong></td>
-                  <td>3.950 USD × ${EXCHANGE_USD.toLocaleString("vi-VN")} đ ÷ 1.240 sp (~${allocUsd} USD cho mã này)</td>
+                  <td>3.950 USD × ${EXCHANGE_USD.toLocaleString("vi-VN")} đ ÷ 1.280 sp (~${allocUsd} USD cho mã này)</td>
                 </tr>
                 <tr>
                   <td class="tc"><strong>3</strong></td>
