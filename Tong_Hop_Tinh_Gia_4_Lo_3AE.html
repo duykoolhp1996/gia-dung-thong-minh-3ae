@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tổng Hợp Tính Giá 4 Lô Hàng Nhập Khẩu — Gia Dụng Thông Minh 3AE</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --slate-200: #e2e8f0;
+    --slate-50: #f8fafc;
+    --blue-700: #1d4ed8;
+    --blue-600: #2563eb;
+    --blue-100: #dbeafe;
+    --blue-50: #eff6ff;
+    --green-700: #15803d;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --orange-700: #c2410c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: #f1f5f9;
+    color: var(--navy);
+    line-height: 1.5;
+    padding: 24px 16px 48px;
+  }
+  .container {
+    max-width: 1420px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    padding: 32px 36px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .header-left h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+  }
+  .header-left p {
+    font-size: 13.5px;
+    color: var(--slate-500);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-print {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    color: var(--slate-700);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-print:hover { background: var(--slate-50); border-color: #cbd5e1; }
+  .brand-badge {
+    background: var(--navy);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    line-height: 1.3;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi-card.blue { background: var(--blue-100); border-color: #93c5fd; }
+  .kpi-card.green { background: var(--green-50); border-color: #bbf7d0; }
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--slate-500);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .kpi-card.blue .kpi-label { color: #1e3a8a; }
+  .kpi-card.green .kpi-label { color: var(--green-700); }
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .kpi-card.blue .kpi-value { color: var(--blue-700); }
+  .kpi-card.green .kpi-value { color: var(--green-700); }
+  .kpi-sub { font-size: 12px; color: var(--slate-500); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid var(--slate-200);
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--slate-500);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active {
+    color: var(--blue-700);
+    border-bottom-color: var(--blue-600);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Section Titles */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 20px 0 12px 0;
+    text-transform: uppercase;
+  }
+  .bar-navy { width: 4px; height: 18px; background: var(--navy); border-radius: 2px; }
+  .bar-green { width: 4px; height: 18px; background: #16a34a; border-radius: 2px; }
+  .bar-blue { width: 4px; height: 18px; background: var(--blue-600); border-radius: 2px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-bottom: 20px; border-radius: 10px; border: 1px solid var(--slate-200); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 820px;
+  }
+  th {
+    padding: 12px 13px;
+    text-align: right;
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  th:first-child { text-align: left; }
+  thead.navy th { background: var(--navy); color: #ffffff; }
+  thead.green th { background: var(--green-700); color: #ffffff; }
+  thead.blue th { background: var(--blue-700); color: #ffffff; }
+  td {
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--slate-200);
+    text-align: right;
+    vertical-align: middle;
+  }
+  td:first-child { text-align: left; font-weight: 600; color: var(--navy); }
+  tbody tr:nth-child(even) td { background: var(--slate-50); }
+  tbody tr:hover td { background: #f1f5f9; }
+
+  /* Highlighted row: Tổng vốn đầu vào về kho */
+  tr.highlight-blue td {
+    background: var(--blue-100) !important;
+    font-weight: 800;
+    font-size: 14px;
+    color: #1e3a8a;
+    border-top: 2.5px solid var(--blue-600);
+    border-bottom: 2.5px solid var(--blue-600);
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+  tr.highlight-blue td:first-child {
+    color: #1e3a8a;
+    border-left: 5px solid var(--blue-600);
+  }
+  tr.highlight-blue td:last-child {
+    color: #ffffff;
+    background: var(--blue-700) !important;
+    font-size: 15.5px;
+    font-weight: 900;
+  }
+
+  tr.highlight-green td {
+    background: var(--green-100) !important;
+    font-weight: 800;
+    color: var(--green-700);
+  }
+  tr.highlight-green td:last-child { font-size: 14.5px; }
+
+  .sub-note { display: block; font-size: 11px; font-weight: 400; color: var(--slate-500); }
+  .text-blue { color: var(--blue-700); font-weight: 700; }
+  .text-green { color: var(--green-700); font-weight: 700; }
+  .text-orange { color: var(--orange-700); font-weight: 700; }
+  .muted { color: #94a3b8; font-style: italic; }
+
+  .explain-table td:nth-child(2) { text-align: right; font-weight: 700; white-space: nowrap; width: 230px; }
+  .explain-table td:nth-child(3) { text-align: left; color: var(--slate-700); font-size: 12.5px; }
+  .explain-table th:nth-child(2) { text-align: right; }
+  .explain-table th:nth-child(3) { text-align: left; }
+
+  /* Visual Bar Chart */
+  .chart-card {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .chart-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 150px;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .chart-row:last-child { margin-bottom: 0; }
+  .chart-label { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .chart-track {
+    background: #e2e8f0;
+    height: 24px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+  .chart-fill-blue {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    height: 100%;
+    transition: width 0.4s ease;
+  }
+  .chart-val { font-size: 13px; font-weight: 700; text-align: right; color: var(--blue-700); }
+
+  /* Callout */
+  .callout {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #0c4a6e;
+    margin-bottom: 16px;
+  }
+
+  /* Simulator inputs */
+  .sim-input {
+    width: 125px;
+    padding: 6px 10px;
+    border: 1.5px solid #93c5fd;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--blue-700);
+    background: #ffffff;
+  }
+  .sim-input:focus { outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid var(--slate-200);
+    padding-top: 14px;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 1024px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-row { grid-template-columns: 1fr; gap: 6px; }
+    .chart-val { text-align: left; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 18px 14px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .container { box-shadow: none; padding: 12px; }
+    .btn-print, .tabs { display: none; }
+    .tab-panel { display: block !important; margin-bottom: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>PHÒNG KINH DOANH TÍNH GIÁ — TỔNG HỢP 4 LÔ HÀNG NHẬP KHẨU</h1>
+      <p>Gồm: (1) Nồi lẩu &amp; Bếp nướng Anita • (2) Cốc giữ nhiệt TKK2049 • (3) Nồi chiên không dầu Ningbo TT • (4) Quạt mini TEIOE (H22, H24, H26) • Thuế NK 0% Form E</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-print" onclick="window.print()">In / Xuất PDF</button>
+      <div class="brand-badge">GIA DỤNG THÔNG MINH<br>3AE</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng số lượng (4 lô)</div>
+      <div class="kpi-value">17.228 sp</div>
+      <div class="kpi-sub">Lô 1: 3.000 • Lô 2: 10.000 • Lô 3: 1.228 • Lô 4: 3.000</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Vốn thuần chưa VAT (4 lô)</div>
+      <div class="kpi-value">3.146.159.223 đ</div>
+      <div class="kpi-sub">Tiền hàng 2,873 tỷ + Cước VC 272,82 tr</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Tổng vốn về kho (+VAT NK 8%)</div>
+      <div class="kpi-value">3.396.651.304 đ</div>
+      <div class="kpi-sub">Gồm 250.492.081 đ VAT NK (được khấu trừ)</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Lãi gộp PKD (3 lô đầu / +Quạt mô phỏng)</div>
+      <div class="kpi-value" id="kpi-profit">+1.241.589.240 đ</div>
+      <div class="kpi-sub" id="kpi-profit-sub">Chưa tính Quạt TEIOE (nhập giá COD ở Tab 3)</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">1. Tổng hợp 4 lô &amp; Giải nghĩa</button>
+    <button class="tab-btn" onclick="switchTab('skus', this)">2. Chi tiết 10 mã sản phẩm (SKU)</button>
+    <button class="tab-btn" onclick="switchTab('simulator', this)">3. Thử giá COD Lô 4 (Quạt TEIOE)</button>
+  </div>
+
+  <!-- TAB 1: OVERVIEW -->
+  <div id="tab-overview" class="tab-panel active">
+    <div class="section-title"><span class="bar-navy"></span> 1. Bảng tổng hợp số liệu 4 lô hàng</div>
+    <div class="table-wrap">
+      <table>
+        <thead class="navy">
+          <tr>
+            <th style="width: 21%;">Hạng mục chi phí / doanh thu</th>
+            <th style="width: 15.5%;">Lô 1: Nồi lẩu &amp; Bếp nướng<br><span style="font-weight:400;opacity:0.85;">3.000 sp (1 Cont 40)</span></th>
+            <th style="width: 15.5%;">Lô 2: Cốc TKK2049-450ML<br><span style="font-weight:400;opacity:0.85;">10.000 sp (36 cái/thùng)</span></th>
+            <th style="width: 15.5%;">Lô 3: Nồi chiên không dầu<br><span style="font-weight:400;opacity:0.85;">1.228 sp (95% Cont 40)</span></th>
+            <th style="width: 14.5%;">Lô 4: Quạt TEIOE<br><span style="font-weight:400;opacity:0.85;">3.000 sp (5% Cont 40)</span></th>
+            <th style="width: 18%;">TỔNG CỘNG 4 LÔ<br><span style="font-weight:400;opacity:0.85;">17.228 sản phẩm</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tiền hàng tại xưởng/cảng (EXW/FOB)</td>
+            <td>963.585.000 đ<span class="sub-note">245.000 tệ (× 3.933)</span></td>
+            <td>1.053.000.000 đ<span class="sub-note">270.000 tệ (× 3.900)</span></td>
+            <td>650.561.463 đ<span class="sub-note">165.411 tệ (× 3.933)</span></td>
+            <td>206.190.000 đ<span class="sub-note">52.200 tệ (× 3.950)</span></td>
+            <td><strong>2.873.336.463 đ</strong></td>
+          </tr>
+          <tr>
+            <td>Cước vận chuyển (QT + Nội bộ)</td>
+            <td>106.560.000 đ<span class="sub-note">Honglin 4.100 USD</span></td>
+            <td>63.600.000 đ<span class="sub-note">QT 48,6tr + NB 15tr</span></td>
+            <td>97.527.760 đ<span class="sub-note">95% Cont = 3.752,5 USD</span></td>
+            <td>5.135.000 đ<span class="sub-note">5% Cont = 197,5 USD</span></td>
+            <td><strong>272.822.760 đ</strong></td>
+          </tr>
+          <tr>
+            <td>Vốn thuần chưa VAT</td>
+            <td>1.070.145.000 đ</td>
+            <td>1.116.600.000 đ</td>
+            <td>748.089.223 đ</td>
+            <td>211.325.000 đ</td>
+            <td><strong>3.146.159.223 đ</strong></td>
+          </tr>
+          <tr>
+            <td>Thuế VAT nhập khẩu 8% (khấu trừ)</td>
+            <td>85.611.000 đ</td>
+            <td>88.128.000 đ</td>
+            <td>59.847.081 đ</td>
+            <td>16.906.000 đ</td>
+            <td><strong>250.492.081 đ</strong></td>
+          </tr>
+          <tr class="highlight-blue">
+            <td>Tổng vốn đầu vào về kho (+VAT NK 8%)</td>
+            <td>1.155.756.000 đ</td>
+            <td>1.204.728.000 đ</td>
+            <td>807.936.304 đ</td>
+            <td>228.231.000 đ</td>
+            <td>3.396.651.304 đ</td>
+          </tr>
+          <tr>
+            <td>Dự trù phát sinh (3% – 5% vốn thuần)</td>
+            <td>32.104.350 – 53.507.250 đ</td>
+            <td>33.500.000 – 55.830.000 đ</td>
+            <td>22.442.677 – 37.404.461 đ</td>
+            <td>6.339.750 – 10.566.250 đ</td>
+            <td><strong>94.386.777 – 157.307.961 đ</strong></td>
+          </tr>
+          <tr>
+            <td>Doanh thu gửi COD đối tác (+VAT 8%)</td>
+            <td>1.657.000.000 đ</td>
+            <td>1.700.000.000 đ</td>
+            <td>1.153.542.000 đ</td>
+            <td class="muted">Chưa có bảng giá COD</td>
+            <td><strong>4.510.542.000 đ</strong><span class="sub-note">(tính trên 3 lô đầu)</span></td>
+          </tr>
+          <tr>
+            <td>Thuế VAT bán ra 8% (trong giá COD)</td>
+            <td>122.741.000 đ</td>
+            <td>125.930.000 đ</td>
+            <td>85.447.537 đ</td>
+            <td class="muted">—</td>
+            <td><strong>334.118.537 đ</strong><span class="sub-note">(3 lô đầu)</span></td>
+          </tr>
+          <tr>
+            <td>Doanh thu thuần chưa VAT</td>
+            <td>1.534.259.000 đ</td>
+            <td>1.574.070.000 đ</td>
+            <td>1.068.094.463 đ</td>
+            <td class="muted">—</td>
+            <td><strong>4.176.423.463 đ</strong><span class="sub-note">(3 lô đầu)</span></td>
+          </tr>
+          <tr class="highlight-green">
+            <td>Lãi gộp Phòng Kinh Doanh (PKD)</td>
+            <td>+464.114.000 đ</td>
+            <td>+457.470.000 đ</td>
+            <td>+320.005.240 đ</td>
+            <td class="muted">Chưa có giá bán</td>
+            <td>+1.241.589.240 đ<span class="sub-note">(3 lô đầu)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title"><span class="bar-blue"></span> Tỷ trọng vốn đầu vào về kho (+VAT NK 8%) theo từng lô</div>
+    <div class="chart-card">
+      <div class="chart-row">
+        <div class="chart-label">Lô 2: Cốc TKK2049 (10.000 sp)</div>
+        <div class="chart-track"><div class="chart-fill-blue" style="width: 35.47%;"></div></div>
+        <div class="chart-val">1.204,73 tr (35,5%)</div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">Lô 1: Nồi lẩu &amp; Bếp nướng (3.000 sp)</div>
+        <div class="chart-track"><div class="chart-fill-blue" style="width: 34.03%;"></div></div>
+        <div class="chart-val">1.155,76 tr (34,0%)</div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">Lô 3: NCKD (1.228 sp)</div>
+        <div class="chart-track"><div class="chart-fill-blue" style="width: 23.79%;"></div></div>
+        <div class="chart-val">807,94 tr (23,8%)</div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-label">Lô 4: Quạt TEIOE (3.000 sp)</div>
+        <div class="chart-track"><div class="chart-fill-blue" style="width: 6.72%;"></div></div>
+        <div class="chart-val">228,23 tr (6,7%)</div>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="bar-green"></span> 2. Tách mục giải nghĩa chi tiết (Ý nghĩa dòng tiền &amp; Công thức)</div>
+    <div class="table-wrap">
+      <table class="explain-table">
+        <thead class="green">
+          <tr>
+            <th style="width: 24%;">Hạng mục tách riêng</th>
+            <th style="width: 20%;">Tổng giá trị 4 lô</th>
+            <th style="width: 56%;">Giải nghĩa &amp; Ghi chú dòng tiền</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Tiền hàng tại xưởng/cảng TQ</td>
+            <td>2.873.336.463 đ</td>
+            <td>Tiền trả cho 4 nhà máy TQ (giá EXW/FOB, chưa gồm cước tàu). Tỷ giá: 3.933 đ/RMB (Lô 1 &amp; 3), 3.900 đ/RMB (Lô 2), 3.950 đ/RMB (Lô 4 Quạt).</td>
+          </tr>
+          <tr>
+            <td>2. Cước vận chuyển quốc tế (TQ → HCM)</td>
+            <td>257.822.760 đ</td>
+            <td>Cước tàu biển/Honglin về cảng HCM: Lô 1 (4.100 USD) + Lô 2 (1.800 USD) + Lô 3 &amp; 4 ghép chung 1 Cont 40 (95% NCKD = 3.752,5 USD + 5% Quạt = 197,5 USD).</td>
+          </tr>
+          <tr>
+            <td>3. Cước vận chuyển nội bộ (Cảng → Kho)</td>
+            <td>15.000.000 đ</td>
+            <td>Xe tải trung chuyển từ Cảng Cát Lái về kho 3AE tách riêng ở Lô 2 (1.500 đ/sp × 10.000 sp). Các lô đi cont Honglin đã tính gộp trong cước QT.</td>
+          </tr>
+          <tr>
+            <td>4. Vốn thuần chưa VAT (4 lô)</td>
+            <td>3.146.159.223 đ</td>
+            <td><strong>= Tiền hàng + Cước vận chuyển.</strong> Giá vốn thực chất của cả 4 lô (17.228 sp) dùng để tính lãi/lỗ kinh doanh.</td>
+          </tr>
+          <tr>
+            <td>5. Thuế VAT nhập khẩu 8% (được khấu trừ)</td>
+            <td>250.492.081 đ</td>
+            <td>Thuế GTGT đóng tại hải quan khi thông quan (thuế NK 0% Form E). Doanh nghiệp ứng tiền đóng trước và được khấu trừ vào VAT đầu ra khi bán.</td>
+          </tr>
+          <tr>
+            <td>6. Tổng vốn đầu vào về kho (+VAT NK)</td>
+            <td class="text-blue">3.396.651.304 đ</td>
+            <td><strong>= Vốn thuần + VAT NK 8%.</strong> Tổng tiền mặt thực tế cần chuẩn bị để nhập đủ cả 4 lô (17.228 sp) về kho (chưa gồm dự phòng).</td>
+          </tr>
+          <tr>
+            <td>7. Dự trù phát sinh (3% – 5%)</td>
+            <td class="text-orange">94.386.777 – 157.307.961 đ</td>
+            <td>Quỹ dự phòng biến động tỷ giá, lưu bãi/phụ phí cảng, kiểm định CR, bảo hành stock 120 ngày, bảo vệ quá nhiệt Lô 1 (+1,5 tệ/sp) &amp; xác nhận MOQ Quạt TEIOE.</td>
+          </tr>
+          <tr>
+            <td>8. Tổng vốn chuẩn bị an toàn (4 lô)</td>
+            <td class="text-blue">3.491.038.081 – 3.553.959.265 đ</td>
+            <td><strong>= Tổng vốn về kho + Dự trù phát sinh 3%–5%.</strong> Mức ngân sách tối đa nên thu xếp để chủ động hoàn toàn dòng tiền cho cả 4 lô.</td>
+          </tr>
+          <tr>
+            <td>9. Doanh thu COD &amp; Lãi gộp PKD (3 lô đầu)</td>
+            <td class="text-green">+1.241.589.240 đ<span class="sub-note">DT COD: 4.510.542.000 đ</span></td>
+            <td>Tính trên 3 lô đã có giá COD (14.228 sp). Lô 4 Quạt TEIOE chưa có giá gửi COD đối tác — chuyển sang <strong>Tab 3</strong> để nhập giá thử nghiệm.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Ghi chú ghép Cont &amp; MOQ Lô 4 (Quạt TEIOE H22 • H24 • H26):</strong> Lô Quạt (3.000 sp, ~1,77 m³ đóng thùng) được ghép vừa khít vào phần <strong>5% Cont 40 còn dư</strong> của Lô 3 NCKD (3,53 m³ trống), phân bổ cước <strong>197,50 USD (5.135.000 đ)</strong>. Cần xác nhận lại với xưởng TEIOE duyệt đơn <strong>1.000 sp/mã</strong> (thay vì MOQ 3.000 sp/mã) và chốt thêm bảng giá gửi COD đối tác cho 3 mã quạt.
+    </div>
+  </div>
+
+  <!-- TAB 2: SKU DETAILS -->
+  <div id="tab-skus" class="tab-panel">
+    <div class="section-title"><span class="bar-navy"></span> Chi tiết 10 mã sản phẩm (SKU) thuộc 4 lô</div>
+    <div class="table-wrap">
+      <table>
+        <thead class="navy">
+          <tr>
+            <th>Lô / Mã sản phẩm</th>
+            <th>Số lượng</th>
+            <th>Giá xưởng (Tệ)</th>
+            <th>Vốn thuần / SP</th>
+            <th>VAT NK 8% / SP</th>
+            <th>Tổng về kho / SP</th>
+            <th>Tổng vốn lô (+VAT)</th>
+            <th>Giá COD (+VAT)</th>
+            <th>Lãi gộp PKD / SP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lô 1 • AN-BM3822 (Nồi lẩu + vỉ nướng)</td>
+            <td>1.000 sp</td><td>73,0 tệ</td><td>322.629 đ</td><td>25.810 đ</td><td class="text-blue">348.439 đ</td><td>348.439.000 đ</td><td>499.000 đ</td><td class="text-green">+139.408 đ (30,2%)</td>
+          </tr>
+          <tr>
+            <td>Lô 1 • AN-GE017 (Bếp nướng 5 mức)</td>
+            <td>1.000 sp</td><td>85,0 tệ</td><td>369.825 đ</td><td>29.586 đ</td><td class="text-blue">399.411 đ</td><td>399.411.000 đ</td><td>569.000 đ</td><td class="text-green">+157.027 đ (29,8%)</td>
+          </tr>
+          <tr>
+            <td>Lô 1 • AN-SK3020B (Nồi lẩu 3.8L)</td>
+            <td>1.000 sp</td><td>87,0 tệ</td><td>377.691 đ</td><td>30.215 đ</td><td class="text-blue">407.906 đ</td><td>407.906.000 đ</td><td>589.000 đ</td><td class="text-green">+167.679 đ (30,7%)</td>
+          </tr>
+          <tr>
+            <td>Lô 2 • TKK2049-450ML (Cốc giữ nhiệt 3 màu)</td>
+            <td>10.000 sp</td><td>27,0 tệ</td><td>111.660 đ</td><td>8.813 đ</td><td class="text-blue">120.473 đ</td><td>1.204.728.000 đ</td><td>170.000 đ</td><td class="text-green">+45.747 đ (29,1%)</td>
+          </tr>
+          <tr>
+            <td>Lô 3 • 503A (NCKD 6.5L LED Inox)</td>
+            <td>475 sp</td><td>126,0 tệ</td><td>574.978 đ</td><td>45.998 đ</td><td class="text-blue">620.976 đ</td><td>294.963.600 đ</td><td>899.000 đ</td><td class="text-green">+257.429 đ (30,9%)</td>
+          </tr>
+          <tr>
+            <td>Lô 3 • 503A-D (NCKD 6.5L LED Inox)</td>
+            <td>455 sp</td><td>139,0 tệ</td><td>626.107 đ</td><td>50.089 đ</td><td class="text-blue">676.196 đ</td><td>307.669.180 đ</td><td>949.000 đ</td><td class="text-green">+252.597 đ (28,7%)</td>
+          </tr>
+          <tr>
+            <td>Lô 3 • 850AST (NCKD 8.0L cửa sổ kính)</td>
+            <td>298 sp</td><td>142,0 tệ</td><td>637.906 đ</td><td>51.032 đ</td><td class="text-blue">688.938 đ</td><td>205.303.524 đ</td><td>989.000 đ</td><td class="text-green">+277.835 đ (30,3%)</td>
+          </tr>
+          <tr>
+            <td>Lô 4 • H22 (Quạt TEIOE 500mAh)</td>
+            <td>1.000 sp</td><td>13,9 tệ</td><td>55.884 đ</td><td>4.471 đ</td><td class="text-blue">60.354 đ</td><td>60.354.452 đ</td><td class="muted">Chưa chốt</td><td class="muted">—</td>
+          </tr>
+          <tr>
+            <td>Lô 4 • H24 (Quạt TEIOE 1200mAh)</td>
+            <td>1.000 sp</td><td>13,8 tệ</td><td>56.095 đ</td><td>4.488 đ</td><td class="text-blue">60.583 đ</td><td>60.582.574 đ</td><td class="muted">Chưa chốt</td><td class="muted">—</td>
+          </tr>
+          <tr>
+            <td>Lô 4 • H26 (Quạt TEIOE 4000mAh)</td>
+            <td>1.000 sp</td><td>24,5 tệ</td><td>99.346 đ</td><td>7.948 đ</td><td class="text-blue">107.294 đ</td><td>107.293.974 đ</td><td class="muted">Chưa chốt</td><td class="muted">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: SIMULATOR -->
+  <div id="tab-simulator" class="tab-panel">
+    <div class="section-title"><span class="bar-blue"></span> Mô phỏng giá gửi COD đối tác cho Lô 4 (Quạt TEIOE: H22, H24, H26)</div>
+    <p style="font-size: 13px; color: var(--slate-500); margin-bottom: 14px;">
+      Nhập giá gửi COD (+VAT 8%) dự kiến cho từng mã quạt bên dưới — hệ thống tự động tách VAT 8%, tính lãi gộp PKD (mặc định đang gợi ý mức ~30% biên lãi gộp) và cộng vào tổng lãi 4 lô trên KPI card.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead class="blue">
+          <tr>
+            <th>Mã Quạt (SL)</th>
+            <th>Vốn thuần chưa VAT / SP</th>
+            <th>Tổng về kho (+VAT) / SP</th>
+            <th>Giá gửi COD (+VAT 8%)</th>
+            <th>VAT bán 8% / SP</th>
+            <th>DT thuần chưa VAT / SP</th>
+            <th>Lãi gộp PKD / SP</th>
+            <th>Tổng Lãi gộp lô (1.000 sp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>H22 (1.000 sp)</td>
+            <td>55.884 đ</td>
+            <td class="text-blue">60.354 đ</td>
+            <td><input class="sim-input" type="number" step="1000" value="89000" data-cost="55884" oninput="recalcSim()"></td>
+            <td class="sim-vat"></td>
+            <td class="sim-net"></td>
+            <td class="sim-profit text-green"></td>
+            <td class="sim-total text-green"></td>
+          </tr>
+          <tr>
+            <td>H24 (1.000 sp)</td>
+            <td>56.095 đ</td>
+            <td class="text-blue">60.583 đ</td>
+            <td><input class="sim-input" type="number" step="1000" value="89000" data-cost="56095" oninput="recalcSim()"></td>
+            <td class="sim-vat"></td>
+            <td class="sim-net"></td>
+            <td class="sim-profit text-green"></td>
+            <td class="sim-total text-green"></td>
+          </tr>
+          <tr>
+            <td>H26 (1.000 sp)</td>
+            <td>99.346 đ</td>
+            <td class="text-blue">107.294 đ</td>
+            <td><input class="sim-input" type="number" step="1000" value="159000" data-cost="99346" oninput="recalcSim()"></td>
+            <td class="sim-vat"></td>
+            <td class="sim-net"></td>
+            <td class="sim-profit text-green"></td>
+            <td class="sim-total text-green"></td>
+          </tr>
+          <tr class="highlight-green">
+            <td colspan="3">Cộng thêm Lô 4 Quạt TEIOE (3.000 sp)</td>
+            <td id="sim-sum-cod"></td>
+            <td id="sim-sum-vat"></td>
+            <td id="sim-sum-net"></td>
+            <td>—</td>
+            <td id="sim-sum-profit"></td>
+          </tr>
+          <tr class="highlight-blue">
+            <td colspan="3">TỔNG LÃI GỘP PKD CẢ 4 LÔ (3 Lô đầu + Quạt mô phỏng)</td>
+            <td id="all-sum-cod"></td>
+            <td id="all-sum-vat"></td>
+            <td id="all-sum-net"></td>
+            <td>—</td>
+            <td id="all-sum-profit"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Gia Dụng Thông Minh 3AE • Website Tổng Hợp Tính Giá 4 Lô Hàng (30/11/2026)</span>
+    <span>Đơn vị: VNĐ • Thuế NK 0% Form E • VAT 8%</span>
+  </div>
+</div>
+
+<script>
+  const fmt = (n) => Math.round(n).toLocaleString('vi-VN') + ' đ';
+  const BASE_COD = 4510542000;
+  const BASE_VAT = 334118537;
+  const BASE_NET = 4176423463;
+  const BASE_PROFIT = 1241589240;
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function recalcSim() {
+    const rows = document.querySelectorAll('#tab-simulator tbody tr');
+    let sumCod = 0, sumVat = 0, sumNet = 0, sumProfit = 0;
+
+    for (let i = 0; i < 3; i++) {
+      const row = rows[i];
+      const inp = row.querySelector('.sim-input');
+      const cod = Number(inp.value) || 0;
+      const cost = Number(inp.dataset.cost);
+      const net = cod / 1.08;
+      const vat = cod - net;
+      const profit = net - cost;
+      const margin = net > 0 ? (profit / net * 100).toFixed(1) : '0.0';
+      const total = profit * 1000;
+
+      row.querySelector('.sim-vat').textContent = fmt(vat);
+      row.querySelector('.sim-net').textContent = fmt(net);
+      row.querySelector('.sim-profit').textContent = (profit >= 0 ? '+' : '') + fmt(profit) + ` (${margin}%)`;
+      row.querySelector('.sim-total').textContent = (total >= 0 ? '+' : '') + fmt(total);
+
+      sumCod += cod * 1000;
+      sumVat += vat * 1000;
+      sumNet += net * 1000;
+      sumProfit += total;
+    }
+
+    document.getElementById('sim-sum-cod').textContent = fmt(sumCod);
+    document.getElementById('sim-sum-vat').textContent = fmt(sumVat);
+    document.getElementById('sim-sum-net').textContent = fmt(sumNet);
+    document.getElementById('sim-sum-profit').textContent = (sumProfit >= 0 ? '+' : '') + fmt(sumProfit);
+
+    const allProfit = BASE_PROFIT + sumProfit;
+    document.getElementById('all-sum-cod').textContent = fmt(BASE_COD + sumCod);
+    document.getElementById('all-sum-vat').textContent = fmt(BASE_VAT + sumVat);
+    document.getElementById('all-sum-net').textContent = fmt(BASE_NET + sumNet);
+    document.getElementById('all-sum-profit').textContent = '+' + fmt(allProfit);
+
+    document.getElementById('kpi-profit').textContent = '+' + fmt(allProfit);
+    document.getElementById('kpi-profit-sub').textContent =
+      `3 lô đầu: +1,242 tỷ + Quạt mô phỏng: +${(sumProfit / 1e6).toFixed(1)} tr`;
+  }
+
+  recalcSim();
+</script>
+</body>
+</html>
