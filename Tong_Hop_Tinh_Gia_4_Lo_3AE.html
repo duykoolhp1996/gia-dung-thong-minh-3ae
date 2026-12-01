@@ -505,6 +505,8 @@
   th:first-child, td:first-child { text-align: left; }
   thead.navy th { background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 700; }
   thead.blue th { background: var(--accent-dark); color: #fff; font-size: 12.5px; font-weight: 700; }
+  th.th-green { background: #15803d !important; color: #ffffff !important; }
+  td.td-green-col { background: #f0fdf4 !important; color: #15803d; font-weight: 800; }
   tbody tr:nth-child(even) td { background: var(--bg-subtle); }
   tr.row-highlight-blue td {
     background: #dbeafe !important;
@@ -1062,7 +1064,7 @@
                   <th>Số lượng</th>
                   <th>Về kho / SP (+Thuế)</th>
                   <th>Tổng vốn lô (+Thuế)</th>
-                  <th>Giá giao đối tác</th>
+                  <th class="th-green">Giá giao đối tác</th>
                 </tr>
               </thead>
               <tbody id="sku-tbody">
@@ -1071,70 +1073,70 @@
                   <td class="num">1.000 sp</td>
                   <td class="num text-blue">346.521 đ</td>
                   <td class="num">346.521.000 đ</td>
-                  <td class="num">499.000 đ</td>
+                  <td class="num td-green-col">499.000 đ</td>
                 </tr>
                 <tr data-batch="1" data-search="lo 1 an-ge017 bep nuong 5 muc anita">
                   <td><span class="batch-tag">Lô 1</span>AN-GE017 <span class="sub-note">Bếp nướng 5 mức Anita</span></td>
                   <td class="num">1.000 sp</td>
                   <td class="num text-blue">397.493 đ</td>
                   <td class="num">397.493.000 đ</td>
-                  <td class="num">569.000 đ</td>
+                  <td class="num td-green-col">569.000 đ</td>
                 </tr>
                 <tr data-batch="1" data-search="lo 1 an-sk3020b noi lau 3.8l anita">
                   <td><span class="batch-tag">Lô 1</span>AN-SK3020B <span class="sub-note">Nồi lẩu 3.8L Anita</span></td>
                   <td class="num">1.000 sp</td>
                   <td class="num text-blue">405.988 đ</td>
                   <td class="num">405.988.000 đ</td>
-                  <td class="num">589.000 đ</td>
+                  <td class="num td-green-col">589.000 đ</td>
                 </tr>
                 <tr data-batch="2" data-search="lo 2 tkk2049-450ml coc giu nhiet 3 mau">
                   <td><span class="batch-tag">Lô 2</span>TKK2049-450ML <span class="sub-note">Cốc giữ nhiệt 3 màu</span></td>
                   <td class="num">10.000 sp</td>
                   <td class="num text-blue">120.473 đ</td>
                   <td class="num">1.204.728.000 đ</td>
-                  <td class="num">170.000 đ</td>
+                  <td class="num td-green-col">170.000 đ</td>
                 </tr>
                 <tr data-batch="3" data-search="lo 3 503a nckd 6.5l led noi chien ningbo">
                   <td><span class="batch-tag">Lô 3</span>503A <span class="sub-note">Nồi chiên 6.5L LED</span></td>
                   <td class="num">427 sp</td>
                   <td class="num text-blue">621.823 đ</td>
                   <td class="num">265.518.421 đ</td>
-                  <td class="num">899.000 đ</td>
+                  <td class="num td-green-col">899.000 đ</td>
                 </tr>
                 <tr data-batch="3" data-search="lo 3 503a-d nckd 6.5l led noi chien ningbo">
                   <td><span class="batch-tag">Lô 3</span>503A-D <span class="sub-note">Nồi chiên 6.5L LED</span></td>
                   <td class="num">427 sp</td>
                   <td class="num text-blue">677.042 đ</td>
                   <td class="num">289.096.934 đ</td>
-                  <td class="num">949.000 đ</td>
+                  <td class="num td-green-col">949.000 đ</td>
                 </tr>
                 <tr data-batch="3" data-search="lo 3 850ast nckd 8.0l kinh noi chien ningbo">
                   <td><span class="batch-tag">Lô 3</span>850AST <span class="sub-note">Nồi chiên 8.0L kính</span></td>
                   <td class="num">426 sp</td>
                   <td class="num text-blue">689.785 đ</td>
                   <td class="num">293.848.410 đ</td>
-                  <td class="num">989.000 đ</td>
+                  <td class="num td-green-col">989.000 đ</td>
                 </tr>
                 <tr data-batch="4" data-search="lo 4 h22 quat teioe 500mah">
                   <td><span class="batch-tag">Lô 4</span>H22 <span class="sub-note">Quạt TEIOE 500mAh</span></td>
                   <td class="num">1.000 sp</td>
                   <td class="num text-blue">60.354 đ</td>
                   <td class="num">60.354.452 đ</td>
-                  <td class="num text-green">Đã chốt giá</td>
+                  <td class="num td-green-col">Đã chốt giá</td>
                 </tr>
                 <tr data-batch="4" data-search="lo 4 h24 quat teioe 1200mah">
                   <td><span class="batch-tag">Lô 4</span>H24 <span class="sub-note">Quạt TEIOE 1200mAh</span></td>
                   <td class="num">1.000 sp</td>
                   <td class="num text-blue">60.583 đ</td>
                   <td class="num">60.582.574 đ</td>
-                  <td class="num text-green">Đã chốt giá</td>
+                  <td class="num td-green-col">Đã chốt giá</td>
                 </tr>
                 <tr data-batch="4" data-search="lo 4 h26 quat teioe 4000mah">
                   <td><span class="batch-tag">Lô 4</span>H26 <span class="sub-note">Quạt TEIOE 4000mAh</span></td>
                   <td class="num">1.000 sp</td>
                   <td class="num text-blue">107.294 đ</td>
                   <td class="num">107.293.974 đ</td>
-                  <td class="num text-green">Đã chốt giá</td>
+                  <td class="num td-green-col">Đã chốt giá</td>
                 </tr>
               </tbody>
             </table>
@@ -1244,7 +1246,7 @@
               <th>Số lượng</th>
               <th>Về kho / SP</th>
               <th>Tổng vốn lô (+Thuế)</th>
-              <th>Giá giao đối tác</th>
+              <th class="th-green">Giá giao đối tác</th>
             </tr>
           </thead>
           <tbody id="modal-sku-tbody"></tbody>
