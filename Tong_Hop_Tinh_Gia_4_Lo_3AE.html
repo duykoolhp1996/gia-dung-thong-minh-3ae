@@ -3,216 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tổng Hợp Tính Giá 4 Lô Hàng Nhập Khẩu — Gia Dụng Thông Minh 3AE</title>
+<title>3AE Dashboard — Quản Lý Nhập Khẩu 4 Lô Hàng</title>
 <style>
   :root {
-    --bg-canvas: #f8fafc;
+    --bg-app: #f1f5f9;
     --bg-surface: #ffffff;
-    --bg-subtle: #f1f5f9;
+    --bg-subtle: #f8fafc;
+    --sidebar-bg: #0f172a;
+    --sidebar-hover: #1e293b;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
     --border-default: #e2e8f0;
     --border-strong: #cbd5e1;
-
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
-
-    --accent-primary: #1d4ed8;
-    --accent-hover: #1e40af;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
     --accent-tint: #eff6ff;
-    --accent-tint-strong: #dbeafe;
-    --accent-border: #93c5fd;
-
+    --accent-border: #bfdbfe;
     --success-text: #15803d;
-    --success-tint: #f0fdf4;
-    --success-tint-strong: #dcfce7;
-    --success-border: #86efac;
-
-    --warning-text: #b45309;
-    --warning-tint: #fffbeb;
-    --warning-border: #fde68a;
-
-    --radius-sm: 6px;
-    --radius-md: 10px;
+    --success-tint: #dcfce7;
+    --cyan: #0ea5e9;
+    --amber: #f59e0b;
     --radius-lg: 14px;
-
-    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --radius-md: 10px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
+  html, body {
     max-width: 100%;
     overflow-x: hidden;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    background: var(--bg-canvas);
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg-app);
     color: var(--text-primary);
-    line-height: 1.6;
-    font-size: 15px;
-    max-width: 100%;
-    overflow-x: hidden;
+    line-height: 1.45;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* App Shell */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
   }
 
-  .num {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 2px;
-  }
-
-  /* Icon helpers */
-  .icon-box {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-md);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: var(--bg-subtle);
-    color: var(--text-secondary);
-  }
-  .icon-box.blue { background: var(--accent-tint-strong); color: var(--accent-primary); }
-  .icon-box.green { background: var(--success-tint-strong); color: var(--success-text); }
-  .icon-box.amber { background: var(--warning-tint); color: var(--warning-text); border: 1px solid var(--warning-border); }
-
-  .sec-icon {
-    width: 20px;
-    height: 20px;
-    color: var(--accent-primary);
-    flex-shrink: 0;
-  }
-  .sec-icon.green { color: var(--success-text); }
-  .sec-icon.navy { color: var(--text-primary); }
-
-  /* Sticky Top Control Bar */
-  .topbar {
+  /* Sidebar */
+  .sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
     position: sticky;
     top: 0;
+    height: 100vh;
+    flex-shrink: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border-default);
   }
 
-  .topbar-inner {
-    max-width: 1380px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .topbar-left {
+  .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    flex: 1 1 320px;
-    min-width: 0;
-    flex-wrap: wrap;
+    padding: 4px 8px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 16px;
   }
-
-  .search-box {
-    position: relative;
-    flex: 1 1 230px;
-    max-width: 320px;
-    min-width: 180px;
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 900;
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
   }
+  .brand-title { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #94a3b8; }
 
-  .search-icon {
-    position: absolute;
-    left: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 16px;
-    height: 16px;
-    color: var(--text-muted);
-    pointer-events: none;
+  .nav-group-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    padding: 8px 10px 6px;
   }
-
-  .search-input {
-    width: 100%;
-    height: 38px;
-    padding: 0 32px 0 35px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-md);
-    font-size: 13.5px;
-    color: var(--text-primary);
-    background: var(--bg-surface);
-    transition: border-color 0.15s, box-shadow 0.15s;
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 18px;
   }
-
-  .search-input::placeholder { color: var(--text-muted); }
-  .search-input:focus {
-    outline: none;
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-  }
-
-  .search-clear {
-    position: absolute;
-    right: 7px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    border-radius: 4px;
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    line-height: 1;
-  }
-  .search-clear.visible { display: inline-flex; }
-  .search-clear:hover { background: var(--bg-subtle); color: var(--text-primary); }
-
-  .filter-pills {
+  .nav-item {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+  .nav-item.active { background: var(--accent); color: #fff; }
+  .nav-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    color: #fff;
   }
 
-  .pill-btn {
-    height: 34px;
-    padding: 0 12px;
-    border: 1px solid var(--border-default);
-    background: var(--bg-surface);
-    color: var(--text-secondary);
-    border-radius: 999px;
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cont-box {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .cont-label { font-size: 11.5px; color: #94a3b8; font-weight: 600; margin-bottom: 8px; display: block; }
+  .seg-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .seg-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255,255,255,0.08);
+    color: #cbd5e1;
+    font-family: inherit;
+  }
+  .seg-btn[aria-pressed="true"] { background: #ffffff; color: var(--sidebar-bg); }
+
+  .btn-side-print {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: transparent;
+    color: #e2e8f0;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
+  }
+  .btn-side-print:hover { background: var(--sidebar-hover); color: #fff; }
+
+  /* Main Workspace */
+  .main-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
 
-  .pill-btn:hover {
+  /* Topbar */
+  .topbar {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-default);
+    padding: 14px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    flex-wrap: wrap;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .mobile-menu-btn {
+    display: none;
     background: var(--bg-subtle);
-    border-color: var(--border-strong);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    padding: 7px 9px;
+    cursor: pointer;
     color: var(--text-primary);
   }
-
-  .pill-btn[aria-pressed="true"] {
-    background: var(--text-primary);
-    border-color: var(--text-primary);
-    color: #ffffff;
-  }
+  .page-title { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+  .page-sub { font-size: 12.5px; color: var(--text-muted); }
 
   .topbar-right {
     display: flex;
@@ -220,349 +223,303 @@
     gap: 10px;
     flex-wrap: wrap;
   }
-
-  .contingency-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-md);
-    padding: 4px 5px 4px 12px;
+  .search-box {
+    position: relative;
+    width: 240px;
   }
-
-  .contingency-label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    white-space: nowrap;
+  .search-box svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
   }
-
-  .seg-group {
-    display: inline-flex;
-    gap: 2px;
-  }
-
-  .seg-btn {
-    height: 28px;
-    padding: 0 10px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--text-secondary);
-    border-radius: var(--radius-sm);
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .seg-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.7); }
-
-  .seg-btn[aria-pressed="true"] {
-    background: var(--bg-surface);
-    color: var(--accent-primary);
-    border-color: var(--border-default);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-  }
-
-  .btn-print {
-    height: 36px;
-    padding: 0 13px;
+  .search-input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
     border: 1px solid var(--border-strong);
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    border-radius: var(--radius-md);
+    border-radius: 9px;
     font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: background 0.15s;
-    white-space: nowrap;
-  }
-
-  .btn-print:hover { background: var(--bg-subtle); }
-
-  /* Main Container */
-  .container {
-    max-width: 1380px;
-    margin: 0 auto;
-    padding: 28px 24px 64px;
-  }
-
-  /* Page Header */
-  .page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent-primary);
-    margin-bottom: 6px;
-  }
-
-  .page-header h1 {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: inherit;
+    background: var(--bg-subtle);
     color: var(--text-primary);
-    line-height: 1.25;
-    margin-bottom: 8px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+  .content {
+    padding: 22px 26px 40px;
+    max-width: 1400px;
+    width: 100%;
   }
 
-  .page-subtitle {
-    font-size: 14px;
-    color: var(--text-secondary);
-    max-width: 840px;
-    line-height: 1.55;
-  }
+  /* Views */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
 
-  .brand-pill {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-end;
-    background: var(--text-primary);
-    color: #ffffff;
-    padding: 11px 16px;
-    border-radius: var(--radius-md);
-    font-size: 12.5px;
-    font-weight: 700;
-    line-height: 1.4;
-    flex-shrink: 0;
-  }
-
-  .brand-pill span {
-    font-weight: 500;
-    color: #cbd5e1;
-    font-size: 11.5px;
-  }
-
-  /* 3-Card KPI Grid */
+  /* KPI Row */
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
   }
-
   .kpi-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-lg);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
-
-  .kpi-card.kpi-blue {
-    background: var(--accent-tint);
-    border-color: var(--accent-border);
+  .kpi-card.primary {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    color: #ffffff;
+    border-color: #1d4ed8;
   }
-
   .kpi-top {
     display: flex;
-    align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
-  }
-
-  .kpi-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-secondary);
-    display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    margin-bottom: 10px;
   }
-
-  .kpi-card.kpi-blue .kpi-label { color: #1e3a8a; }
-
-  .kpi-badge {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--bg-surface);
-    border: 1px solid var(--accent-border);
-    color: var(--accent-primary);
-  }
-
-  .kpi-value {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-    line-height: 1.2;
-  }
-
-  .kpi-card.kpi-blue .kpi-value { color: var(--accent-primary); }
-
-  .kpi-sub {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-
-  /* Section Headers */
-  .section {
-    margin-bottom: 34px;
-  }
-
-  .section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-
-  .section-title {
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--text-primary);
-    letter-spacing: -0.01em;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .section-meta {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  /* 4 Visual Batch Cards */
-  .batch-grid {
+  .kpi-label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi-card.primary .kpi-label { color: #dbeafe; }
+  .kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--accent-tint);
+    color: var(--accent);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
+    place-items: center;
   }
+  .kpi-card.primary .kpi-icon { background: rgba(255,255,255,0.18); color: #fff; }
+  .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .kpi-sub { font-size: 12.5px; color: var(--text-muted); }
+  .kpi-card.primary .kpi-sub { color: #dbeafe; }
 
-  .batch-card {
-    text-align: left;
+  /* Charts Row */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .card {
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-lg);
-    padding: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .card-title { font-size: 15px; font-weight: 800; color: var(--text-primary); }
+  .card-sub { font-size: 12px; color: var(--text-muted); }
+
+  /* Donut Chart */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .donut-svg-box {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    flex-shrink: 0;
+    margin: 0 auto;
+  }
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+  }
+  .donut-center-val { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+  .donut-center-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+  .legend-list {
+    flex: 1;
+    min-width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
     cursor: pointer;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  .legend-item:hover { background: var(--bg-subtle); }
+  .legend-left { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text-primary); }
+  .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .legend-val { font-weight: 700; color: var(--text-secondary); }
+
+  /* Stacked Bar Chart */
+  .bar-chart {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    width: 100%;
-    font-family: inherit;
-    color: inherit;
   }
-
-  .batch-card:hover {
-    border-color: var(--border-strong);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-  }
-
-  .batch-card[aria-pressed="true"] {
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
-    background: #fcfdff;
-  }
-
-  .batch-card.dimmed {
-    opacity: 0.58;
-  }
-
-  .batch-card-top {
+  .bar-row { display: flex; flex-direction: column; gap: 5px; }
+  .bar-row-head {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
   }
-
-  .batch-head-left {
+  .bar-track {
+    height: 22px;
+    background: var(--bg-subtle);
+    border-radius: 7px;
+    overflow: hidden;
     display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    min-width: 0;
   }
-
-  .batch-code {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    line-height: 1.35;
-  }
-
-  .batch-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-primary);
-    line-height: 1.35;
-    margin-top: 2px;
-  }
-
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 700;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .status-pill.ready {
-    background: var(--success-tint-strong);
-    color: var(--success-text);
-  }
-
-  .status-pill.pending {
-    background: var(--warning-tint);
-    color: var(--warning-text);
-    border: 1px solid var(--warning-border);
-  }
-
-  .batch-metrics {
+  .bar-seg-goods { background: #0f172a; height: 100%; }
+  .bar-seg-ship { background: #2563eb; height: 100%; }
+  .bar-seg-vat { background: #38bdf8; height: 100%; }
+  .bar-legend {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-top: 12px;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--border-default);
-  }
-
-  .batch-metrics > div {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .bm-label {
     font-size: 12px;
     color: var(--text-secondary);
     font-weight: 600;
   }
+  .bar-legend span { display: inline-flex; align-items: center; gap: 6px; }
 
-  .bm-val {
-    font-size: 18px;
+  /* Batch Cards Grid */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .section-title { font-size: 15.5px; font-weight: 800; color: var(--text-primary); }
+  .batch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .batch-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .batch-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.10);
+    transform: translateY(-2px);
+  }
+  .batch-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .batch-code { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+  .batch-name { font-size: 15px; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--success-tint);
+    color: var(--success-text);
+    white-space: nowrap;
+  }
+  .batch-total-lbl { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+  .batch-total-val { font-size: 20px; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
+  .share-track { height: 6px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .share-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--border-default); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  thead.navy th { background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 700; }
+  thead.blue th { background: var(--accent-dark); color: #fff; font-size: 12.5px; font-weight: 700; }
+  tbody tr:nth-child(even) td { background: var(--bg-subtle); }
+  tr.row-highlight-blue td {
+    background: #dbeafe !important;
+    color: #1e3a8a;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+  }
+  tr.row-highlight-blue td:last-child { background: var(--accent-dark) !important; color: #fff; font-size: 15px; }
+  .batch-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    margin-right: 6px;
+  }
+  .sub-note { display: block; font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+  .text-blue { color: var(--accent-dark); font-weight: 700; }
+  .text-green { color: var(--success-text); font-weight: 700; }
+
+  /* Filter Pills */
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill-btn {
+    border: 1px solid var(--border-default);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pill-btn[aria-pressed="true"] { background: var(--sidebar-bg); color: #fff; border-color: var(--sidebar-bg); }
+
+  /* Simulator input */
+  .sim-input {
+    width: 120px;
+    padding: 6px 10px;
+    border: 1.5px solid #93c5fd;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--accent-dark);
   }
 
-  /* Batch Detail Modal */
+  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -572,20 +529,19 @@
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 18px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-dialog {
     background: var(--bg-surface);
-    border: 1px solid var(--border-default);
     border-radius: 16px;
-    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
     width: 100%;
-    max-width: 780px;
+    max-width: 740px;
     max-height: 88vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
   }
   .modal-header {
     padding: 18px 22px;
@@ -595,1380 +551,822 @@
     align-items: flex-start;
     gap: 12px;
   }
-  .modal-title { font-size: 18px; font-weight: 800; color: var(--text-primary); }
-  .modal-sub { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+  .modal-title { font-size: 17px; font-weight: 800; }
+  .modal-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
   .modal-close {
     background: var(--bg-subtle);
     border: 1px solid var(--border-default);
-    color: var(--text-secondary);
+    border-radius: 8px;
     width: 32px;
     height: 32px;
-    border-radius: 8px;
     font-size: 18px;
     cursor: pointer;
-    flex-shrink: 0;
   }
-  .modal-close:hover { background: var(--border-default); color: var(--text-primary); }
   .modal-body { padding: 18px 22px; overflow-y: auto; }
-  .modal-kpis {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .modal-kpi {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-default);
-    border-radius: 10px;
-    padding: 12px 14px;
-  }
-  .modal-kpi.blue { background: var(--accent-tint); border-color: #93c5fd; }
-  .modal-kpi.green { background: var(--success-tint); border-color: #bbf7d0; }
-  .modal-kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
-  .modal-kpi-val { font-size: 18px; font-weight: 800; margin-top: 4px; color: var(--text-primary); }
-  .modal-kpi.blue .modal-kpi-val { color: var(--accent-primary); }
-  .modal-kpi.green .modal-kpi-val { color: var(--success-text); }
+  .modal-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  .modal-kpi { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: 10px; padding: 12px 14px; }
+  .modal-kpi.blue { background: var(--accent-tint); border-color: var(--accent-border); }
+  .modal-kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+  .modal-kpi-val { font-size: 19px; font-weight: 800; margin-top: 4px; }
+  .modal-kpi.blue .modal-kpi-val { color: var(--accent-dark); }
   .modal-footer {
-    padding: 14px 22px;
+    padding: 12px 22px;
     border-top: 1px solid var(--border-default);
+    background: var(--bg-subtle);
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    background: var(--bg-subtle);
+  }
+  .btn-ghost {
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
   }
   .btn-primary {
-    background: var(--accent-primary);
-    color: #ffffff;
+    background: var(--accent);
+    color: #fff;
     border: none;
-    padding: 8px 16px;
+    padding: 7px 16px;
     border-radius: 8px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+    font-family: inherit;
   }
-  .btn-primary:hover { background: #1e40af; }
-  @media (max-width: 640px) {
+
+  /* Responsive */
+  @media (max-width: 1140px) {
+    .charts-grid { grid-template-columns: 1fr; }
+    .batch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .sidebar {
+      position: fixed;
+      left: -260px;
+      transition: left 0.2s ease;
+    }
+    .sidebar.open { left: 0; }
+    .mobile-menu-btn { display: inline-flex; }
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .content { padding: 16px 14px 32px; }
+    .topbar { padding: 12px 14px; }
+    .batch-grid { grid-template-columns: 1fr; }
+    .search-box { width: 100%; }
     .modal-kpis { grid-template-columns: 1fr; }
   }
-
-  .bm-val.blue { color: var(--accent-primary); }
-  .bm-val.green { color: var(--success-text); }
-  .bm-val.amber { color: var(--warning-text); }
-
-  .share-wrap {
-    margin-top: auto;
-  }
-
-  .share-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--text-secondary);
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-
-  .share-track {
-    height: 7px;
-    background: var(--bg-subtle);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .share-fill {
-    height: 100%;
-    background: var(--accent-primary);
-    border-radius: 999px;
-  }
-
-  /* Tables */
-  .card-surface {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  .table-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    min-width: 900px;
-  }
-
-  th, td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--border-default);
-    text-align: right;
-    vertical-align: middle;
-  }
-
-  th {
-    background: var(--bg-subtle);
-    color: var(--text-secondary);
-    font-size: 12.5px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  th:first-child, td:first-child {
-    text-align: left;
-  }
-
-  thead.navy th {
-    background: var(--text-primary);
-    color: #ffffff;
-  }
-
-  thead.blue th {
-    background: var(--accent-primary);
-    color: #ffffff;
-  }
-
-  th .th-sub {
-    display: block;
-    font-weight: 500;
-    font-size: 11.5px;
-    opacity: 0.85;
-    margin-top: 2px;
-  }
-
-  tbody tr:hover td {
-    background: #f8fafc;
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  td:first-child {
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-
-  .sub-note {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  /* Highlighted Rows */
-  tr.row-highlight-blue td {
-    background: var(--accent-tint) !important;
-    color: #1e3a8a;
-    font-weight: 800;
-    font-size: 14px;
-    border-top: 2px solid var(--accent-primary);
-    border-bottom: 2px solid var(--accent-primary);
-    padding-top: 14px;
-    padding-bottom: 14px;
-  }
-
-  tr.row-highlight-blue td:first-child {
-    border-left: 4px solid var(--accent-primary);
-  }
-
-  tr.row-highlight-blue td:last-child {
-    background: var(--accent-primary) !important;
-    color: #ffffff;
-    font-size: 15px;
-  }
-
-  tr.row-highlight-green td {
-    background: var(--success-tint-strong) !important;
-    color: var(--success-text);
-    font-weight: 800;
-  }
-
-  tr.row-highlight-green td:last-child {
-    font-size: 14.5px;
-  }
-
-  tbody td.col-active-batch {
-    background: #f8fbff !important;
-  }
-
-  thead.navy th.col-active-batch {
-    background: var(--accent-primary) !important;
-    color: #ffffff !important;
-  }
-
-  .text-blue { color: var(--accent-primary); font-weight: 700; }
-  .text-green { color: var(--success-text); font-weight: 700; }
-  .text-amber { color: var(--warning-text); font-weight: 700; }
-  .muted { color: var(--text-muted); font-style: italic; font-weight: 500; }
-
-  /* Accordion ("Giải nghĩa chi tiết") */
-  .accordion-actions {
-    display: flex;
-    gap: 8px;
-  }
-
-  .btn-ghost {
-    height: 32px;
-    padding: 0 11px;
-    border: 1px solid var(--border-default);
-    background: var(--bg-surface);
-    color: var(--text-secondary);
-    border-radius: var(--radius-sm);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .btn-ghost:hover { background: var(--bg-subtle); color: var(--text-primary); }
-
-  .accordion-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .acc-item {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-  }
-
-  .acc-item[open] {
-    border-color: var(--border-strong);
-  }
-
-  .acc-summary {
-    list-style: none;
-    padding: 14px 18px;
-    cursor: pointer;
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: center;
-    gap: 12px;
-    user-select: none;
-    transition: background 0.12s;
-  }
-
-  .acc-summary::-webkit-details-marker { display: none; }
-  .acc-summary:hover { background: var(--bg-canvas); }
-
-  .acc-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .acc-icon {
-    width: 18px;
-    height: 18px;
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-
-  .acc-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .acc-val {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--text-primary);
-  }
-
-  .acc-val.blue { color: var(--accent-primary); }
-  .acc-val.green { color: var(--success-text); }
-  .acc-val.amber { color: var(--warning-text); }
-
-  .acc-chevron {
-    width: 18px;
-    height: 18px;
-    color: var(--text-muted);
-    transition: transform 0.2s;
-    flex-shrink: 0;
-  }
-
-  .acc-item[open] .acc-chevron {
-    transform: rotate(180deg);
-  }
-
-  .acc-body {
-    padding: 13px 18px 15px 46px;
-    border-top: 1px solid var(--border-default);
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    background: var(--bg-canvas);
-    line-height: 1.6;
-  }
-
-  /* Callout */
-  .callout {
-    margin-top: 14px;
-    background: var(--accent-tint);
-    border: 1px solid var(--accent-border);
-    border-left: 4px solid var(--accent-primary);
-    border-radius: var(--radius-md);
-    padding: 14px 18px;
-    font-size: 13.5px;
-    color: #1e3a8a;
-    line-height: 1.6;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  /* SKU Table Enhancements */
-  .sku-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 13px 16px;
-    border-bottom: 1px solid var(--border-default);
-    background: var(--bg-surface);
-    flex-wrap: wrap;
-  }
-
-  .sku-count {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--text-secondary);
-  }
-
-  .batch-tag {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 4px;
-    background: var(--bg-subtle);
-    color: var(--text-secondary);
-    margin-right: 6px;
-  }
-
-  .margin-pill {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--success-tint-strong);
-    color: var(--success-text);
-  }
-
-  .empty-state {
-    padding: 40px 20px;
-    text-align: center;
-    color: var(--text-secondary);
-  }
-
-  .empty-state h3 {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 6px;
-  }
-
-  .empty-state p {
-    font-size: 13.5px;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-  }
-
-  /* Simulator Section */
-  .sim-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 16px;
-    border-bottom: 1px solid var(--border-default);
-    background: var(--bg-surface);
-    flex-wrap: wrap;
-  }
-
-  .sim-presets {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .sim-input {
-    width: 128px;
-    height: 36px;
-    padding: 0 10px;
-    border: 1.5px solid var(--accent-border);
-    border-radius: var(--radius-sm);
-    font-size: 14px;
-    font-weight: 700;
-    text-align: right;
-    color: var(--accent-primary);
-    background: var(--bg-surface);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .sim-input:focus {
-    outline: none;
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
-  }
-
-  /* Footer */
-  .footer {
-    margin-top: 32px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border-default);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
-
-  /* Responsive & Zero Overflow Guarantees */
-  .topbar, .topbar-inner, .container, .section, .card-surface, .table-wrap {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  .kpi-card, .batch-card, .acc-item, .topbar-left, .topbar-right,
-  .batch-card-top > div, .kpi-label, .sim-toolbar, .sim-presets, .section-head, .page-header, .callout {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  @media (max-width: 1080px) {
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .batch-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 640px) {
-    body { font-size: 14px; }
-    .topbar-inner { padding: 10px 12px; gap: 8px; }
-    .topbar-left { flex: 1 1 100%; }
-    .search-box { flex: 1 1 100%; max-width: 100%; min-width: 0; }
-    .topbar-right { width: 100%; justify-content: space-between; }
-    .contingency-wrap { flex-wrap: wrap; }
-    .container { padding: 16px 12px 44px; }
-    .page-header h1 { font-size: 20px; }
-    .kpi-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .batch-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .acc-summary {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 6px 10px;
-      padding: 12px 14px;
-    }
-    .acc-val {
-      grid-column: 1 / 2;
-      font-size: 13.5px;
-      white-space: normal;
-    }
-    .acc-chevron {
-      grid-column: 2 / 3;
-      grid-row: 1 / 3;
-    }
-    .acc-body { padding: 12px 14px; }
-  }
-
-  /* Print CSS */
   @media print {
-    body { background: #ffffff; font-size: 12px; }
-    .topbar, .btn-print, .accordion-actions, .sim-presets { display: none !important; }
-    .container { max-width: 100%; padding: 0; }
-    .kpi-card, .batch-card, .card-surface, .acc-item {
-      box-shadow: none !important;
-      break-inside: avoid;
-    }
-    .section { break-inside: avoid; }
-    table { min-width: 0; font-size: 11px; }
-    th, td { padding: 6px 8px; }
-    .sim-input { border: none; padding: 0; width: auto; }
+    .sidebar, .topbar, .pill-row { display: none !important; }
+    .view-panel { display: block !important; margin-bottom: 24px; }
+    body { background: #fff; }
   }
 </style>
 </head>
 <body>
+<div class="app-shell">
 
-  <!-- 1. STICKY TOP BAR -->
-  <header class="topbar" role="banner">
-    <div class="topbar-inner">
-      <div class="topbar-left">
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input
-            id="sku-search"
-            class="search-input"
-            type="search"
-            placeholder="Tìm mã hoặc tên sản phẩm..."
-            aria-label="Tìm mã sản phẩm, tên sản phẩm hoặc lô hàng"
-          >
-          <button id="search-clear" class="search-clear" type="button" aria-label="Xóa từ khóa tìm kiếm">&times;</button>
-        </div>
-
-        <nav class="filter-pills" aria-label="Lọc theo lô hàng">
-          <button class="pill-btn" type="button" data-batch="all" aria-pressed="true">Tất cả (4 lô)</button>
-          <button class="pill-btn" type="button" data-batch="1" aria-pressed="false">Lô 1: Anita</button>
-          <button class="pill-btn" type="button" data-batch="2" aria-pressed="false">Lô 2: Cốc TKK</button>
-          <button class="pill-btn" type="button" data-batch="3" aria-pressed="false">Lô 3: Nồi chiên</button>
-          <button class="pill-btn" type="button" data-batch="4" aria-pressed="false">Lô 4: Quạt TEIOE</button>
-        </nav>
-      </div>
-
-      <div class="topbar-right">
-        <div class="contingency-wrap" role="group" aria-label="Chọn mức dự trù phát sinh">
-          <span class="contingency-label">Quỹ dự phòng:</span>
-          <div class="seg-group">
-            <button class="seg-btn" type="button" data-cont="0" aria-pressed="false">0%</button>
-            <button class="seg-btn" type="button" data-cont="3" aria-pressed="true">3%</button>
-            <button class="seg-btn" type="button" data-cont="5" aria-pressed="false">5%</button>
-          </div>
-        </div>
-        <button class="btn-print" type="button" onclick="window.print()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect width="12" height="8" x="6" y="14"></rect>
-          </svg>
-          In / Xuất PDF
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- PAGE HEADER -->
-    <div class="page-header">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">3AE</div>
       <div>
-        <div class="eyebrow">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          Phòng Kinh Doanh • Thuế nhập khẩu 0% (Form E) • Thuế GTGT 8%
-        </div>
-        <h1>Tổng Hợp Chi Phí Nhập Kho 4 Lô Hàng</h1>
-        <p class="page-subtitle">
-          Bếp Anita • Cốc TKK2049 • Nồi chiên Ningbo TT • Quạt TEIOE
-        </p>
-      </div>
-      <div class="brand-pill">
-        GIA DỤNG THÔNG MINH 3AE
-        <span>Cập nhật: 30/11/2026 • Đơn vị: VNĐ</span>
+        <div class="brand-title">Gia Dụng 3AE</div>
+        <div class="brand-sub">Import Cost Dashboard</div>
       </div>
     </div>
 
-    <!-- 3-CARD KPI GRID -->
-    <section class="kpi-grid" aria-label="Chỉ số tổng hợp 4 lô">
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <div class="kpi-label">Tổng số lượng hàng (4 lô)</div>
-          <span class="icon-box" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>
-          </span>
-        </div>
-        <div class="kpi-value num">17.280 sản phẩm</div>
-        <div class="kpi-sub">Lô 1: 3.000 • Lô 2: 10.000 • Lô 3: 1.280 • Lô 4: 3.000</div>
-      </div>
+    <div class="nav-group-label">Điều hướng</div>
+    <nav class="nav-list" aria-label="Menu chính">
+      <button class="nav-item active" type="button" data-view="dashboard" onclick="switchView('dashboard', this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        Tổng quan
+      </button>
+      <button class="nav-item" type="button" data-view="costs" onclick="switchView('costs', this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        Bảng chi phí 4 lô
+        <span class="nav-badge">4</span>
+      </button>
+      <button class="nav-item" type="button" data-view="skus" onclick="switchView('skus', this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+        Sản phẩm (SKU)
+        <span class="nav-badge">10</span>
+      </button>
+      <button class="nav-item" type="button" data-view="simulator" onclick="switchView('simulator', this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/></svg>
+        Thử giá Lô 4
+      </button>
+    </nav>
 
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <div class="kpi-label">Vốn thuần chưa thuế (4 lô)</div>
-          <span class="icon-box" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
-          </span>
+    <div class="sidebar-footer">
+      <div class="cont-box">
+        <span class="cont-label">Quỹ dự phòng phát sinh</span>
+        <div class="seg-group" role="group" aria-label="Chọn dự phòng">
+          <button class="seg-btn" type="button" data-cont="0" aria-pressed="false" onclick="setContingency(0)">0%</button>
+          <button class="seg-btn" type="button" data-cont="3" aria-pressed="true" onclick="setContingency(3)">3%</button>
+          <button class="seg-btn" type="button" data-cont="5" aria-pressed="false" onclick="setContingency(5)">5%</button>
         </div>
-        <div class="kpi-value num">3.178.356.771 đ</div>
-        <div class="kpi-sub">Tiền hàng 2.905.728.651 đ + Phí vận chuyển 272.628.120 đ</div>
       </div>
+      <button class="btn-side-print" type="button" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        In / Xuất PDF
+      </button>
+    </div>
+  </aside>
 
-      <div class="kpi-card kpi-blue">
-        <div class="kpi-top">
-          <div class="kpi-label">
-            <span>Ngân sách về kho an toàn</span>
-            <span class="kpi-badge" id="kpi-cont-badge">Dự phòng 3%</span>
+  <!-- MAIN WORKSPACE -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" type="button" aria-label="Mở menu" onclick="document.getElementById('sidebar').classList.toggle('open')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div>
+          <div class="page-title" id="topbar-title">Tổng Quan Nhập Khẩu 4 Lô</div>
+          <div class="page-sub">Thuế nhập khẩu 0% (Form E) • Thuế GTGT 8% • 17.280 sản phẩm</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search" class="search-input" type="search" placeholder="Tìm nhanh mã sản phẩm..." oninput="handleSearch(this.value)">
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- VIEW 1: DASHBOARD OVERVIEW -->
+      <section id="view-dashboard" class="view-panel active">
+        <!-- 3 KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Tổng số lượng hàng</span>
+              <span class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+            </div>
+            <div class="kpi-value num">17.280 sp</div>
+            <div class="kpi-sub">4 lô hàng • 10 mã sản phẩm</div>
           </div>
-          <span class="icon-box blue" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-        </div>
-        <div class="kpi-value num" id="kpi-safe-budget">3.526.777.468 đ</div>
-        <div class="kpi-sub" id="kpi-safe-sub">
-          Về kho (gồm thuế GTGT 8%): 3.431.424.765 đ + Dự phòng: 95.352.703 đ
-        </div>
-      </div>
-    </section>
 
-    <!-- 2. VISUAL BATCH CARDS -->
-    <section class="section" aria-label="Tổng quan 4 lô hàng">
-      <div class="section-head">
-        <h2 class="section-title">
-          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-          Tổng quan 4 lô hàng (Nhấn vào thẻ để lọc nhanh)
-        </h2>
-        <span class="section-meta" id="batch-filter-status">Đang hiển thị tất cả 4 lô (10 mã sản phẩm)</span>
-      </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Vốn thuần chưa thuế</span>
+              <span class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+            </div>
+            <div class="kpi-value num">3.178.356.771 đ</div>
+            <div class="kpi-sub">Tiền hàng 2,906 tỷ + Vận chuyển 272,6 tr</div>
+          </div>
 
-      <div class="batch-grid">
-        <!-- Batch 1 -->
-        <button class="batch-card" type="button" data-batch-card="1" aria-pressed="false">
-          <div class="batch-card-top">
-            <div class="batch-head-left">
-              <span class="icon-box blue" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M20 12v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6v-4"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>
-              </span>
+          <div class="kpi-card primary">
+            <div class="kpi-top">
+              <span class="kpi-label">Ngân sách về kho (<span id="kpi-cont-badge">Dự phòng 3%</span>)</span>
+              <span class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
+            </div>
+            <div class="kpi-value num" id="kpi-safe-budget">3.526.777.468 đ</div>
+            <div class="kpi-sub" id="kpi-safe-sub">Về kho (+Thuế 8%): 3.431.424.765 đ + Dự phòng: 95.352.703 đ</div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="charts-grid">
+          <!-- Donut Chart -->
+          <div class="card">
+            <div class="card-head">
               <div>
-                <div class="batch-code">Lô 1 • 3.000 sản phẩm • 95% Container 40HQ</div>
+                <div class="card-title">Tỷ trọng vốn về kho theo lô</div>
+                <div class="card-sub">Nhấn vào lô để xem chi tiết</div>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut-svg-box">
+                <svg viewBox="0 0 42 42" width="170" height="170" style="transform: rotate(-90deg);">
+                  <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="5.5"></circle>
+                  <!-- Lô 2: 35.11% -->
+                  <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#0f172a" stroke-width="5.5" stroke-dasharray="35.11 64.89" stroke-dashoffset="0"></circle>
+                  <!-- Lô 1: 33.51% -->
+                  <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#2563eb" stroke-width="5.5" stroke-dasharray="33.51 66.49" stroke-dashoffset="-35.11"></circle>
+                  <!-- Lô 3: 24.73% -->
+                  <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#0ea5e9" stroke-width="5.5" stroke-dasharray="24.73 75.27" stroke-dashoffset="-68.62"></circle>
+                  <!-- Lô 4: 6.65% -->
+                  <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#f59e0b" stroke-width="5.5" stroke-dasharray="6.65 93.35" stroke-dashoffset="-93.35"></circle>
+                </svg>
+                <div class="donut-center">
+                  <span class="donut-center-val num">3,431 tỷ</span>
+                  <span class="donut-center-lbl">Về kho (+Thuế)</span>
+                </div>
+              </div>
+              <div class="legend-list">
+                <div class="legend-item" onclick="openBatchModal('2')">
+                  <span class="legend-left"><span class="dot" style="background:#0f172a"></span>Lô 2: Cốc TKK2049</span>
+                  <span class="legend-val num">35,1%</span>
+                </div>
+                <div class="legend-item" onclick="openBatchModal('1')">
+                  <span class="legend-left"><span class="dot" style="background:#2563eb"></span>Lô 1: Bếp Anita</span>
+                  <span class="legend-val num">33,5%</span>
+                </div>
+                <div class="legend-item" onclick="openBatchModal('3')">
+                  <span class="legend-left"><span class="dot" style="background:#0ea5e9"></span>Lô 3: Nồi chiên</span>
+                  <span class="legend-val num">24,7%</span>
+                </div>
+                <div class="legend-item" onclick="openBatchModal('4')">
+                  <span class="legend-left"><span class="dot" style="background:#f59e0b"></span>Lô 4: Quạt TEIOE</span>
+                  <span class="legend-val num">6,7%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stacked Bar Chart -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Cấu trúc chi phí từng lô (Tiền hàng • Vận chuyển • Thuế 8%)</div>
+                <div class="card-sub">So sánh quy mô vốn đầu vào về kho giữa 4 lô</div>
+              </div>
+            </div>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <div class="bar-row-head"><span>Lô 2: Cốc TKK2049 (10.000 sp)</span><span class="num">1.204.728.000 đ</span></div>
+                <div class="bar-track">
+                  <div class="bar-seg-goods" style="width: 87.4%;"></div>
+                  <div class="bar-seg-ship" style="width: 5.3%;"></div>
+                  <div class="bar-seg-vat" style="width: 7.3%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-row-head"><span>Lô 1: Bếp Anita (3.000 sp)</span><span class="num">1.150.002.000 đ</span></div>
+                <div class="bar-track" style="width: 95.46%;">
+                  <div class="bar-seg-goods" style="width: 83.8%;"></div>
+                  <div class="bar-seg-ship" style="width: 8.8%;"></div>
+                  <div class="bar-seg-vat" style="width: 7.4%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-row-head"><span>Lô 3: Nồi chiên Ningbo TT (1.280 sp)</span><span class="num">848.463.765 đ</span></div>
+                <div class="bar-track" style="width: 70.43%;">
+                  <div class="bar-seg-goods" style="width: 80.5%;"></div>
+                  <div class="bar-seg-ship" style="width: 12.1%;"></div>
+                  <div class="bar-seg-vat" style="width: 7.4%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-row-head"><span>Lô 4: Quạt TEIOE (3.000 sp)</span><span class="num">228.231.000 đ</span></div>
+                <div class="bar-track" style="width: 18.94%;">
+                  <div class="bar-seg-goods" style="width: 90.3%;"></div>
+                  <div class="bar-seg-ship" style="width: 2.3%;"></div>
+                  <div class="bar-seg-vat" style="width: 7.4%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="bar-legend">
+              <span><span class="dot" style="background:#0f172a"></span>Tiền hàng tại nhà máy</span>
+              <span><span class="dot" style="background:#2563eb"></span>Phí vận chuyển</span>
+              <span><span class="dot" style="background:#38bdf8"></span>Thuế GTGT NK 8% (khấu trừ)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 BATCH CARDS -->
+        <div class="section-head">
+          <div class="section-title">4 Lô hàng đang chọn (Nhấn thẻ để mở chi tiết)</div>
+          <button class="btn-ghost" type="button" onclick="switchViewByName('costs')">Xem bảng so sánh 4 lô →</button>
+        </div>
+        <div class="batch-grid">
+          <button class="batch-card" type="button" onclick="openBatchModal('1')">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 1 • 3.000 sp • 95% Cont 40HQ</div>
                 <div class="batch-name">Nồi lẩu &amp; Bếp nướng Anita</div>
               </div>
+              <span class="status-pill">✓ Đã chốt giá</span>
             </div>
-            <span class="status-pill ready">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Đã chốt giá
-            </span>
-          </div>
-          <div class="batch-metrics">
             <div>
-              <div class="bm-label">Tổng vốn về kho (+Thuế)</div>
-              <div class="bm-val blue num">1.150.002.000 đ</div>
-            </div>
-          </div>
-          <div class="share-wrap">
-            <div class="share-head">
-              <span>Tỷ trọng vốn về kho</span>
-              <span class="num">33,5%</span>
+              <div class="batch-total-lbl">Tổng vốn về kho (+Thuế)</div>
+              <div class="batch-total-val num">1.150.002.000 đ</div>
             </div>
             <div class="share-track"><div class="share-fill" style="width: 33.51%;"></div></div>
-          </div>
-        </button>
+          </button>
 
-        <!-- Batch 2 -->
-        <button class="batch-card" type="button" data-batch-card="2" aria-pressed="false">
-          <div class="batch-card-top">
-            <div class="batch-head-left">
-              <span class="icon-box blue" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
-              </span>
+          <button class="batch-card" type="button" onclick="openBatchModal('2')">
+            <div class="batch-top">
               <div>
-                <div class="batch-code">Lô 2 • 10.000 sản phẩm • 36 cái/thùng</div>
-                <div class="batch-name">Cốc giữ nhiệt TKK2049-450ML</div>
+                <div class="batch-code">Lô 2 • 10.000 sp • Cát Lái</div>
+                <div class="batch-name">Cốc giữ nhiệt TKK2049</div>
               </div>
+              <span class="status-pill">✓ Đã chốt giá</span>
             </div>
-            <span class="status-pill ready">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Đã chốt giá
-            </span>
-          </div>
-          <div class="batch-metrics">
             <div>
-              <div class="bm-label">Tổng vốn về kho (+Thuế)</div>
-              <div class="bm-val blue num">1.204.728.000 đ</div>
+              <div class="batch-total-lbl">Tổng vốn về kho (+Thuế)</div>
+              <div class="batch-total-val num">1.204.728.000 đ</div>
             </div>
-          </div>
-          <div class="share-wrap">
-            <div class="share-head">
-              <span>Tỷ trọng vốn về kho</span>
-              <span class="num">35,1%</span>
-            </div>
-            <div class="share-track"><div class="share-fill" style="width: 35.05%;"></div></div>
-          </div>
-        </button>
+            <div class="share-track"><div class="share-fill" style="width: 35.11%;"></div></div>
+          </button>
 
-        <!-- Batch 3 -->
-        <button class="batch-card" type="button" data-batch-card="3" aria-pressed="false">
-          <div class="batch-card-top">
-            <div class="batch-head-left">
-              <span class="icon-box blue" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="3"/><circle cx="12" cy="14" r="4"/><line x1="12" x2="12" y1="6" y2="6.01"/></svg>
-              </span>
+          <button class="batch-card" type="button" onclick="openBatchModal('3')">
+            <div class="batch-top">
               <div>
-                <div class="batch-code">Lô 3 • 1.280 sản phẩm • 1 Container 40 feet</div>
-                <div class="batch-name">Nồi chiên không dầu Ningbo TT</div>
+                <div class="batch-code">Lô 3 • 1.280 sp • 1 Cont 40ft</div>
+                <div class="batch-name">Nồi chiên không dầu</div>
               </div>
+              <span class="status-pill">✓ Đã chốt giá</span>
             </div>
-            <span class="status-pill ready">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Đã chốt giá
-            </span>
-          </div>
-          <div class="batch-metrics">
             <div>
-              <div class="bm-label">Tổng vốn về kho (+Thuế)</div>
-              <div class="bm-val blue num">848.463.765 đ</div>
+              <div class="batch-total-lbl">Tổng vốn về kho (+Thuế)</div>
+              <div class="batch-total-val num">848.463.765 đ</div>
             </div>
-          </div>
-          <div class="share-wrap">
-            <div class="share-head">
-              <span>Tỷ trọng vốn về kho</span>
-              <span class="num">24,7%</span>
-            </div>
-            <div class="share-track"><div class="share-fill" style="width: 24.68%;"></div></div>
-          </div>
-        </button>
+            <div class="share-track"><div class="share-fill" style="width: 24.73%;"></div></div>
+          </button>
 
-        <!-- Batch 4 -->
-        <button class="batch-card" type="button" data-batch-card="4" aria-pressed="false">
-          <div class="batch-card-top">
-            <div class="batch-head-left">
-              <span class="icon-box blue" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>
-              </span>
+          <button class="batch-card" type="button" onclick="openBatchModal('4')">
+            <div class="batch-top">
               <div>
-                <div class="batch-code">Lô 4 • 3.000 sản phẩm • 5% Container 40 feet</div>
-                <div class="batch-name">Quạt TEIOE (H22, H24, H26)</div>
+                <div class="batch-code">Lô 4 • 3.000 sp • Ghép 5% Cont</div>
+                <div class="batch-name">Quạt mini TEIOE</div>
               </div>
+              <span class="status-pill">✓ Đã chốt giá</span>
             </div>
-            <span class="status-pill ready">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              Đã chốt giá
-            </span>
-          </div>
-          <div class="batch-metrics">
             <div>
-              <div class="bm-label">Tổng vốn về kho (+Thuế)</div>
-              <div class="bm-val blue num">228.231.000 đ</div>
+              <div class="batch-total-lbl">Tổng vốn về kho (+Thuế)</div>
+              <div class="batch-total-val num">228.231.000 đ</div>
+            </div>
+            <div class="share-track"><div class="share-fill" style="width: 6.65%;"></div></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: COST COMPARISON TABLE -->
+      <section id="view-costs" class="view-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Bảng tổng hợp chi phí nhập kho 4 lô hàng</div>
+              <div class="card-sub">Đơn vị: VNĐ • Thuế nhập khẩu 0% Form E • Xe tải Lô 2 bao trọn gói (dự trù 15tr cho TH đặc biệt)</div>
             </div>
           </div>
-          <div class="share-wrap">
-            <div class="share-head">
-              <span>Tỷ trọng vốn về kho</span>
-              <span class="num">6,6%</span>
+          <div class="table-wrap">
+            <table>
+              <thead class="navy">
+                <tr>
+                  <th>Hạng mục chi phí</th>
+                  <th>Lô 1: Bếp Anita (3.000 sp)</th>
+                  <th>Lô 2: Cốc TKK (10.000 sp)</th>
+                  <th>Lô 3: Nồi chiên (1.280 sp)</th>
+                  <th>Lô 4: Quạt TEIOE (3.000 sp)</th>
+                  <th>TỔNG CỘNG (17.280 sp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tiền hàng tại nhà máy</td>
+                  <td class="num">963.585.000 đ</td>
+                  <td class="num">1.053.000.000 đ</td>
+                  <td class="num">682.953.651 đ</td>
+                  <td class="num">206.190.000 đ</td>
+                  <td class="num"><strong>2.905.728.651 đ</strong></td>
+                </tr>
+                <tr>
+                  <td>Phí vận chuyển</td>
+                  <td class="num">101.232.000 đ</td>
+                  <td class="num">63.600.000 đ</td>
+                  <td class="num">102.661.120 đ</td>
+                  <td class="num">5.135.000 đ</td>
+                  <td class="num"><strong>272.628.120 đ</strong></td>
+                </tr>
+                <tr>
+                  <td>Vốn thuần chưa thuế</td>
+                  <td class="num">1.064.817.000 đ</td>
+                  <td class="num">1.116.600.000 đ</td>
+                  <td class="num">785.614.771 đ</td>
+                  <td class="num">211.325.000 đ</td>
+                  <td class="num"><strong>3.178.356.771 đ</strong></td>
+                </tr>
+                <tr>
+                  <td>Thuế GTGT nhập khẩu 8%</td>
+                  <td class="num">85.185.000 đ</td>
+                  <td class="num">88.128.000 đ</td>
+                  <td class="num">62.848.994 đ</td>
+                  <td class="num">16.906.000 đ</td>
+                  <td class="num"><strong>253.067.994 đ</strong></td>
+                </tr>
+                <tr class="row-highlight-blue">
+                  <td>Tổng vốn về kho (+Thuế 8%)</td>
+                  <td class="num">1.150.002.000 đ</td>
+                  <td class="num">1.204.728.000 đ</td>
+                  <td class="num">848.463.765 đ</td>
+                  <td class="num">228.231.000 đ</td>
+                  <td class="num">3.431.424.765 đ</td>
+                </tr>
+                <tr>
+                  <td>Dự phòng phát sinh (3%–5%)</td>
+                  <td class="num">31,94 – 53,24 tr</td>
+                  <td class="num">33,50 – 55,83 tr</td>
+                  <td class="num">23,57 – 39,28 tr</td>
+                  <td class="num">6,34 – 10,57 tr</td>
+                  <td class="num"><strong>95.352.703 – 158.917.839 đ</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: 10 SKUs -->
+      <section id="view-skus" class="view-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Danh mục 10 mã sản phẩm</div>
+              <div class="card-sub" id="sku-count-label">Hiển thị 10 / 10 mã sản phẩm</div>
             </div>
-            <div class="share-track"><div class="share-fill" style="width: 6.64%;"></div></div>
           </div>
-        </button>
-      </div>
-    </section>
 
-    <!-- 3. 4-BATCH COMPARISON TABLE -->
-    <section class="section" aria-label="Bảng tổng hợp số liệu 4 lô hàng">
-      <div class="section-head">
-        <h2 class="section-title">
-          <svg class="sec-icon navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-          1. Bảng tổng hợp số liệu 4 lô hàng
-        </h2>
-        <span class="section-meta">Cuộn ngang trên màn hình nhỏ để xem đủ 4 lô</span>
-      </div>
+          <div class="pill-row">
+            <button class="pill-btn" type="button" data-batch="all" aria-pressed="true" onclick="setBatchFilter('all')">Tất cả (4 lô)</button>
+            <button class="pill-btn" type="button" data-batch="1" aria-pressed="false" onclick="setBatchFilter('1')">Lô 1: Bếp Anita</button>
+            <button class="pill-btn" type="button" data-batch="2" aria-pressed="false" onclick="setBatchFilter('2')">Lô 2: Cốc TKK2049</button>
+            <button class="pill-btn" type="button" data-batch="3" aria-pressed="false" onclick="setBatchFilter('3')">Lô 3: Nồi chiên</button>
+            <button class="pill-btn" type="button" data-batch="4" aria-pressed="false" onclick="setBatchFilter('4')">Lô 4: Quạt TEIOE</button>
+          </div>
 
-      <div class="card-surface">
-        <div class="table-wrap">
-          <table id="overview-table">
-            <thead class="navy">
-              <tr>
-                <th style="width: 23%;">Hạng mục chi phí / doanh thu</th>
-                <th data-batch-col="1">Lô 1: Nồi lẩu &amp; Bếp nướng<span class="th-sub">3.000 sản phẩm • 95% Container 40HQ</span></th>
-                <th data-batch-col="2">Lô 2: Cốc TKK2049-450ML<span class="th-sub">10.000 sản phẩm • 36 cái/thùng</span></th>
-                <th data-batch-col="3">Lô 3: Nồi chiên không dầu<span class="th-sub">1.280 sản phẩm • 1 Container 40 feet</span></th>
-                <th data-batch-col="4">Lô 4: Quạt TEIOE<span class="th-sub">3.000 sản phẩm • Ghép 5% Container</span></th>
-                <th>TỔNG CỘNG 4 LÔ<span class="th-sub">17.280 sản phẩm</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Tiền hàng tại nhà máy</td>
-                <td class="num" data-batch-col="1">963.585.000 đ</td>
-                <td class="num" data-batch-col="2">1.053.000.000 đ</td>
-                <td class="num" data-batch-col="3">682.953.651 đ</td>
-                <td class="num" data-batch-col="4">206.190.000 đ</td>
-                <td class="num"><strong>2.905.728.651 đ</strong></td>
-              </tr>
-              <tr>
-                <td>Phí vận chuyển</td>
-                <td class="num" data-batch-col="1">101.232.000 đ</td>
-                <td class="num" data-batch-col="2">63.600.000 đ</td>
-                <td class="num" data-batch-col="3">102.661.120 đ</td>
-                <td class="num" data-batch-col="4">5.135.000 đ</td>
-                <td class="num"><strong>272.628.120 đ</strong></td>
-              </tr>
-              <tr>
-                <td>Vốn thuần chưa thuế</td>
-                <td class="num" data-batch-col="1">1.064.817.000 đ</td>
-                <td class="num" data-batch-col="2">1.116.600.000 đ</td>
-                <td class="num" data-batch-col="3">785.614.771 đ</td>
-                <td class="num" data-batch-col="4">211.325.000 đ</td>
-                <td class="num"><strong>3.178.356.771 đ</strong></td>
-              </tr>
-              <tr>
-                <td>Thuế GTGT nhập khẩu 8%</td>
-                <td class="num" data-batch-col="1">85.185.000 đ</td>
-                <td class="num" data-batch-col="2">88.128.000 đ</td>
-                <td class="num" data-batch-col="3">62.848.994 đ</td>
-                <td class="num" data-batch-col="4">16.906.000 đ</td>
-                <td class="num"><strong>253.067.994 đ</strong></td>
-              </tr>
-              <tr class="row-highlight-blue">
-                <td>Tổng vốn về kho (+Thuế 8%)</td>
-                <td class="num" data-batch-col="1">1.150.002.000 đ</td>
-                <td class="num" data-batch-col="2">1.204.728.000 đ</td>
-                <td class="num" data-batch-col="3">848.463.765 đ</td>
-                <td class="num" data-batch-col="4">228.231.000 đ</td>
-                <td class="num">3.431.424.765 đ</td>
-              </tr>
-              <tr>
-                <td>Dự phòng phát sinh (3%–5%)</td>
-                <td class="num" data-batch-col="1">31,94 – 53,24 tr</td>
-                <td class="num" data-batch-col="2">33,50 – 55,83 tr</td>
-                <td class="num" data-batch-col="3">23,57 – 39,28 tr</td>
-                <td class="num" data-batch-col="4">6,34 – 10,57 tr</td>
-                <td class="num"><strong>95.352.703 – 158.917.839 đ</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- CALLOUT NOTE -->
-    <section class="section" aria-label="Ghi chú vận chuyển và ghép container">
-      <div class="callout">
-        <svg width="20" height="20" style="flex-shrink: 0; margin-top: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-        <div>
-          <strong>Ghi chú vận chuyển &amp; ghép Container:</strong> Chi phí xe tải từ cảng về kho 3AE (<strong>15.000.000 đ</strong> ở Lô 2) sẽ được bao trọn gói nhưng dự trù 15tr cho các trường hợp đặc biệt. Lô 3 Nồi chiên không dầu đã cân đối đủ <strong>1 Container 40 feet (1.280 sản phẩm)</strong>; Lô 4 Quạt TEIOE (3.000 sản phẩm) chuyển sang ghép vào <strong>5% Container 40HQ còn dư</strong> của Lô 1 Bếp Anita.
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. INTERACTIVE 10-SKU TABLE -->
-    <section class="section" id="sec-skus" aria-label="Chi tiết 10 mã sản phẩm">
-      <div class="section-head">
-        <h2 class="section-title">
-          <svg class="sec-icon navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
-          2. Chi tiết 10 mã sản phẩm thuộc 4 lô
-        </h2>
-        <span class="section-meta">Tìm kiếm &amp; lọc ở thanh trên cùng hoặc nhấn vào thẻ Lô</span>
-      </div>
-
-      <div class="card-surface">
-        <div class="sku-toolbar">
-          <span class="sku-count" id="sku-count-label">Hiển thị 10 / 10 mã sản phẩm</span>
-          <button class="btn-ghost" type="button" id="reset-sku-filter" style="display: none;" onclick="resetFilters()">Xóa bộ lọc</button>
-        </div>
-
-        <div class="table-wrap" id="sku-table-wrap">
-          <table>
-            <thead class="navy">
-              <tr>
-                <th>Mã sản phẩm</th>
-                <th>Số lượng</th>
-                <th>Về kho / SP (+Thuế)</th>
-                <th>Tổng vốn lô (+Thuế)</th>
-                <th>Giá giao đối tác</th>
-              </tr>
-            </thead>
-            <tbody id="sku-tbody">
-              <tr data-batch="1" data-search="lo 1 an-bm3822 noi lau vi nuong anita">
-                <td><span class="batch-tag">Lô 1</span>AN-BM3822 <span class="sub-note">Nồi lẩu + vỉ nướng Anita</span></td>
-                <td class="num">1.000 sp</td>
-                <td class="num text-blue">346.521 đ</td>
-                <td class="num">346.521.000 đ</td>
-                <td class="num">499.000 đ</td>
-              </tr>
-              <tr data-batch="1" data-search="lo 1 an-ge017 bep nuong 5 muc anita">
-                <td><span class="batch-tag">Lô 1</span>AN-GE017 <span class="sub-note">Bếp nướng 5 mức Anita</span></td>
-                <td class="num">1.000 sp</td>
-                <td class="num text-blue">397.493 đ</td>
-                <td class="num">397.493.000 đ</td>
-                <td class="num">569.000 đ</td>
-              </tr>
-              <tr data-batch="1" data-search="lo 1 an-sk3020b noi lau 3.8l anita">
-                <td><span class="batch-tag">Lô 1</span>AN-SK3020B <span class="sub-note">Nồi lẩu 3.8L Anita</span></td>
-                <td class="num">1.000 sp</td>
-                <td class="num text-blue">405.988 đ</td>
-                <td class="num">405.988.000 đ</td>
-                <td class="num">589.000 đ</td>
-              </tr>
-              <tr data-batch="2" data-search="lo 2 tkk2049-450ml coc giu nhiet 3 mau">
-                <td><span class="batch-tag">Lô 2</span>TKK2049-450ML <span class="sub-note">Cốc giữ nhiệt 3 màu</span></td>
-                <td class="num">10.000 sp</td>
-                <td class="num text-blue">120.473 đ</td>
-                <td class="num">1.204.728.000 đ</td>
-                <td class="num">170.000 đ</td>
-              </tr>
-              <tr data-batch="3" data-search="lo 3 503a nckd 6.5l led inox noi chien khong dau ningbo">
-                <td><span class="batch-tag">Lô 3</span>503A <span class="sub-note">Nồi chiên 6.5L LED</span></td>
-                <td class="num">427 sp</td>
-                <td class="num text-blue">621.823 đ</td>
-                <td class="num">265.518.421 đ</td>
-                <td class="num">899.000 đ</td>
-              </tr>
-              <tr data-batch="3" data-search="lo 3 503a-d nckd 6.5l led inox noi chien khong dau ningbo">
-                <td><span class="batch-tag">Lô 3</span>503A-D <span class="sub-note">Nồi chiên 6.5L LED</span></td>
-                <td class="num">427 sp</td>
-                <td class="num text-blue">677.042 đ</td>
-                <td class="num">289.096.934 đ</td>
-                <td class="num">949.000 đ</td>
-              </tr>
-              <tr data-batch="3" data-search="lo 3 850ast nckd 8.0l cua so kinh noi chien khong dau ningbo">
-                <td><span class="batch-tag">Lô 3</span>850AST <span class="sub-note">Nồi chiên 8.0L kính</span></td>
-                <td class="num">426 sp</td>
-                <td class="num text-blue">689.785 đ</td>
-                <td class="num">293.848.410 đ</td>
-                <td class="num">989.000 đ</td>
-              </tr>
-              <tr data-batch="4" data-search="lo 4 h22 quat teioe 500mah mini">
-                <td><span class="batch-tag">Lô 4</span>H22 <span class="sub-note">Quạt TEIOE 500mAh</span></td>
-                <td class="num">1.000 sp</td>
-                <td class="num text-blue">60.354 đ</td>
-                <td class="num">60.354.452 đ</td>
-                <td class="num text-green">Đã chốt giá</td>
-              </tr>
-              <tr data-batch="4" data-search="lo 4 h24 quat teioe 1200mah mini">
-                <td><span class="batch-tag">Lô 4</span>H24 <span class="sub-note">Quạt TEIOE 1200mAh</span></td>
-                <td class="num">1.000 sp</td>
-                <td class="num text-blue">60.583 đ</td>
-                <td class="num">60.582.574 đ</td>
-                <td class="num text-green">Đã chốt giá</td>
-              </tr>
-              <tr data-batch="4" data-search="lo 4 h26 quat teioe 4000mah mini">
-                <td><span class="batch-tag">Lô 4</span>H26 <span class="sub-note">Quạt TEIOE 4000mAh</span></td>
-                <td class="num">1.000 sp</td>
-                <td class="num text-blue">107.294 đ</td>
-                <td class="num">107.293.974 đ</td>
-                <td class="num text-green">Đã chốt giá</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div id="sku-empty" class="empty-state" role="status" style="display: none;">
-          <h3>Không tìm thấy mã sản phẩm phù hợp</h3>
-          <p>Thử từ khóa khác (ví dụ: AN-BM3822, TKK2049, 503A, H22) hoặc xóa bộ lọc lô đang chọn.</p>
-          <button class="btn-ghost" type="button" onclick="resetFilters()">Hiển thị lại tất cả 10 mã sản phẩm</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. COLLAPSIBLE COD SIMULATOR FOR BATCH 4 -->
-    <section class="section" id="sec-simulator" aria-label="Mô phỏng giá giao đối tác Lô 4 Quạt TEIOE">
-      <details class="acc-item">
-        <summary class="acc-summary">
-          <span class="acc-title-wrap">
-            <svg class="acc-icon" style="color: var(--accent-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
-            <span class="acc-title">3. Mở bảng tính thử giá bán Lô 4 (Quạt TEIOE: H22, H24, H26)</span>
-          </span>
-          <span class="acc-val num" style="font-size: 12.5px; color: var(--text-muted);">Nhấn để mở</span>
-          <svg class="acc-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </summary>
-        <div class="acc-body" style="padding: 16px;">
-        <div class="sim-toolbar">
-          <span class="sku-count">Nhập giá giao đối tác (+Thuế 8%) dự kiến hoặc chọn nhanh mức lợi nhuận:</span>
-          <div class="sim-presets">
-            <button class="btn-ghost" type="button" onclick="applySimPreset(82000, 82000, 145000)">Biên lãi ~25%</button>
-            <button class="btn-ghost" type="button" onclick="applySimPreset(89000, 89000, 159000)">Biên lãi ~30% (Mặc định)</button>
-            <button class="btn-ghost" type="button" onclick="applySimPreset(96000, 96000, 169000)">Biên lãi ~35%</button>
-            <button class="btn-ghost" type="button" onclick="applySimPreset(0, 0, 0)">Đặt về 0 đ</button>
+          <div class="table-wrap">
+            <table>
+              <thead class="navy">
+                <tr>
+                  <th>Mã sản phẩm</th>
+                  <th>Số lượng</th>
+                  <th>Về kho / SP (+Thuế)</th>
+                  <th>Tổng vốn lô (+Thuế)</th>
+                  <th>Giá giao đối tác</th>
+                </tr>
+              </thead>
+              <tbody id="sku-tbody">
+                <tr data-batch="1" data-search="lo 1 an-bm3822 noi lau vi nuong anita">
+                  <td><span class="batch-tag">Lô 1</span>AN-BM3822 <span class="sub-note">Nồi lẩu + vỉ nướng Anita</span></td>
+                  <td class="num">1.000 sp</td>
+                  <td class="num text-blue">346.521 đ</td>
+                  <td class="num">346.521.000 đ</td>
+                  <td class="num">499.000 đ</td>
+                </tr>
+                <tr data-batch="1" data-search="lo 1 an-ge017 bep nuong 5 muc anita">
+                  <td><span class="batch-tag">Lô 1</span>AN-GE017 <span class="sub-note">Bếp nướng 5 mức Anita</span></td>
+                  <td class="num">1.000 sp</td>
+                  <td class="num text-blue">397.493 đ</td>
+                  <td class="num">397.493.000 đ</td>
+                  <td class="num">569.000 đ</td>
+                </tr>
+                <tr data-batch="1" data-search="lo 1 an-sk3020b noi lau 3.8l anita">
+                  <td><span class="batch-tag">Lô 1</span>AN-SK3020B <span class="sub-note">Nồi lẩu 3.8L Anita</span></td>
+                  <td class="num">1.000 sp</td>
+                  <td class="num text-blue">405.988 đ</td>
+                  <td class="num">405.988.000 đ</td>
+                  <td class="num">589.000 đ</td>
+                </tr>
+                <tr data-batch="2" data-search="lo 2 tkk2049-450ml coc giu nhiet 3 mau">
+                  <td><span class="batch-tag">Lô 2</span>TKK2049-450ML <span class="sub-note">Cốc giữ nhiệt 3 màu</span></td>
+                  <td class="num">10.000 sp</td>
+                  <td class="num text-blue">120.473 đ</td>
+                  <td class="num">1.204.728.000 đ</td>
+                  <td class="num">170.000 đ</td>
+                </tr>
+                <tr data-batch="3" data-search="lo 3 503a nckd 6.5l led noi chien ningbo">
+                  <td><span class="batch-tag">Lô 3</span>503A <span class="sub-note">Nồi chiên 6.5L LED</span></td>
+                  <td class="num">427 sp</td>
+                  <td class="num text-blue">621.823 đ</td>
+                  <td class="num">265.518.421 đ</td>
+                  <td class="num">899.000 đ</td>
+                </tr>
+                <tr data-batch="3" data-search="lo 3 503a-d nckd 6.5l led noi chien ningbo">
+                  <td><span class="batch-tag">Lô 3</span>503A-D <span class="sub-note">Nồi chiên 6.5L LED</span></td>
+                  <td class="num">427 sp</td>
+                  <td class="num text-blue">677.042 đ</td>
+                  <td class="num">289.096.934 đ</td>
+                  <td class="num">949.000 đ</td>
+                </tr>
+                <tr data-batch="3" data-search="lo 3 850ast nckd 8.0l kinh noi chien ningbo">
+                  <td><span class="batch-tag">Lô 3</span>850AST <span class="sub-note">Nồi chiên 8.0L kính</span></td>
+                  <td class="num">426 sp</td>
+                  <td class="num text-blue">689.785 đ</td>
+                  <td class="num">293.848.410 đ</td>
+                  <td class="num">989.000 đ</td>
+                </tr>
+                <tr data-batch="4" data-search="lo 4 h22 quat teioe 500mah">
+                  <td><span class="batch-tag">Lô 4</span>H22 <span class="sub-note">Quạt TEIOE 500mAh</span></td>
+                  <td class="num">1.000 sp</td>
+                  <td class="num text-blue">60.354 đ</td>
+                  <td class="num">60.354.452 đ</td>
+                  <td class="num text-green">Đã chốt giá</td>
+                </tr>
+                <tr data-batch="4" data-search="lo 4 h24 quat teioe 1200mah">
+                  <td><span class="batch-tag">Lô 4</span>H24 <span class="sub-note">Quạt TEIOE 1200mAh</span></td>
+                  <td class="num">1.000 sp</td>
+                  <td class="num text-blue">60.583 đ</td>
+                  <td class="num">60.582.574 đ</td>
+                  <td class="num text-green">Đã chốt giá</td>
+                </tr>
+                <tr data-batch="4" data-search="lo 4 h26 quat teioe 4000mah">
+                  <td><span class="batch-tag">Lô 4</span>H26 <span class="sub-note">Quạt TEIOE 4000mAh</span></td>
+                  <td class="num">1.000 sp</td>
+                  <td class="num text-blue">107.294 đ</td>
+                  <td class="num">107.293.974 đ</td>
+                  <td class="num text-green">Đã chốt giá</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
+      </section>
 
-        <div class="table-wrap">
-          <table>
-            <thead class="blue">
-              <tr>
-                <th>Mã Quạt (Số lượng)</th>
-                <th>Vốn thuần chưa thuế / SP</th>
-                <th>Tổng về kho (+Thuế) / SP</th>
-                <th>Giá giao đối tác (+Thuế 8%)</th>
-                <th>Thuế bán ra 8% / SP</th>
-                <th>Doanh thu thuần / SP</th>
-                <th>Lãi gộp dự kiến / SP</th>
-                <th>Tổng Lãi gộp lô (1.000 sp)</th>
-              </tr>
-            </thead>
-            <tbody id="sim-tbody">
-              <tr>
-                <td>H22 <span class="sub-note">1.000 sản phẩm • 500mAh</span></td>
-                <td class="num">55.884 đ</td>
-                <td class="num text-blue">60.354 đ</td>
-                <td><input id="sim-h22" class="sim-input" type="number" min="0" step="1000" value="89000" data-cost="55884" aria-label="Giá giao đối tác dự kiến cho Quạt H22" oninput="recalcSim()"></td>
-                <td class="sim-vat num"></td>
-                <td class="sim-net num"></td>
-                <td class="sim-profit num"></td>
-                <td class="sim-total num"></td>
-              </tr>
-              <tr>
-                <td>H24 <span class="sub-note">1.000 sản phẩm • 1200mAh</span></td>
-                <td class="num">56.095 đ</td>
-                <td class="num text-blue">60.583 đ</td>
-                <td><input id="sim-h24" class="sim-input" type="number" min="0" step="1000" value="89000" data-cost="56095" aria-label="Giá giao đối tác dự kiến cho Quạt H24" oninput="recalcSim()"></td>
-                <td class="sim-vat num"></td>
-                <td class="sim-net num"></td>
-                <td class="sim-profit num"></td>
-                <td class="sim-total num"></td>
-              </tr>
-              <tr>
-                <td>H26 <span class="sub-note">1.000 sản phẩm • 4000mAh</span></td>
-                <td class="num">99.346 đ</td>
-                <td class="num text-blue">107.294 đ</td>
-                <td><input id="sim-h26" class="sim-input" type="number" min="0" step="1000" value="159000" data-cost="99346" aria-label="Giá giao đối tác dự kiến cho Quạt H26" oninput="recalcSim()"></td>
-                <td class="sim-vat num"></td>
-                <td class="sim-net num"></td>
-                <td class="sim-profit num"></td>
-                <td class="sim-total num"></td>
-              </tr>
-              <tr class="row-highlight-green">
-                <td colspan="3">Cộng thêm Lô 4 Quạt TEIOE (3.000 sản phẩm)</td>
-                <td class="num" id="sim-sum-cod"></td>
-                <td class="num" id="sim-sum-vat"></td>
-                <td class="num" id="sim-sum-net"></td>
-                <td class="num">—</td>
-                <td class="num" id="sim-sum-profit"></td>
-              </tr>
-              <tr class="row-highlight-blue">
-                <td colspan="3">TỔNG LÃI GỘP PHÒNG KINH DOANH CẢ 4 LÔ (3 Lô đầu + Quạt mô phỏng)</td>
-                <td class="num" id="all-sum-cod"></td>
-                <td class="num" id="all-sum-vat"></td>
-                <td class="num" id="all-sum-net"></td>
-                <td class="num">—</td>
-                <td class="num" id="all-sum-profit"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        </div>
-      </details>
-    </section>
-
-    <footer class="footer">
-      <span>Gia Dụng Thông Minh 3AE • Tổng Hợp Tính Giá 4 Lô Hàng (30/11/2026)</span>
-      <span>Đơn vị: VNĐ • Thuế nhập khẩu 0% (Form E) • Thuế GTGT 8%</span>
-    </footer>
-  </main>
-
-  <!-- BATCH DETAIL POPUP MODAL -->
-  <div class="modal-backdrop" id="batch-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <div class="modal-title" id="modal-title">Chi tiết lô hàng</div>
-          <div class="modal-sub" id="modal-sub"></div>
-        </div>
-        <button class="modal-close" type="button" aria-label="Đóng" onclick="closeBatchModal()">×</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-kpis" style="grid-template-columns: repeat(2, 1fr);">
-          <div class="modal-kpi">
-            <div class="modal-kpi-label">Vốn thuần chưa thuế</div>
-            <div class="modal-kpi-val num" id="modal-net"></div>
+      <!-- VIEW 4: SIMULATOR -->
+      <section id="view-simulator" class="view-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Thử tính giá bán Lô 4 — Quạt TEIOE (H22, H24, H26)</div>
+              <div class="card-sub">Nhập giá bán (+Thuế 8%) để xem biên lãi gộp tự động</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-ghost" type="button" onclick="applySimPreset(82000, 82000, 145000)">Biên ~25%</button>
+              <button class="btn-ghost" type="button" onclick="applySimPreset(89000, 89000, 159000)">Biên ~30%</button>
+              <button class="btn-ghost" type="button" onclick="applySimPreset(96000, 96000, 169000)">Biên ~35%</button>
+            </div>
           </div>
-          <div class="modal-kpi blue">
-            <div class="modal-kpi-label">Tổng vốn về kho (+Thuế 8%)</div>
-            <div class="modal-kpi-val num" id="modal-warehouse"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead class="blue">
+                <tr>
+                  <th>Mã Quạt (1.000 sp)</th>
+                  <th>Vốn thuần / SP</th>
+                  <th>Về kho (+Thuế) / SP</th>
+                  <th>Giá bán (+Thuế 8%)</th>
+                  <th>Thuế GTGT 8%</th>
+                  <th>Lãi gộp / SP</th>
+                  <th>Tổng lãi lô</th>
+                </tr>
+              </thead>
+              <tbody id="sim-tbody">
+                <tr>
+                  <td>H22 <span class="sub-note">500mAh</span></td>
+                  <td class="num">55.884 đ</td>
+                  <td class="num text-blue">60.354 đ</td>
+                  <td><input id="sim-h22" class="sim-input" type="number" step="1000" value="89000" data-cost="55884" oninput="recalcSim()"></td>
+                  <td class="sim-vat num"></td>
+                  <td class="sim-profit num"></td>
+                  <td class="sim-total num"></td>
+                </tr>
+                <tr>
+                  <td>H24 <span class="sub-note">1200mAh</span></td>
+                  <td class="num">56.095 đ</td>
+                  <td class="num text-blue">60.583 đ</td>
+                  <td><input id="sim-h24" class="sim-input" type="number" step="1000" value="89000" data-cost="56095" oninput="recalcSim()"></td>
+                  <td class="sim-vat num"></td>
+                  <td class="sim-profit num"></td>
+                  <td class="sim-total num"></td>
+                </tr>
+                <tr>
+                  <td>H26 <span class="sub-note">4000mAh</span></td>
+                  <td class="num">99.346 đ</td>
+                  <td class="num text-blue">107.294 đ</td>
+                  <td><input id="sim-h26" class="sim-input" type="number" step="1000" value="159000" data-cost="99346" oninput="recalcSim()"></td>
+                  <td class="sim-vat num"></td>
+                  <td class="sim-profit num"></td>
+                  <td class="sim-total num"></td>
+                </tr>
+                <tr class="row-highlight-blue">
+                  <td colspan="3">Tổng Lô 4 Quạt (3.000 sp)</td>
+                  <td class="num" id="sim-sum-cod"></td>
+                  <td class="num" id="sim-sum-vat"></td>
+                  <td>—</td>
+                  <td class="num" id="sim-sum-profit"></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-        <div class="table-wrap" style="margin-bottom: 12px;">
-          <table>
-            <thead class="navy">
-              <tr>
-                <th>Mã sản phẩm</th>
-                <th>Số lượng</th>
-                <th>Về kho / SP</th>
-                <th>Tổng vốn lô (+Thuế)</th>
-                <th>Giá giao đối tác</th>
-              </tr>
-            </thead>
-            <tbody id="modal-sku-tbody"></tbody>
-          </table>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- BATCH MODAL -->
+<div class="modal-backdrop" id="batch-modal" role="dialog" aria-modal="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title">Chi tiết lô</div>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <button class="modal-close" type="button" onclick="closeBatchModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-kpis">
+        <div class="modal-kpi">
+          <div class="modal-kpi-lbl">Vốn thuần chưa thuế</div>
+          <div class="modal-kpi-val num" id="modal-net"></div>
         </div>
-        <div id="modal-note" style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;"></div>
+        <div class="modal-kpi blue">
+          <div class="modal-kpi-lbl">Tổng vốn về kho (+Thuế 8%)</div>
+          <div class="modal-kpi-val num" id="modal-warehouse"></div>
+        </div>
       </div>
-      <div class="modal-footer">
-        <button class="btn-ghost" type="button" onclick="closeBatchModal()">Đóng</button>
-        <button class="btn-primary" type="button" id="modal-filter-btn">Lọc bảng theo lô này</button>
+      <div class="table-wrap" style="margin-bottom:12px;">
+        <table>
+          <thead class="navy">
+            <tr>
+              <th>Mã sản phẩm</th>
+              <th>Số lượng</th>
+              <th>Về kho / SP</th>
+              <th>Tổng vốn lô (+Thuế)</th>
+              <th>Giá giao đối tác</th>
+            </tr>
+          </thead>
+          <tbody id="modal-sku-tbody"></tbody>
+        </table>
       </div>
+      <div id="modal-note" style="font-size:12.5px; color:var(--text-secondary);"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" type="button" onclick="closeBatchModal()">Đóng</button>
+      <button class="btn-primary" type="button" id="modal-filter-btn">Mở danh sách mã lô này</button>
     </div>
   </div>
+</div>
 
-  <script>
-    const fmt = (n) => Math.round(n).toLocaleString('vi-VN') + ' đ';
+<script>
+  const fmt = (n) => Math.round(n).toLocaleString('vi-VN') + ' đ';
+  const BASE_WAREHOUSE = 3431424765;
+  const CONTINGENCY = {
+    0: { pct: '0%', amount: 0, safe: 3431424765 },
+    3: { pct: '3%', amount: 95352703, safe: 3526777468 },
+    5: { pct: '5%', amount: 158917839, safe: 3590342604 }
+  };
 
-    const BASE_WAREHOUSE_CAPITAL = 3431424765;
-    const CONTINGENCY_MAP = {
-      0: { pct: '0%', amount: 0, safe: 3431424765 },
-      3: { pct: '3%', amount: 95352703, safe: 3526777468 },
-      5: { pct: '5%', amount: 158917839, safe: 3590342604 }
+  const VIEW_TITLES = {
+    dashboard: 'Tổng Quan Nhập Khẩu 4 Lô',
+    costs: 'Bảng Chi Phí Nhập Kho 4 Lô',
+    skus: 'Danh Mục 10 Mã Sản Phẩm',
+    simulator: 'Thử Tính Giá Bán Lô 4 (Quạt TEIOE)'
+  };
+
+  const BATCH_META = {
+    '1': {
+      title: 'Lô 1: Nồi lẩu & Bếp nướng Anita (3.000 sp)',
+      sub: 'Zhejiang Anita • 95% Container 40HQ • Cước 3.895 USD',
+      net: '1.064.817.000 đ',
+      warehouse: '1.150.002.000 đ',
+      note: 'Dự phòng phát sinh 3%–5%: 31.944.510 – 53.240.850 đ.'
+    },
+    '2': {
+      title: 'Lô 2: Cốc giữ nhiệt TKK2049-450ML (10.000 sp)',
+      sub: 'Xưởng Chaoran TKK • 36 cái/thùng • Cát Lái → Kho 3AE',
+      net: '1.116.600.000 đ',
+      warehouse: '1.204.728.000 đ',
+      note: 'Xe tải cảng về kho 15.000.000 đ bao trọn gói (dự trù cho TH đặc biệt). Dự phòng 3%–5%: 33.500.000 – 55.830.000 đ.'
+    },
+    '3': {
+      title: 'Lô 3: Nồi chiên không dầu Ningbo TT (1.280 sp)',
+      sub: 'Ningbo TT Smart Tech • 1 Container 40ft (69,28 m³) • 427 + 427 + 426 sp',
+      net: '785.614.771 đ',
+      warehouse: '848.463.765 đ',
+      note: 'Cước 3.950 USD (80.204 đ/sp). Dự phòng 3%–5%: 23.568.443 – 39.280.739 đ.'
+    },
+    '4': {
+      title: 'Lô 4: Quạt mini TEIOE (3.000 sp)',
+      sub: 'Teioe (Ningbo) • Ghép 5% Container còn dư • H22, H24, H26',
+      net: '211.325.000 đ',
+      warehouse: '228.231.000 đ',
+      note: 'Xác nhận xưởng duyệt đơn 1.000 sp/mã. Dự phòng 3%–5%: 6.339.750 – 10.566.250 đ.'
+    }
+  };
+
+  function switchView(viewId, btn) {
+    document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + viewId).classList.add('active');
+    if (btn) btn.classList.add('active');
+    document.getElementById('topbar-title').textContent = VIEW_TITLES[viewId] || 'Dashboard 3AE';
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  function switchViewByName(viewId) {
+    const btn = document.querySelector(`.nav-item[data-view="${viewId}"]`);
+    switchView(viewId, btn);
+  }
+
+  function setContingency(pct) {
+    const cfg = CONTINGENCY[pct] || CONTINGENCY[3];
+    document.querySelectorAll('.seg-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.cont === String(pct) ? 'true' : 'false'));
+    document.getElementById('kpi-cont-badge').textContent = `Dự phòng ${cfg.pct}`;
+    document.getElementById('kpi-safe-budget').textContent = fmt(cfg.safe);
+    document.getElementById('kpi-safe-sub').textContent = `Về kho (+Thuế 8%): ${fmt(BASE_WAREHOUSE)} + Dự phòng: ${fmt(cfg.amount)}`;
+  }
+
+  let activeBatch = 'all';
+  let searchTerm = '';
+
+  function setBatchFilter(batch) {
+    activeBatch = batch;
+    document.querySelectorAll('.pill-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.batch === batch ? 'true' : 'false'));
+    filterSkus();
+  }
+
+  function handleSearch(val) {
+    searchTerm = val.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (searchTerm && !document.getElementById('view-skus').classList.contains('active')) {
+      switchViewByName('skus');
+    }
+    filterSkus();
+  }
+
+  function filterSkus() {
+    let visible = 0;
+    document.querySelectorAll('#sku-tbody tr').forEach(tr => {
+      const okBatch = activeBatch === 'all' || tr.dataset.batch === activeBatch;
+      const okSearch = !searchTerm || (tr.dataset.search || '').includes(searchTerm);
+      const show = okBatch && okSearch;
+      tr.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.getElementById('sku-count-label').textContent = `Hiển thị ${visible} / 10 mã sản phẩm`;
+  }
+
+  function openBatchModal(id) {
+    const m = BATCH_META[id];
+    if (!m) return;
+    document.getElementById('modal-title').textContent = m.title;
+    document.getElementById('modal-sub').textContent = m.sub;
+    document.getElementById('modal-net').textContent = m.net;
+    document.getElementById('modal-warehouse').textContent = m.warehouse;
+    document.getElementById('modal-note').textContent = m.note;
+
+    const tbody = document.getElementById('modal-sku-tbody');
+    tbody.innerHTML = '';
+    document.querySelectorAll(`#sku-tbody tr[data-batch="${id}"]`).forEach(tr => {
+      const clone = tr.cloneNode(true);
+      clone.style.display = '';
+      tbody.appendChild(clone);
+    });
+
+    document.getElementById('modal-filter-btn').onclick = () => {
+      closeBatchModal();
+      switchViewByName('skus');
+      setBatchFilter(id);
     };
+    document.getElementById('batch-modal').classList.add('open');
+  }
 
-    const BASE_COD = 4567410000;
-    const BASE_VAT = 338330937;
-    const BASE_NET = 4229079063;
-    const BASE_PROFIT = 1262047292;
+  function closeBatchModal() {
+    document.getElementById('batch-modal').classList.remove('open');
+  }
 
-    let activeBatch = 'all';
-    let searchTerm = '';
+  document.getElementById('batch-modal').addEventListener('click', e => {
+    if (e.target.id === 'batch-modal') closeBatchModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBatchModal(); });
 
-    function removeDiacritics(str) {
-      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    }
-
-    function setContingency(pct) {
-      const cfg = CONTINGENCY_MAP[pct] || CONTINGENCY_MAP[3];
-      document.querySelectorAll('.seg-btn').forEach(btn => {
-        btn.setAttribute('aria-pressed', btn.dataset.cont === String(pct) ? 'true' : 'false');
-      });
-      document.getElementById('kpi-cont-badge').textContent = `Dự phòng ${cfg.pct}`;
-      document.getElementById('kpi-safe-budget').textContent = fmt(cfg.safe);
-      document.getElementById('kpi-safe-sub').textContent =
-        `Về kho (gồm thuế GTGT 8%): ${fmt(BASE_WAREHOUSE_CAPITAL)} + Dự phòng: ${fmt(cfg.amount)}`;
-    }
-
-    function setBatchFilter(batch) {
-      activeBatch = (activeBatch === batch && batch !== 'all') ? 'all' : batch;
-
-      document.querySelectorAll('.pill-btn').forEach(btn => {
-        btn.setAttribute('aria-pressed', btn.dataset.batch === activeBatch ? 'true' : 'false');
-      });
-
-      document.querySelectorAll('.batch-card').forEach(card => {
-        const b = card.dataset.batchCard;
-        const isSelected = activeBatch === b;
-        card.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        card.classList.toggle('dimmed', activeBatch !== 'all' && !isSelected);
-      });
-
-      document.querySelectorAll('#overview-table [data-batch-col]').forEach(cell => {
-        cell.classList.toggle('col-active-batch', activeBatch !== 'all' && cell.dataset.batchCol === activeBatch);
-      });
-
-      applySkuFilter();
-    }
-
-    function applySkuFilter() {
-      const rows = document.querySelectorAll('#sku-tbody tr');
-      const normalizedQuery = removeDiacritics(searchTerm.trim());
-      let visibleCount = 0;
-
-      rows.forEach(row => {
-        const matchBatch = activeBatch === 'all' || row.dataset.batch === activeBatch;
-        const text = removeDiacritics((row.dataset.search || '') + ' ' + row.textContent);
-        const matchSearch = !normalizedQuery || text.includes(normalizedQuery);
-        const show = matchBatch && matchSearch;
-        row.style.display = show ? '' : 'none';
-        if (show) visibleCount++;
-      });
-
-      const batchLabel = activeBatch === 'all' ? 'tất cả 4 lô' : `Lô ${activeBatch}`;
-      document.getElementById('batch-filter-status').textContent =
-        `Đang hiển thị ${batchLabel} (${visibleCount} mã sản phẩm)`;
-      document.getElementById('sku-count-label').textContent =
-        `Hiển thị ${visibleCount} / ${rows.length} mã sản phẩm`;
-
-      const hasFilter = activeBatch !== 'all' || normalizedQuery.length > 0;
-      document.getElementById('reset-sku-filter').style.display = hasFilter ? 'inline-block' : 'none';
-      document.getElementById('sku-table-wrap').style.display = visibleCount > 0 ? '' : 'none';
-      document.getElementById('sku-empty').style.display = visibleCount === 0 ? 'block' : 'none';
-    }
-
-    function resetFilters() {
-      activeBatch = 'all';
-      searchTerm = '';
-      const searchInput = document.getElementById('sku-search');
-      searchInput.value = '';
-      document.getElementById('search-clear').classList.remove('visible');
-      setBatchFilter('all');
-    }
-
-    function toggleAllDetails(openState) {
-      document.querySelectorAll('#explain-accordion .acc-item').forEach(el => {
-        el.open = openState;
-      });
-    }
-
-    function applySimPreset(h22, h24, h26) {
-      document.getElementById('sim-h22').value = h22;
-      document.getElementById('sim-h24').value = h24;
-      document.getElementById('sim-h26').value = h26;
-      recalcSim();
-    }
-
-    function recalcSim() {
-      const rows = document.querySelectorAll('#sim-tbody tr');
-      let sumCod = 0, sumVat = 0, sumNet = 0, sumProfit = 0;
-      let hasPositiveInput = false;
-
-      for (let i = 0; i < 3; i++) {
-        const row = rows[i];
-        const inp = row.querySelector('.sim-input');
-        const cod = Math.max(0, Number(inp.value) || 0);
-        const cost = Number(inp.dataset.cost);
-
-        if (cod > 0) hasPositiveInput = true;
-
-        const net = cod / 1.08;
-        const vat = cod - net;
-        const profit = cod > 0 ? (net - cost) : 0;
-        const margin = (cod > 0 && net > 0) ? (profit / net * 100).toFixed(1) : '0.0';
-        const total = profit * 1000;
-
-        row.querySelector('.sim-vat').textContent = cod > 0 ? fmt(vat) : '—';
-        row.querySelector('.sim-net').textContent = cod > 0 ? fmt(net) : '—';
-
-        const profitEl = row.querySelector('.sim-profit');
-        const totalEl = row.querySelector('.sim-total');
-
-        if (cod === 0) {
-          profitEl.textContent = '—';
-          profitEl.className = 'sim-profit num muted';
-          totalEl.textContent = '—';
-          totalEl.className = 'sim-total num muted';
-        } else {
-          const sign = profit >= 0 ? '+' : '';
-          const colorCls = profit >= 0 ? 'text-green' : 'text-amber';
-          profitEl.textContent = `${sign}${fmt(profit)} (${margin}%)`;
-          profitEl.className = `sim-profit num ${colorCls}`;
-          totalEl.textContent = `${sign}${fmt(total)}`;
-          totalEl.className = `sim-total num ${colorCls}`;
-        }
-
-        sumCod += cod * 1000;
-        sumVat += vat * 1000;
-        sumNet += net * 1000;
-        sumProfit += total;
-      }
-
-      document.getElementById('sim-sum-cod').textContent = fmt(sumCod);
-      document.getElementById('sim-sum-vat').textContent = fmt(sumVat);
-      document.getElementById('sim-sum-net').textContent = fmt(sumNet);
-      document.getElementById('sim-sum-profit').textContent =
-        hasPositiveInput ? (sumProfit >= 0 ? '+' : '') + fmt(sumProfit) : '0 đ';
-
-      const allProfit = BASE_PROFIT + sumProfit;
-      document.getElementById('all-sum-cod').textContent = fmt(BASE_COD + sumCod);
-      document.getElementById('all-sum-vat').textContent = fmt(BASE_VAT + sumVat);
-      document.getElementById('all-sum-net').textContent = fmt(BASE_NET + sumNet);
-      document.getElementById('all-sum-profit').textContent = '+' + fmt(allProfit);
-
-      const batch4ProfitEl = document.getElementById('batch4-card-profit');
-      if (batch4ProfitEl) {
-        if (hasPositiveInput) {
-          batch4ProfitEl.textContent = `${sumProfit >= 0 ? '+' : ''}${fmt(sumProfit)}`;
-          batch4ProfitEl.className = `bm-val num ${sumProfit >= 0 ? 'green' : 'amber'}`;
-        } else {
-          batch4ProfitEl.textContent = 'Đã chốt giá';
-          batch4ProfitEl.className = 'bm-val num green';
-        }
-      }
-    }
-
-    const BATCH_META = {
-      '1': {
-        title: 'Lô 1: Nồi lẩu & Bếp nướng Anita (3.000 sản phẩm)',
-        sub: 'Nhà máy Zhejiang Anita Technology • 95% Container 40HQ • Cước phân bổ 3.895 USD (33.744 đ/sp)',
-        net: '1.064.817.000 đ',
-        warehouse: '1.150.002.000 đ',
-        profit: '+469.442.000 đ',
-        note: 'Ghi chú: Đã phân bổ 95% cước Cont 40HQ (3.895 USD) cho Bếp và 5% còn lại (205 USD) ghép Quạt TEIOE. Dự trù phát sinh 3%–5%: 31.944.510 – 53.240.850 đ.'
-      },
-      '2': {
-        title: 'Lô 2: Cốc giữ nhiệt TKK2049-450ML (10.000 sản phẩm)',
-        sub: 'Xưởng Chaoran TKK • Đóng 36 cái/thùng • Cảng Cát Lái → Kho 3AE',
-        net: '1.116.600.000 đ',
-        warehouse: '1.204.728.000 đ',
-        profit: '+457.470.000 đ',
-        note: 'Ghi chú: Phí xe tải cảng về kho 15.000.000 đ được bao trọn gói nhưng dự trù 15tr cho các trường hợp đặc biệt. Dự trù phát sinh 3%–5%: 33.500.000 – 55.830.000 đ.'
-      },
-      '3': {
-        title: 'Lô 3: Nồi chiên không dầu Ningbo TT (1.280 sản phẩm)',
-        sub: 'Nhà máy Ningbo TT Smart Technology • 1 Container 40 feet (69,28 m³) • 427 + 427 + 426 sp',
-        net: '785.614.771 đ',
-        warehouse: '848.463.765 đ',
-        profit: '+335.135.292 đ',
-        note: 'Ghi chú: Đã cân đối lại thành 1.280 cái (427 + 427 + 426 sp, 69,28 / 70 m³) cho 1 Container 40 feet (Honglin 3.950 USD = 80.204 đ/sp). Dự trù phát sinh 3%–5%: 23.568.443 – 39.280.739 đ.'
-      },
-      '4': {
-        title: 'Lô 4: Quạt mini TEIOE — H22, H24, H26 (3.000 sản phẩm)',
-        sub: 'Nhà máy Teioe (Ningbo) • Ghép 5% Container 40 feet còn dư (197,50 USD)',
-        net: '211.325.000 đ',
-        warehouse: '228.231.000 đ',
-        profit: 'Đã chốt giá',
-        note: 'Ghi chú: Cần xác nhận xưởng TEIOE duyệt đơn 1.000 sản phẩm/mã (thay vì 3.000 sản phẩm/mã). Dùng bảng mô phỏng bên dưới để xem chi tiết lãi gộp theo giá giao đối tác.'
-      }
-    };
-
-    function openBatchModal(batchId) {
-      const meta = BATCH_META[batchId];
-      if (!meta) return;
-      document.getElementById('modal-title').textContent = meta.title;
-      document.getElementById('modal-sub').textContent = meta.sub;
-      document.getElementById('modal-net').textContent = meta.net;
-      document.getElementById('modal-warehouse').textContent = meta.warehouse;
-      document.getElementById('modal-note').textContent = meta.note;
-
-      const tbody = document.getElementById('modal-sku-tbody');
-      tbody.innerHTML = '';
-      document.querySelectorAll(`#sku-tbody tr[data-batch="${batchId}"]`).forEach(tr => {
-        const tds = tr.querySelectorAll('td');
-        const row = document.createElement('tr');
-        [0, 1, 2, 3, 4].forEach(idx => {
-          const td = document.createElement('td');
-          td.innerHTML = tds[idx] ? tds[idx].innerHTML : '—';
-          if (idx > 0) td.className = tds[idx] ? tds[idx].className : '';
-          row.appendChild(td);
-        });
-        tbody.appendChild(row);
-      });
-
-      document.getElementById('modal-filter-btn').onclick = () => {
-        setBatchFilter(batchId);
-        closeBatchModal();
-      };
-      document.getElementById('batch-modal').classList.add('open');
-    }
-
-    function closeBatchModal() {
-      document.getElementById('batch-modal').classList.remove('open');
-    }
-
-    document.getElementById('batch-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'batch-modal') closeBatchModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeBatchModal();
-    });
-
-    // Event Wiring
-    document.querySelectorAll('.seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => setContingency(Number(btn.dataset.cont)));
-    });
-
-    document.querySelectorAll('.pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => setBatchFilter(btn.dataset.batch));
-    });
-
-    document.querySelectorAll('.batch-card').forEach(card => {
-      card.addEventListener('click', () => openBatchModal(card.dataset.batchCard));
-    });
-
-    const searchInput = document.getElementById('sku-search');
-    const searchClear = document.getElementById('search-clear');
-
-    searchInput.addEventListener('input', (e) => {
-      searchTerm = e.target.value;
-      searchClear.classList.toggle('visible', searchTerm.length > 0);
-      applySkuFilter();
-    });
-
-    searchClear.addEventListener('click', () => {
-      searchTerm = '';
-      searchInput.value = '';
-      searchClear.classList.remove('visible');
-      applySkuFilter();
-      searchInput.focus();
-    });
-
-    // Initialize state
-    setContingency(3);
+  function applySimPreset(h22, h24, h26) {
+    document.getElementById('sim-h22').value = h22;
+    document.getElementById('sim-h24').value = h24;
+    document.getElementById('sim-h26').value = h26;
     recalcSim();
-    applySkuFilter();
-  </script>
+  }
+
+  function recalcSim() {
+    const rows = document.querySelectorAll('#sim-tbody tr');
+    let sumCod = 0, sumVat = 0, sumProfit = 0;
+    for (let i = 0; i < 3; i++) {
+      const inp = rows[i].querySelector('.sim-input');
+      const cod = Math.max(0, Number(inp.value) || 0);
+      const cost = Number(inp.dataset.cost);
+      const net = cod / 1.08;
+      const vat = cod - net;
+      const profit = net - cost;
+      const margin = net > 0 ? (profit / net * 100).toFixed(1) : '0.0';
+      const total = profit * 1000;
+
+      rows[i].querySelector('.sim-vat').textContent = fmt(vat);
+      rows[i].querySelector('.sim-profit').textContent = (profit >= 0 ? '+' : '') + fmt(profit) + ` (${margin}%)`;
+      rows[i].querySelector('.sim-profit').className = 'sim-profit num ' + (profit >= 0 ? 'text-green' : '');
+      rows[i].querySelector('.sim-total').textContent = (total >= 0 ? '+' : '') + fmt(total);
+      rows[i].querySelector('.sim-total').className = 'sim-total num ' + (total >= 0 ? 'text-green' : '');
+
+      sumCod += cod * 1000;
+      sumVat += vat * 1000;
+      sumProfit += total;
+    }
+    document.getElementById('sim-sum-cod').textContent = fmt(sumCod);
+    document.getElementById('sim-sum-vat').textContent = fmt(sumVat);
+    document.getElementById('sim-sum-profit').textContent = (sumProfit >= 0 ? '+' : '') + fmt(sumProfit);
+  }
+
+  recalcSim();
+</script>
 </body>
 </html>
