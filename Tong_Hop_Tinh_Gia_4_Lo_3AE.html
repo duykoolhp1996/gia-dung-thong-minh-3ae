@@ -1064,6 +1064,11 @@
         Theo dõi tiến độ TQ
         <span class="nav-badge">4</span>
       </button>
+      <button class="nav-item" type="button" data-view="checklist" onclick="switchView('checklist', this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg>
+        Checklist công việc
+        <span class="nav-badge">8</span>
+      </button>
     </nav>
 
     <div class="sidebar-footer">
@@ -2043,6 +2048,162 @@
         </div>
       </section>
 
+      <!-- VIEW 6: MASTER CHECKLIST -->
+      <section id="view-checklist" class="view-panel">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Checklist công việc dự án nhập hàng (8 Giai đoạn)</div>
+            <div class="card-sub">Theo Master Checklist 3AE • Tự động lưu trạng thái hoàn thành trên trình duyệt</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="status-pill" id="cl-total-pill" style="font-size:12px;padding:5px 12px;">8 / 32 việc (25%)</span>
+            <button class="btn-ghost" type="button" onclick="resetMasterChecklist()">Đặt lại mặc định</button>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap" style="height:10px;margin:0 0 16px;">
+          <div class="progress-bar-fill" id="cl-total-bar" style="width:25%;"></div>
+        </div>
+
+        <div class="cost-cards-grid" id="checklist-grid">
+          <!-- Phase 1 -->
+          <div class="cost-card" data-cl-phase="1" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Giai đoạn 1 • PKD &amp; Sourcing</div>
+                <div class="batch-name">1. Nghiên cứu thị trường &amp; Chốt mã SKU</div>
+              </div>
+              <span class="status-pill" id="cl-pill-1">4/4</span>
+            </div>
+            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="1">
+              <label class="step-check done"><input type="checkbox" checked> 1.1 Khảo sát đối thủ Shopee/TikTok &amp; giá bán lẻ</label>
+              <label class="step-check done"><input type="checkbox" checked> 1.2 Xác định USP cốt lõi &amp; mùa vụ mở bán</label>
+              <label class="step-check done"><input type="checkbox" checked> 1.3 Kiểm tra rào cản pháp lý (CR, ATTP, Pin) &amp; bản quyền</label>
+              <label class="step-check done"><input type="checkbox" checked> 1.4 Chốt danh mục 10 mã SKU trọng tâm (Gate 1)</label>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="cost-card" data-cl-phase="2" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Giai đoạn 2 • Tài chính &amp; PKD</div>
+                <div class="batch-name">2. Tài chính, Landed Cost &amp; Stress-test P&amp;L</div>
+              </div>
+              <span class="status-pill" id="cl-pill-2">4/4</span>
+            </div>
+            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="2">
+              <label class="step-check done"><input type="checkbox" checked> 2.1 Tính Full Landed Cost (EXW/FOB, cước, thuế Form E, VAT 8%)</label>
+              <label class="step-check done"><input type="checkbox" checked> 2.2 Dự phòng biến động tỷ giá &amp; phát sinh 3%–5%</label>
+              <label class="step-check done"><input type="checkbox" checked> 2.3 Stress-test P&amp;L sàn TMĐT (phí sàn, Ads, hoàn hủy) &amp; giá đối tác</label>
+              <label class="step-check done"><input type="checkbox" checked> 2.4 Chốt tổng vốn ứng trước &amp; điểm hòa vốn (Gate 2)</label>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="cost-card" data-cl-phase="3" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Giai đoạn 3 • Sourcing &amp; QC</div>
+                <div class="batch-name">3. Thẩm định NCC &amp; Duyệt Mẫu Vàng</div>
+              </div>
+              <span class="status-pill" id="cl-pill-3">2/4</span>
+            </div>
+            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="3">
+              <label class="step-check done"><input type="checkbox" checked> 3.1 Xác minh pháp nhân xưởng, giấy phép KD &amp; chứng nhận</label>
+              <label class="step-check done"><input type="checkbox" checked> 3.2 Gửi mẫu &amp; làm kiểm định Model (test điện 220V, Inox 316L)</label>
+              <label class="step-check"><input type="checkbox"> 3.3 Chốt thiết kế OEM / Tem phụ tiếng Việt / Bao bì</label>
+              <label class="step-check"><input type="checkbox"> 3.4 Ký duyệt &amp; niêm phong 02 bộ Mẫu Vàng (Gate 3)</label>
+            </div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="cost-card" data-cl-phase="4" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Giai đoạn 4 • Sourcing &amp; Pháp lý</div>
+                <div class="batch-name">4. Hợp đồng, Bảo vệ chất lượng &amp; Đặt cọc</div>
+              </div>
+              <span class="status-pill" id="cl-pill-4">1/4</span>
+            </div>
+            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="4">
+              <label class="step-check done"><input type="checkbox" checked> 4.1 Chốt PI / Hợp đồng ngoại thương (AQL 1.5, C/O Form E)</label>
+              <label class="step-check"><input type="checkbox"> 4.2 Ghi rõ điều khoản phạt trễ &amp; Reject 100% nếu sai vật liệu</label>
+              <label class="step-check"><input type="checkbox"> 4.3 Thanh toán cọc 30% qua tài khoản công ty đúng pháp nhân</label>
+              <label class="step-check"><input type="checkbox"> 4.4 Lưu giữ ủy nhiệm chi quốc tế phục vụ thông quan (Gate 4)</label>
+            </div>
+          </div>
+
+          <!-- Phase 5 -->
+          <div class="cost-card" data-cl-phase="5" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Giai đoạn 5 • QC Verifier</div>
+                <div class="batch-name">5. Giám sát sản xuất &amp; Kiểm định PSI</div>
+              </div>
+              <span class="status-pill" id="cl-pill-5">0/4</span>
+            </div>
+            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="5">
+              <label class="step-check"><input type="checkbox"> 5.1 Kiểm tra nguyên liệu đầu vào IQC (thép, nhựa, cell pin)</label>
+              <label class="step-check"><input type="checkbox"> 5.2 Kiểm tra trên chuyền IPQC (mối hàn, bo mạch, rơ-le)</label>
+              <label class="step-check"><input type="checkbox"> 5.3 Kiểm định xuất xưởng PSI theo AQL &amp; đối chiếu Mẫu Vàng</label>
+              <label class="step-check"><input type="checkbox"> 5.4 Ký Release Shipment &amp; tất toán 70% sau khi đạt QC (Gate 5)</label>
+            </div>
+          </div>
+
+          <!-- Phase 6 -->
+          <div class="cost-card" data-cl-phase="6" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Giai đoạn 6 • XNK / Logistics</div>
+                <div class="batch-name">6. Logistics quốc tế &amp; Thông quan chính ngạch</div>
+              </div>
+              <span class="status-pill" id="cl-pill-6">0/4</span>
+            </div>
+            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="6">
+              <label class="step-check"><input type="checkbox"> 6.1 Kiểm tra bộ chứng từ: Contract, Invoice, Packing List, B/L, Form E</label>
+              <label class="step-check"><input type="checkbox"> 6.2 Khai báo hải quan &amp; nộp thuế GTGT nhập khẩu 8%</label>
+              <label class="step-check"><input type="checkbox"> 6.3 Kiểm tra chuyên ngành / Dùng lại kết quả kiểm định theo Model</label>
+              <label class="step-check"><input type="checkbox"> 6.4 Điều phối xe tải nhận hàng từ cảng về kho tổng 3AE (Gate 6)</label>
+            </div>
+          </div>
+
+          <!-- Phase 7 -->
+          <div class="cost-card" data-cl-phase="7" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Giai đoạn 7 • Kho vận &amp; CSKH</div>
+                <div class="batch-name">7. Nhập kho, Tem phụ &amp; Bảo hành điện tử</div>
+              </div>
+              <span class="status-pill" id="cl-pill-7">0/4</span>
+            </div>
+            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="7">
+              <label class="step-check"><input type="checkbox"> 7.1 Kiểm đếm số thùng, khui test ngẫu nhiên 1–2% &amp; lên tồn kho</label>
+              <label class="step-check"><input type="checkbox"> 7.2 Dán Tem nhãn phụ tiếng Việt chuẩn NĐ 43/2017/NĐ-CP</label>
+              <label class="step-check"><input type="checkbox"> 7.3 Dán Tem bảo hành điện tử QR Code (1 đổi 1 trong 30 ngày)</label>
+              <label class="step-check"><input type="checkbox"> 7.4 Chuẩn bị hộp đóng gói sàn &amp; trích 1–2% Buffer Stock (Gate 7)</label>
+            </div>
+          </div>
+
+          <!-- Phase 8 -->
+          <div class="cost-card" data-cl-phase="8" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Giai đoạn 8 • Marketing &amp; Sales</div>
+                <div class="batch-name">8. Tung bán (Go-Live) &amp; Đánh giá sau lô</div>
+              </div>
+              <span class="status-pill" id="cl-pill-8">0/4</span>
+            </div>
+            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="8">
+              <label class="step-check"><input type="checkbox"> 8.1 Hoàn thiện bộ ảnh, video unbox &amp; đăng SKU lên Shopee/TikTok</label>
+              <label class="step-check"><input type="checkbox"> 8.2 Gửi mẫu KOL/KOC &amp; chạy Pha 1 Seeding (20–50 đơn lấy 5 sao)</label>
+              <label class="step-check"><input type="checkbox"> 8.3 Scale Pha 2: Giá bán lẻ chuẩn + Ads + chào sỉ đối tác B2B</label>
+              <label class="step-check"><input type="checkbox"> 8.4 Đối chiếu giá vốn thực tế &amp; hiệu quả sau 14–30 ngày (Post-Review)</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 </div>
@@ -2122,7 +2283,8 @@
     costs: 'Bảng Chi Phí Nhập Kho 4 Lô',
     skus: 'Danh Mục 10 Mã Sản Phẩm',
     suppliers: 'Danh Sách 9 Nhà Cung Cấp',
-    progress: 'Theo Dõi Tiến Độ Nhập Hàng & Kiểm Định TQ'
+    progress: 'Theo Dõi Tiến Độ Nhập Hàng & Kiểm Định TQ',
+    checklist: 'Checklist Công Việc Dự Án Nhập Hàng (8 Giai Đoạn)'
   };
 
   const BATCH_META = {
@@ -2356,6 +2518,69 @@
         });
       });
     });
+  })();
+
+  const CL_KEY = '3ae_master_checklist_v1';
+  function updateMasterChecklistUI() {
+    let total = 0, done = 0;
+    document.querySelectorAll('#checklist-grid .step-checks').forEach(box => {
+      const phase = box.dataset.phase;
+      const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
+      const pDone = inputs.filter(i => i.checked).length;
+      total += inputs.length;
+      done += pDone;
+      inputs.forEach(i => i.closest('.step-check').classList.toggle('done', i.checked));
+      const pill = document.getElementById(`cl-pill-${phase}`);
+      if (pill) {
+        pill.textContent = `${pDone}/${inputs.length}`;
+        pill.style.background = pDone === inputs.length ? '#dcfce7' : (pDone > 0 ? 'var(--blue-light)' : 'var(--bg-subtle)');
+        pill.style.color = pDone === inputs.length ? '#15803d' : (pDone > 0 ? 'var(--blue)' : 'var(--text-muted)');
+      }
+    });
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const totalPill = document.getElementById('cl-total-pill');
+    const totalBar = document.getElementById('cl-total-bar');
+    if (totalPill) totalPill.textContent = `${done} / ${total} việc (${pct}%)`;
+    if (totalBar) totalBar.style.width = pct + '%';
+  }
+
+  function saveMasterChecklist() {
+    const data = {};
+    document.querySelectorAll('#checklist-grid .step-checks').forEach(box => {
+      data[box.dataset.phase] = [...box.querySelectorAll('input[type="checkbox"]')].map(i => i.checked);
+    });
+    try { localStorage.setItem(CL_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function resetMasterChecklist() {
+    try { localStorage.removeItem(CL_KEY); } catch (e) {}
+    document.querySelectorAll('#checklist-grid .step-checks').forEach(box => {
+      const p = box.dataset.phase;
+      const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
+      inputs.forEach((inp, idx) => {
+        inp.checked = (p === '1' || p === '2' || (p === '3' && idx < 2) || (p === '4' && idx === 0));
+      });
+    });
+    updateMasterChecklistUI();
+  }
+
+  (function initMasterChecklist() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(CL_KEY) || '{}'); } catch (e) {}
+    document.querySelectorAll('#checklist-grid .step-checks').forEach(box => {
+      const p = box.dataset.phase;
+      const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
+      if (Array.isArray(saved[p])) {
+        inputs.forEach((inp, idx) => { inp.checked = !!saved[p][idx]; });
+      }
+      inputs.forEach(inp => {
+        inp.addEventListener('change', () => {
+          saveMasterChecklist();
+          updateMasterChecklistUI();
+        });
+      });
+    });
+    updateMasterChecklistUI();
   })();
 </script>
 </body>
