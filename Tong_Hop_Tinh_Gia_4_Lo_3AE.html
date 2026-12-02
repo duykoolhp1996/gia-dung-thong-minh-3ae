@@ -951,6 +951,11 @@
         Sản phẩm (SKU)
         <span class="nav-badge">10</span>
       </button>
+      <button class="nav-item" type="button" data-view="suppliers" onclick="switchView('suppliers', this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+        Nhà cung cấp
+        <span class="nav-badge">4</span>
+      </button>
     </nav>
 
     <div class="sidebar-footer">
@@ -1538,6 +1543,120 @@
         </div>
       </section>
 
+      <!-- VIEW 4: SUPPLIERS -->
+      <section id="view-suppliers" class="view-panel">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Danh sách 4 Nhà máy / Nhà cung cấp</div>
+            <div class="card-sub">Thông tin địa chỉ, liên hệ và điều khoản giao hàng của từng lô</div>
+          </div>
+        </div>
+
+        <div class="cost-cards-grid">
+          <!-- Supplier 1 -->
+          <div class="cost-card" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 1 • Nồi lẩu &amp; Bếp nướng (3.000 sp)</div>
+                <div class="batch-name">Zhejiang Anita Technology Co., Ltd.</div>
+              </div>
+              <span class="status-pill">✓ Đã chốt</span>
+            </div>
+            <div class="thumb-strip" style="margin-top:10px;">
+              <img class="thumb-mini" src="Anita_Quote_PNG/AN-BM3822.png" alt="AN-BM3822">
+              <img class="thumb-mini" src="Anita_Quote_PNG/AN-GE017.png" alt="AN-GE017">
+              <img class="thumb-mini" src="Anita_Quote_PNG/AN-SK3020B.png" alt="AN-SK3020B">
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row" style="gap:12px;"><span>Địa chỉ</span><strong style="text-align:right;">No. 26 Wujiang Avenue, Baiyang Wuyi, Zhejiang, China</strong></div>
+              <div class="cost-row"><span>Liên hệ</span><strong>Leo Xu • +86 15067957137</strong></div>
+              <div class="cost-row"><span>Email</span><strong>leoxu@anitatech.com</strong></div>
+              <div class="cost-row"><span>Điều khoản</span><strong>EXW Wuyi • Cọc 30% • Lead time 30 ngày</strong></div>
+              <div class="cost-row"><span>Mã HS</span><strong class="num">8516609000</strong></div>
+            </div>
+            <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+              <button class="btn-primary" type="button" onclick="openBatchModal('1')">Xem sản phẩm Lô 1</button>
+            </div>
+          </div>
+
+          <!-- Supplier 2 -->
+          <div class="cost-card" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 2 • Cốc giữ nhiệt 450ML (10.000 sp)</div>
+                <div class="batch-name">Xưởng TKK (Chaoran TKK2049)</div>
+              </div>
+              <span class="status-pill">✓ Đã chốt</span>
+            </div>
+            <div class="thumb-strip" style="margin-top:10px;">
+              <img class="thumb-mini" src="assets/TKK2049-450ML.jpg" alt="TKK2049-450ML">
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row" style="gap:12px;"><span>Nguồn hàng</span><strong style="text-align:right;">Xưởng TKK (TKK运动水杯订货单2026)</strong></div>
+              <div class="cost-row"><span>Cảng về</span><strong>Cảng Cát Lái (TP.HCM)</strong></div>
+              <div class="cost-row"><span>Quy cách</span><strong>36 cái/thùng (0,05 CBM / 11,60 kg)</strong></div>
+              <div class="cost-row"><span>Ghi chú</span><strong>Deal xả kho ¥27.00/cái (3 màu)</strong></div>
+              <div class="cost-row"><span>Mã HS</span><strong class="num">9617009000</strong></div>
+            </div>
+            <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+              <button class="btn-primary" type="button" onclick="openBatchModal('2')">Xem sản phẩm Lô 2</button>
+            </div>
+          </div>
+
+          <!-- Supplier 3 -->
+          <div class="cost-card" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 3 • Nồi chiên không dầu (1.280 sp)</div>
+                <div class="batch-name">Ningbo TT Smart Technology Co., Ltd.</div>
+              </div>
+              <span class="status-pill">✓ Đã chốt</span>
+            </div>
+            <div class="thumb-strip" style="margin-top:10px;">
+              <img class="thumb-mini" src="Du_An_Noi_Chien_Ningbo_TT/images/503A.png" alt="503A">
+              <img class="thumb-mini" src="Du_An_Noi_Chien_Ningbo_TT/images/503A-D.png" alt="503A-D">
+              <img class="thumb-mini" src="Du_An_Noi_Chien_Ningbo_TT/images/850AST.png" alt="850AST">
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row" style="gap:12px;"><span>Địa chỉ</span><strong style="text-align:right;">No. 29 Gubei Road, Simen Town, Yuyao, Ningbo, Zhejiang (315470)</strong></div>
+              <div class="cost-row"><span>Liên hệ</span><strong>13586896229 / +86-574-62128001</strong></div>
+              <div class="cost-row"><span>Email / Web</span><strong>sales26@tywit.com • www.tywit.com</strong></div>
+              <div class="cost-row"><span>Điều khoản</span><strong>FOB Ningbo • 1 Container 40ft</strong></div>
+              <div class="cost-row"><span>Chứng nhận</span><strong>CE, EMC, LVD, RoHS (ITS)</strong></div>
+            </div>
+            <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+              <button class="btn-primary" type="button" onclick="openBatchModal('3')">Xem sản phẩm Lô 3</button>
+            </div>
+          </div>
+
+          <!-- Supplier 4 -->
+          <div class="cost-card" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 4 • Quạt mini (3.000 sp)</div>
+                <div class="batch-name">Teioe (Ningbo) Electric Appliance Tech</div>
+              </div>
+              <span class="status-pill">✓ Đã chốt</span>
+            </div>
+            <div class="thumb-strip" style="margin-top:10px;">
+              <img class="thumb-mini" src="anh-lon-TEIOE/H22.jpeg" alt="H22">
+              <img class="thumb-mini" src="anh-lon-TEIOE/H24.jpeg" alt="H24">
+              <img class="thumb-mini" src="anh-lon-TEIOE/H26.jpeg" alt="H26">
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row" style="gap:12px;"><span>Địa chỉ</span><strong style="text-align:right;">No.4 Building, No.4 Xieli Road, Simen Town, Yuyao, Zhejiang (余姚市泗门镇协力路4号4栋)</strong></div>
+              <div class="cost-row"><span>Liên hệ</span><strong>Alva • 13656847151 • WeChat: alvama88</strong></div>
+              <div class="cost-row"><span>Email</span><strong>alva@teioe.com</strong></div>
+              <div class="cost-row"><span>Vị trí</span><strong>Cùng thị trấn Simen với Ningbo TT</strong></div>
+              <div class="cost-row"><span>Quy cách</span><strong>Ghép 5% Container 40ft</strong></div>
+            </div>
+            <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+              <button class="btn-primary" type="button" onclick="openBatchModal('4')">Xem sản phẩm Lô 4</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 </div>
@@ -1599,7 +1718,7 @@
     dashboard: 'Tổng Quan Nhập Khẩu 4 Lô',
     costs: 'Bảng Chi Phí Nhập Kho 4 Lô',
     skus: 'Danh Mục 10 Mã Sản Phẩm',
-    simulator: 'Thử Tính Giá Bán Lô 4 (Quạt TEIOE)'
+    suppliers: 'Danh Sách 4 Nhà Cung Cấp'
   };
 
   const BATCH_META = {
