@@ -954,7 +954,7 @@
       <button class="nav-item" type="button" data-view="suppliers" onclick="switchView('suppliers', this)">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
         Nhà cung cấp
-        <span class="nav-badge">4</span>
+        <span class="nav-badge">9</span>
       </button>
     </nav>
 
@@ -1559,14 +1559,19 @@
       <section id="view-suppliers" class="view-panel">
         <div class="section-head">
           <div>
-            <div class="section-title">Danh sách 4 Nhà máy / Nhà cung cấp</div>
-            <div class="card-sub">Thông tin địa chỉ, liên hệ và điều khoản giao hàng của từng lô</div>
+            <div class="section-title">Danh sách 9 Nhà máy / Nhà cung cấp</div>
+            <div class="card-sub">4 NCC đã chốt lô nhập khẩu &amp; 5 NCC đã đi / lấy Catalog &amp; Báo giá</div>
+          </div>
+          <div class="filter-pills" id="supplier-filter-pills">
+            <button class="pill active" type="button" onclick="filterSuppliers('all', this)">Tất cả (9)</button>
+            <button class="pill" type="button" onclick="filterSuppliers('closed', this)">Đã chốt đơn (4)</button>
+            <button class="pill" type="button" onclick="filterSuppliers('visited', this)">Đã đi / Lấy báo giá (5)</button>
           </div>
         </div>
 
-        <div class="cost-cards-grid">
+        <div class="cost-cards-grid" id="suppliers-grid">
           <!-- Supplier 1 -->
-          <div class="cost-card" style="cursor:default;">
+          <div class="cost-card" data-sup-group="closed" style="cursor:default;">
             <div class="batch-top">
               <div>
                 <div class="batch-code">Lô 1 • Nồi lẩu &amp; Bếp nướng (3.000 sp)</div>
@@ -1592,7 +1597,7 @@
           </div>
 
           <!-- Supplier 2 -->
-          <div class="cost-card" style="cursor:default;">
+          <div class="cost-card" data-sup-group="closed" style="cursor:default;">
             <div class="batch-top">
               <div>
                 <div class="batch-code">Lô 2 • Cốc giữ nhiệt 450ML (10.000 sp)</div>
@@ -1616,7 +1621,7 @@
           </div>
 
           <!-- Supplier 3 -->
-          <div class="cost-card" style="cursor:default;">
+          <div class="cost-card" data-sup-group="closed" style="cursor:default;">
             <div class="batch-top">
               <div>
                 <div class="batch-code">Lô 3 • Nồi chiên không dầu (1.280 sp)</div>
@@ -1642,7 +1647,7 @@
           </div>
 
           <!-- Supplier 4 -->
-          <div class="cost-card" style="cursor:default;">
+          <div class="cost-card" data-sup-group="closed" style="cursor:default;">
             <div class="batch-top">
               <div>
                 <div class="batch-code">Lô 4 • Quạt mini (3.000 sp)</div>
@@ -1664,6 +1669,107 @@
             </div>
             <div style="margin-top:14px; display:flex; justify-content:flex-end;">
               <button class="btn-primary" type="button" onclick="openBatchModal('4')">Xem sản phẩm Lô 4</button>
+            </div>
+          </div>
+
+          <!-- Supplier 5 (Visited / Catalog) -->
+          <div class="cost-card" data-sup-group="visited" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Đã đi • Bình &amp; Ly giữ nhiệt OEM/ODM (28 dòng)</div>
+                <div class="batch-name">Zhejiang Hongling Industry &amp; Trade Co., Ltd.</div>
+              </div>
+              <span class="status-pill" style="background:var(--amber-bg);color:var(--amber);">Đã lấy Catalog</span>
+            </div>
+            <div class="cost-card-rows" style="margin-top:12px;">
+              <div class="cost-row" style="gap:12px;"><span>Nhà máy</span><strong style="text-align:right;">Vũ Nghĩa, Chiết Giang (TQ) &amp; Nhà máy Việt Nam</strong></div>
+              <div class="cost-row"><span>Quy mô</span><strong>83.000 m² • 700+ nhân sự • 2,4 triệu sp/tháng</strong></div>
+              <div class="cost-row"><span>Website</span><strong>www.honglingglobal.com</strong></div>
+              <div class="cost-row"><span>Sản phẩm</span><strong>Bình Titan, Glass Interior 27oz, Tumbler 40oz</strong></div>
+              <div class="cost-row"><span>Chứng nhận</span><strong>ISO9001, BSCI, Disney, BIS, LFGB, FDA</strong></div>
+              <div class="cost-row"><span>Bước tiếp theo</span><strong>Gửi RFQ xin giá FOB &amp; kiểm tra giao từ NM Việt Nam</strong></div>
+            </div>
+          </div>
+
+          <!-- Supplier 6 (Visited / Catalog) -->
+          <div class="cost-card" data-sup-group="visited" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Đã đi • Bếp nướng BBQ &amp; Điện không khói (28 mã)</div>
+                <div class="batch-name">Yongkang Shengqi Yu Industrial Co., Ltd.</div>
+              </div>
+              <span class="status-pill" style="background:var(--amber-bg);color:var(--amber);">Đã lấy Catalog</span>
+            </div>
+            <div class="thumb-strip" style="margin-top:10px;">
+              <img class="thumb-mini" src="Bếp/anh_chung_minh/DS-20_TradeChina.png" alt="DS-20">
+              <img class="thumb-mini" src="Bếp/anh_chung_minh/DA00-21_TradeChina.png" alt="DA00-21">
+              <img class="thumb-mini" src="Bếp/anh_chung_minh/DA00-22_TradeChina.png" alt="DA00-22">
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row" style="gap:12px;"><span>Địa điểm</span><strong style="text-align:right;">Vĩnh Khang, Chiết Giang, Trung Quốc (Thành lập 1999)</strong></div>
+              <div class="cost-row"><span>Sản phẩm</span><strong>Bếp điện DS-20/DS-21 (2000W), Bếp than gấp, Bếp Apple</strong></div>
+              <div class="cost-row"><span>Điều khoản</span><strong>MOQ tham khảo 1.000 chiếc • Lead time 20 ngày</strong></div>
+              <div class="cost-row"><span>Chứng nhận</span><strong>EN-1860, FDA, LFGB (xuất khẩu &gt;50 quốc gia)</strong></div>
+              <div class="cost-row"><span>Bước tiếp theo</span><strong>Lọc mã chủ lực tính giá vốn &amp; biên lợi nhuận</strong></div>
+            </div>
+          </div>
+
+          <!-- Supplier 7 (Visited / Catalog) -->
+          <div class="cost-card" data-sup-group="visited" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Đã đi • Bếp BBQ ngoài trời &amp; Lò Pizza (11 mã)</div>
+                <div class="batch-name">Zhongshan Xuanyu Precision Technology Co., Ltd.</div>
+              </div>
+              <span class="status-pill" style="background:var(--amber-bg);color:var(--amber);">Đã lấy Catalog</span>
+            </div>
+            <div class="thumb-strip" style="margin-top:10px;">
+              <img class="thumb-mini" src="Bếp/anh_chung_minh/BBQ-01_TradeChina.png" alt="BBQ-01">
+              <img class="thumb-mini" src="Bếp/anh_chung_minh/W100250951_TradeChina.png" alt="W100250951">
+              <img class="thumb-mini" src="Bếp/anh_chung_minh/DA00-13_TradeChina.png" alt="DA00-13">
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row" style="gap:12px;"><span>Địa điểm</span><strong style="text-align:right;">Trung Sơn, Quảng Đông, Trung Quốc</strong></div>
+              <div class="cost-row"><span>Liên hệ</span><strong>Linda Zhong (TradeChina)</strong></div>
+              <div class="cost-row"><span>Sản phẩm</span><strong>Bếp inox BBQ-01, Bếp gas XY-G501, Lò Pizza 13"</strong></div>
+              <div class="cost-row"><span>OEM/ODM</span><strong>Hỗ trợ logo từ 50 chiếc (BBQ-01) • Hộp màu 1.000 chiếc</strong></div>
+              <div class="cost-row"><span>Bước tiếp theo</span><strong>Xin báo giá FOB các mã bếp gas/pizza &amp; lồng nướng</strong></div>
+            </div>
+          </div>
+
+          <!-- Supplier 8 (Visited / Quote) -->
+          <div class="cost-card" data-sup-group="visited" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Đã đi • Sạc dự phòng OEM/ODM (27 mẫu / 32 mức giá)</div>
+                <div class="batch-name">Shenzhen Baolifeng Opto-Elec Co., Ltd.</div>
+              </div>
+              <span class="status-pill" style="background:var(--blue-light);color:var(--blue);">Đã nhận báo giá</span>
+            </div>
+            <div class="cost-card-rows" style="margin-top:12px;">
+              <div class="cost-row" style="gap:12px;"><span>Địa điểm</span><strong style="text-align:right;">Thâm Quyến, Quảng Đông, Trung Quốc</strong></div>
+              <div class="cost-row"><span>Báo giá EXW</span><strong>$4.40 – $14.90 (4 bậc MOQ: 100 / 500 / 1.000 / 3.000)</strong></div>
+              <div class="cost-row"><span>Phân khúc</span><strong>5V/2.1A, 22.5W+PD20W, 35W Laptop, MagSafe 15W</strong></div>
+              <div class="cost-row"><span>Chứng nhận</span><strong>CE, RoHS, FCC, CCC (3C) • Vỏ ABS+PC / Nhôm</strong></div>
+              <div class="cost-row"><span>Lưu ý</span><strong>Xác nhận lại mã trùng BLF-PB035 &amp; chứng thư UN38.3/MSDS</strong></div>
+            </div>
+          </div>
+
+          <!-- Supplier 9 (Visited / Quote) -->
+          <div class="cost-card" data-sup-group="visited" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Đã đi • Sạc dự phòng chính hãng 3C (3 mã)</div>
+                <div class="batch-name">REMAX (Power Bank OEM/Brand)</div>
+              </div>
+              <span class="status-pill" style="background:var(--blue-light);color:var(--blue);">Đã nhận báo giá</span>
+            </div>
+            <div class="cost-card-rows" style="margin-top:12px;">
+              <div class="cost-row"><span>Mã báo giá</span><strong>FC-13 (10.000mAh) • FC-15 (20.000mAh) • FP-110</strong></div>
+              <div class="cost-row"><span>Giá xưởng</span><strong>FC-13: $7.23 (¥47) • FC-15: $11.08 (¥72)</strong></div>
+              <div class="cost-row"><span>Landed dự kiến</span><strong>FC-13: ~223.600 đ • FC-15: ~342.600 đ</strong></div>
+              <div class="cost-row"><span>Chứng nhận</span><strong>CCC (3C), sạc nhanh 22.5W Dual cables</strong></div>
+              <div class="cost-row"><span>Bước tiếp theo</span><strong>Đối chiếu biên lợi nhuận sàn TMĐT &amp; xin giá FP-110</strong></div>
             </div>
           </div>
         </div>
@@ -1747,7 +1853,7 @@
     dashboard: 'Tổng Quan Nhập Khẩu 4 Lô',
     costs: 'Bảng Chi Phí Nhập Kho 4 Lô',
     skus: 'Danh Mục 10 Mã Sản Phẩm',
-    suppliers: 'Danh Sách 4 Nhà Cung Cấp'
+    suppliers: 'Danh Sách 9 Nhà Cung Cấp'
   };
 
   const BATCH_META = {
@@ -1933,6 +2039,14 @@
 
   function closeBatchModal() {
     document.getElementById('batch-modal').classList.remove('open');
+  }
+
+  function filterSuppliers(group, btn) {
+    document.querySelectorAll('#supplier-filter-pills .pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('#suppliers-grid .cost-card').forEach(card => {
+      card.style.display = (group === 'all' || card.dataset.supGroup === group) ? '' : 'none';
+    });
   }
 
   document.getElementById('batch-modal').addEventListener('click', e => {
