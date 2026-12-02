@@ -573,6 +573,28 @@
   }
   .cost-row.highlight strong { color: var(--accent-dark); font-size: 15px; }
 
+  .sku-batch-group {
+    margin-bottom: 22px;
+  }
+  .sku-batch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--border-default);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sku-batch-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   .sku-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -631,11 +653,55 @@
   .sku-price-box.green .sku-price-val { color: #15803d; }
 
   @media (max-width: 1140px) {
-    .sku-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sku-batch-group {
+    margin-bottom: 22px;
+  }
+  .sku-batch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--border-default);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sku-batch-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sku-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 780px) {
     .cost-cards-grid { grid-template-columns: 1fr; }
-    .sku-grid { grid-template-columns: 1fr; }
+    .sku-batch-group {
+    margin-bottom: 22px;
+  }
+  .sku-batch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--border-default);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sku-batch-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sku-grid { grid-template-columns: 1fr; }
   }
 
   /* Tables */
@@ -1217,116 +1283,152 @@
           <button class="pill-btn" type="button" data-batch="4" aria-pressed="false" onclick="setBatchFilter('4')">Lô 4: Quạt TEIOE</button>
         </div>
 
-        <div class="sku-grid" id="sku-grid">
-          <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-bm3822 noi lau vi nuong anita" onclick="openSkuModal(0)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 1</span><div class="sku-code">AN-BM3822</div><div class="sub-note">Nồi lẩu + vỉ nướng Anita</div></div>
-              <span class="sku-qty-pill num">1.000 sp</span>
+        <div id="sku-grid">
+          <!-- Lô 1 -->
+          <div class="sku-batch-group" data-batch-group="1">
+            <div class="sku-batch-header">
+              <div class="sku-batch-title"><span class="batch-tag">Lô 1</span> Nồi lẩu &amp; Bếp nướng Anita <span class="sub-note" style="display:inline;">• 3 mã • 3.000 sp</span></div>
+              <button class="btn-ghost" type="button" onclick="openBatchModal('1')">Xem chi tiết Lô 1 →</button>
             </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">346.521 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">499.000 đ</div></div>
-            </div>
-          </button>
+            <div class="sku-grid">
+              <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-bm3822 noi lau vi nuong anita" onclick="openSkuModal(0)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">AN-BM3822</div><div class="sub-note">Nồi lẩu + vỉ nướng Anita</div></div>
+                  <span class="sku-qty-pill num">1.000 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">346.521 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">499.000 đ</div></div>
+                </div>
+              </button>
 
-          <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-ge017 bep nuong 5 muc anita" onclick="openSkuModal(1)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 1</span><div class="sku-code">AN-GE017</div><div class="sub-note">Bếp nướng 5 mức Anita</div></div>
-              <span class="sku-qty-pill num">1.000 sp</span>
-            </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">397.493 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">569.000 đ</div></div>
-            </div>
-          </button>
+              <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-ge017 bep nuong 5 muc anita" onclick="openSkuModal(1)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">AN-GE017</div><div class="sub-note">Bếp nướng 5 mức Anita</div></div>
+                  <span class="sku-qty-pill num">1.000 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">397.493 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">569.000 đ</div></div>
+                </div>
+              </button>
 
-          <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-sk3020b noi lau 3.8l anita" onclick="openSkuModal(2)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 1</span><div class="sku-code">AN-SK3020B</div><div class="sub-note">Nồi lẩu 3.8L Anita</div></div>
-              <span class="sku-qty-pill num">1.000 sp</span>
+              <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-sk3020b noi lau 3.8l anita" onclick="openSkuModal(2)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">AN-SK3020B</div><div class="sub-note">Nồi lẩu 3.8L Anita</div></div>
+                  <span class="sku-qty-pill num">1.000 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">405.988 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">589.000 đ</div></div>
+                </div>
+              </button>
             </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">405.988 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">589.000 đ</div></div>
-            </div>
-          </button>
+          </div>
 
-          <button class="sku-card" type="button" data-batch="2" data-search="lo 2 tkk2049-450ml coc giu nhiet 3 mau" onclick="openSkuModal(3)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 2</span><div class="sku-code">TKK2049-450ML</div><div class="sub-note">Cốc giữ nhiệt 3 màu</div></div>
-              <span class="sku-qty-pill num">10.000 sp</span>
+          <!-- Lô 2 -->
+          <div class="sku-batch-group" data-batch-group="2">
+            <div class="sku-batch-header">
+              <div class="sku-batch-title"><span class="batch-tag">Lô 2</span> Cốc giữ nhiệt TKK2049-450ML <span class="sub-note" style="display:inline;">• 1 mã (3 màu) • 10.000 sp</span></div>
+              <button class="btn-ghost" type="button" onclick="openBatchModal('2')">Xem chi tiết Lô 2 →</button>
             </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">120.473 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">170.000 đ</div></div>
+            <div class="sku-grid">
+              <button class="sku-card" type="button" data-batch="2" data-search="lo 2 tkk2049-450ml coc giu nhiet 3 mau" onclick="openSkuModal(3)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">TKK2049-450ML</div><div class="sub-note">Cốc giữ nhiệt 3 màu</div></div>
+                  <span class="sku-qty-pill num">10.000 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">120.473 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">170.000 đ</div></div>
+                </div>
+              </button>
             </div>
-          </button>
+          </div>
 
-          <button class="sku-card" type="button" data-batch="3" data-search="lo 3 503a nckd 6.5l led noi chien ningbo" onclick="openSkuModal(4)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 3</span><div class="sku-code">503A</div><div class="sub-note">Nồi chiên 6.5L LED</div></div>
-              <span class="sku-qty-pill num">427 sp</span>
+          <!-- Lô 3 -->
+          <div class="sku-batch-group" data-batch-group="3">
+            <div class="sku-batch-header">
+              <div class="sku-batch-title"><span class="batch-tag">Lô 3</span> Nồi chiên không dầu Ningbo TT <span class="sub-note" style="display:inline;">• 3 mã • 1.280 sp</span></div>
+              <button class="btn-ghost" type="button" onclick="openBatchModal('3')">Xem chi tiết Lô 3 →</button>
             </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">621.823 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">899.000 đ</div></div>
-            </div>
-          </button>
+            <div class="sku-grid">
+              <button class="sku-card" type="button" data-batch="3" data-search="lo 3 503a nckd 6.5l led noi chien ningbo" onclick="openSkuModal(4)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">503A</div><div class="sub-note">Nồi chiên 6.5L LED</div></div>
+                  <span class="sku-qty-pill num">427 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">621.823 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">899.000 đ</div></div>
+                </div>
+              </button>
 
-          <button class="sku-card" type="button" data-batch="3" data-search="lo 3 503a-d nckd 6.5l led noi chien ningbo" onclick="openSkuModal(5)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 3</span><div class="sku-code">503A-D</div><div class="sub-note">Nồi chiên 6.5L LED</div></div>
-              <span class="sku-qty-pill num">427 sp</span>
-            </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">677.042 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">949.000 đ</div></div>
-            </div>
-          </button>
+              <button class="sku-card" type="button" data-batch="3" data-search="lo 3 503a-d nckd 6.5l led noi chien ningbo" onclick="openSkuModal(5)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">503A-D</div><div class="sub-note">Nồi chiên 6.5L LED</div></div>
+                  <span class="sku-qty-pill num">427 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">677.042 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">949.000 đ</div></div>
+                </div>
+              </button>
 
-          <button class="sku-card" type="button" data-batch="3" data-search="lo 3 850ast nckd 8.0l kinh noi chien ningbo" onclick="openSkuModal(6)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 3</span><div class="sku-code">850AST</div><div class="sub-note">Nồi chiên 8.0L kính</div></div>
-              <span class="sku-qty-pill num">426 sp</span>
+              <button class="sku-card" type="button" data-batch="3" data-search="lo 3 850ast nckd 8.0l kinh noi chien ningbo" onclick="openSkuModal(6)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">850AST</div><div class="sub-note">Nồi chiên 8.0L kính</div></div>
+                  <span class="sku-qty-pill num">426 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">689.785 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">989.000 đ</div></div>
+                </div>
+              </button>
             </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">689.785 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">989.000 đ</div></div>
-            </div>
-          </button>
+          </div>
 
-          <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h22 quat teioe 500mah" onclick="openSkuModal(7)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 4</span><div class="sku-code">H22</div><div class="sub-note">Quạt TEIOE 500mAh</div></div>
-              <span class="sku-qty-pill num">1.000 sp</span>
+          <!-- Lô 4 -->
+          <div class="sku-batch-group" data-batch-group="4">
+            <div class="sku-batch-header">
+              <div class="sku-batch-title"><span class="batch-tag">Lô 4</span> Quạt mini TEIOE <span class="sub-note" style="display:inline;">• 3 mã • 3.000 sp</span></div>
+              <button class="btn-ghost" type="button" onclick="openBatchModal('4')">Xem chi tiết Lô 4 →</button>
             </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">60.354 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
-            </div>
-          </button>
+            <div class="sku-grid">
+              <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h22 quat teioe 500mah" onclick="openSkuModal(7)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">H22</div><div class="sub-note">Quạt TEIOE 500mAh</div></div>
+                  <span class="sku-qty-pill num">1.000 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">60.354 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
+                </div>
+              </button>
 
-          <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h24 quat teioe 1200mah" onclick="openSkuModal(8)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 4</span><div class="sku-code">H24</div><div class="sub-note">Quạt TEIOE 1200mAh</div></div>
-              <span class="sku-qty-pill num">1.000 sp</span>
-            </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">60.583 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
-            </div>
-          </button>
+              <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h24 quat teioe 1200mah" onclick="openSkuModal(8)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">H24</div><div class="sub-note">Quạt TEIOE 1200mAh</div></div>
+                  <span class="sku-qty-pill num">1.000 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">60.583 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
+                </div>
+              </button>
 
-          <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h26 quat teioe 4000mah" onclick="openSkuModal(9)">
-            <div class="sku-card-top">
-              <div><span class="batch-tag">Lô 4</span><div class="sku-code">H26</div><div class="sub-note">Quạt TEIOE 4000mAh</div></div>
-              <span class="sku-qty-pill num">1.000 sp</span>
+              <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h26 quat teioe 4000mah" onclick="openSkuModal(9)">
+                <div class="sku-card-top">
+                  <div><div class="sku-code">H26</div><div class="sub-note">Quạt TEIOE 4000mAh</div></div>
+                  <span class="sku-qty-pill num">1.000 sp</span>
+                </div>
+                <div class="sku-prices">
+                  <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">107.294 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
+                </div>
+              </button>
             </div>
-            <div class="sku-prices">
-              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">107.294 đ</div></div>
-              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
-            </div>
-          </button>
+          </div>
         </div>
       </section>
 
@@ -1550,12 +1652,16 @@
 
   function filterSkus() {
     let visible = 0;
-    document.querySelectorAll('#sku-grid .sku-card').forEach(card => {
-      const okBatch = activeBatch === 'all' || card.dataset.batch === activeBatch;
-      const okSearch = !searchTerm || (card.dataset.search || '').includes(searchTerm);
-      const show = okBatch && okSearch;
-      card.style.display = show ? '' : 'none';
-      if (show) visible++;
+    document.querySelectorAll('#sku-grid .sku-batch-group').forEach(group => {
+      let groupVisible = 0;
+      group.querySelectorAll('.sku-card').forEach(card => {
+        const okBatch = activeBatch === 'all' || card.dataset.batch === activeBatch;
+        const okSearch = !searchTerm || (card.dataset.search || '').includes(searchTerm);
+        const show = okBatch && okSearch;
+        card.style.display = show ? '' : 'none';
+        if (show) { visible++; groupVisible++; }
+      });
+      group.style.display = groupVisible > 0 ? '' : 'none';
     });
     document.getElementById('sku-count-label').textContent = `Hiển thị ${visible} / 10 mã sản phẩm`;
   }
