@@ -577,6 +577,104 @@
   @media (max-width: 600px) {
     .step-checks { grid-template-columns: 1fr; }
   }
+  .kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .kanban-col {
+    background: #f8fafc;
+    border: 1px solid var(--border-default);
+    border-radius: 14px;
+    padding: 12px;
+    min-height: 420px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .kanban-col.drag-over {
+    border-color: var(--blue);
+    background: #eff6ff;
+  }
+  .kanban-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 4px 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-default);
+  }
+  .kanban-col-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .kanban-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .kanban-list { display: flex; flex-direction: column; gap: 10px; }
+  .kanban-card {
+    background: #ffffff;
+    border: 1px solid var(--border-default);
+    border-radius: 11px;
+    padding: 11px 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    cursor: grab;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .kanban-card:hover {
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+  }
+  .kanban-card.dragging { opacity: 0.45; cursor: grabbing; }
+  .kanban-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .kanban-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+  .kanban-owner {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .kanban-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+  .kanban-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border-default);
+  }
+  .kb-move {
+    border: 1px solid var(--border-default);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .kb-move:hover { background: var(--blue-light); color: var(--blue); border-color: #93c5fd; }
+  @media (max-width: 960px) {
+    .kanban-board { grid-template-columns: 1fr; }
+  }
   .status-pill {
     display: inline-flex;
     align-items: center;
@@ -1065,9 +1163,9 @@
         <span class="nav-badge">4</span>
       </button>
       <button class="nav-item" type="button" data-view="checklist" onclick="switchView('checklist', this)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg>
-        Checklist công việc
-        <span class="nav-badge">8</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg>
+        Kanban công việc
+        <span class="nav-badge">32</span>
       </button>
     </nav>
 
@@ -2050,158 +2148,58 @@
         </div>
       </section>
 
-      <!-- VIEW 6: MASTER CHECKLIST -->
+      <!-- VIEW 6: KANBAN CHECKLIST -->
       <section id="view-checklist" class="view-panel">
         <div class="section-head">
           <div>
-            <div class="section-title">Checklist công việc dự án nhập hàng (8 Giai đoạn)</div>
-            <div class="card-sub">Theo Master Checklist 3AE • Tự động lưu trạng thái hoàn thành trên trình duyệt</div>
+            <div class="section-title">Kanban Checklist Công Việc (8 Giai đoạn • 32 đầu việc)</div>
+            <div class="card-sub">Kéo thả thẻ hoặc bấm mũi tên để chuyển trạng thái • Tự động lưu trên trình duyệt</div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="status-pill" id="cl-total-pill" style="font-size:12px;padding:5px 12px;">8 / 32 việc (25%)</span>
-            <button class="btn-ghost" type="button" onclick="resetMasterChecklist()">Đặt lại mặc định</button>
+            <span class="status-pill" id="cl-total-pill" style="font-size:12px;padding:5px 12px;">11 / 32 hoàn thành (34%)</span>
+            <button class="btn-ghost" type="button" onclick="resetKanbanBoard()">Đặt lại mặc định</button>
           </div>
         </div>
 
-        <div class="progress-bar-wrap" style="height:10px;margin:0 0 16px;">
-          <div class="progress-bar-fill" id="cl-total-bar" style="width:25%;"></div>
+        <div class="progress-bar-wrap" style="height:10px;margin:0 0 14px;">
+          <div class="progress-bar-fill" id="cl-total-bar" style="width:34%;"></div>
         </div>
 
-        <div class="cost-cards-grid" id="checklist-grid">
-          <!-- Phase 1 -->
-          <div class="cost-card" data-cl-phase="1" style="cursor:default;">
-            <div class="batch-top">
-              <div>
-                <div class="batch-code">Giai đoạn 1 • PKD &amp; Sourcing</div>
-                <div class="batch-name">1. Nghiên cứu thị trường &amp; Chốt mã SKU</div>
-              </div>
-              <span class="status-pill" id="cl-pill-1">4/4</span>
+        <div class="filter-pills" id="kanban-phase-pills" style="margin-bottom:16px;">
+          <button class="pill active" type="button" onclick="filterKanbanPhase('all', this)">Tất cả (8 GĐ)</button>
+          <button class="pill" type="button" onclick="filterKanbanPhase('1', this)">GĐ 1: Nghiên cứu</button>
+          <button class="pill" type="button" onclick="filterKanbanPhase('2', this)">GĐ 2: Tài chính</button>
+          <button class="pill" type="button" onclick="filterKanbanPhase('3', this)">GĐ 3: Mẫu &amp; NCC</button>
+          <button class="pill" type="button" onclick="filterKanbanPhase('4', this)">GĐ 4: Hợp đồng</button>
+          <button class="pill" type="button" onclick="filterKanbanPhase('5', this)">GĐ 5: QC / PSI</button>
+          <button class="pill" type="button" onclick="filterKanbanPhase('6', this)">GĐ 6: Hải quan</button>
+          <button class="pill" type="button" onclick="filterKanbanPhase('7', this)">GĐ 7: Nhập kho</button>
+          <button class="pill" type="button" onclick="filterKanbanPhase('8', this)">GĐ 8: Go-Live</button>
+        </div>
+
+        <div class="kanban-board">
+          <div class="kanban-col" data-status="todo">
+            <div class="kanban-col-head">
+              <div class="kanban-col-title"><span class="kanban-dot" style="background:#64748b;"></span>Cần làm (To Do)</div>
+              <span class="nav-badge" id="kb-count-todo">0</span>
             </div>
-            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="1">
-              <label class="step-check done"><input type="checkbox" checked> 1.1 Khảo sát đối thủ Shopee/TikTok &amp; giá bán lẻ</label>
-              <label class="step-check done"><input type="checkbox" checked> 1.2 Xác định USP cốt lõi &amp; mùa vụ mở bán</label>
-              <label class="step-check done"><input type="checkbox" checked> 1.3 Kiểm tra rào cản pháp lý (CR, ATTP, Pin) &amp; bản quyền</label>
-              <label class="step-check done"><input type="checkbox" checked> 1.4 Chốt danh mục 10 mã SKU trọng tâm (Gate 1)</label>
-            </div>
+            <div class="kanban-list" id="kb-list-todo"></div>
           </div>
 
-          <!-- Phase 2 -->
-          <div class="cost-card" data-cl-phase="2" style="cursor:default;">
-            <div class="batch-top">
-              <div>
-                <div class="batch-code">Giai đoạn 2 • Tài chính &amp; PKD</div>
-                <div class="batch-name">2. Tài chính, Landed Cost &amp; Stress-test P&amp;L</div>
-              </div>
-              <span class="status-pill" id="cl-pill-2">4/4</span>
+          <div class="kanban-col" data-status="doing">
+            <div class="kanban-col-head">
+              <div class="kanban-col-title"><span class="kanban-dot" style="background:#2563eb;"></span>Đang thực hiện</div>
+              <span class="nav-badge" id="kb-count-doing">0</span>
             </div>
-            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="2">
-              <label class="step-check done"><input type="checkbox" checked> 2.1 Tính Full Landed Cost (EXW/FOB, cước, thuế Form E, VAT 8%)</label>
-              <label class="step-check done"><input type="checkbox" checked> 2.2 Dự phòng biến động tỷ giá &amp; phát sinh 3%–5%</label>
-              <label class="step-check done"><input type="checkbox" checked> 2.3 Stress-test P&amp;L sàn TMĐT (phí sàn, Ads, hoàn hủy) &amp; giá đối tác</label>
-              <label class="step-check done"><input type="checkbox" checked> 2.4 Chốt tổng vốn ứng trước &amp; điểm hòa vốn (Gate 2)</label>
-            </div>
+            <div class="kanban-list" id="kb-list-doing"></div>
           </div>
 
-          <!-- Phase 3 -->
-          <div class="cost-card" data-cl-phase="3" style="cursor:default;">
-            <div class="batch-top">
-              <div>
-                <div class="batch-code">Giai đoạn 3 • Sourcing &amp; QC</div>
-                <div class="batch-name">3. Thẩm định NCC &amp; Duyệt Mẫu Vàng</div>
-              </div>
-              <span class="status-pill" id="cl-pill-3">2/4</span>
+          <div class="kanban-col" data-status="done">
+            <div class="kanban-col-head">
+              <div class="kanban-col-title"><span class="kanban-dot" style="background:#16a34a;"></span>Hoàn thành</div>
+              <span class="nav-badge" id="kb-count-done">0</span>
             </div>
-            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="3">
-              <label class="step-check done"><input type="checkbox" checked> 3.1 Xác minh pháp nhân xưởng, giấy phép KD &amp; chứng nhận</label>
-              <label class="step-check done"><input type="checkbox" checked> 3.2 Gửi mẫu &amp; làm kiểm định Model (test điện 220V, Inox 316L)</label>
-              <label class="step-check"><input type="checkbox"> 3.3 Chốt thiết kế OEM / Tem phụ tiếng Việt / Bao bì</label>
-              <label class="step-check"><input type="checkbox"> 3.4 Ký duyệt &amp; niêm phong 02 bộ Mẫu Vàng (Gate 3)</label>
-            </div>
-          </div>
-
-          <!-- Phase 4 -->
-          <div class="cost-card" data-cl-phase="4" style="cursor:default;">
-            <div class="batch-top">
-              <div>
-                <div class="batch-code">Giai đoạn 4 • Sourcing &amp; Pháp lý</div>
-                <div class="batch-name">4. Hợp đồng, Bảo vệ chất lượng &amp; Đặt cọc</div>
-              </div>
-              <span class="status-pill" id="cl-pill-4">1/4</span>
-            </div>
-            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="4">
-              <label class="step-check done"><input type="checkbox" checked> 4.1 Chốt PI / Hợp đồng ngoại thương (AQL 1.5, C/O Form E)</label>
-              <label class="step-check"><input type="checkbox"> 4.2 Ghi rõ điều khoản phạt trễ &amp; Reject 100% nếu sai vật liệu</label>
-              <label class="step-check"><input type="checkbox"> 4.3 Thanh toán cọc 30% qua tài khoản công ty đúng pháp nhân</label>
-              <label class="step-check"><input type="checkbox"> 4.4 Lưu giữ ủy nhiệm chi quốc tế phục vụ thông quan (Gate 4)</label>
-            </div>
-          </div>
-
-          <!-- Phase 5 -->
-          <div class="cost-card" data-cl-phase="5" style="cursor:default;">
-            <div class="batch-top">
-              <div>
-                <div class="batch-code">Giai đoạn 5 • QC Verifier</div>
-                <div class="batch-name">5. Giám sát sản xuất &amp; Kiểm định PSI</div>
-              </div>
-              <span class="status-pill" id="cl-pill-5">0/4</span>
-            </div>
-            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="5">
-              <label class="step-check"><input type="checkbox"> 5.1 Kiểm tra nguyên liệu đầu vào IQC (thép, nhựa, cell pin)</label>
-              <label class="step-check"><input type="checkbox"> 5.2 Kiểm tra trên chuyền IPQC (mối hàn, bo mạch, rơ-le)</label>
-              <label class="step-check"><input type="checkbox"> 5.3 Kiểm định xuất xưởng PSI theo AQL &amp; đối chiếu Mẫu Vàng</label>
-              <label class="step-check"><input type="checkbox"> 5.4 Ký Release Shipment &amp; tất toán 70% sau khi đạt QC (Gate 5)</label>
-            </div>
-          </div>
-
-          <!-- Phase 6 -->
-          <div class="cost-card" data-cl-phase="6" style="cursor:default;">
-            <div class="batch-top">
-              <div>
-                <div class="batch-code">Giai đoạn 6 • XNK / Logistics</div>
-                <div class="batch-name">6. Logistics quốc tế &amp; Thông quan chính ngạch</div>
-              </div>
-              <span class="status-pill" id="cl-pill-6">0/4</span>
-            </div>
-            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="6">
-              <label class="step-check"><input type="checkbox"> 6.1 Kiểm tra bộ chứng từ: Contract, Invoice, Packing List, B/L, Form E</label>
-              <label class="step-check"><input type="checkbox"> 6.2 Khai báo hải quan &amp; nộp thuế GTGT nhập khẩu 8%</label>
-              <label class="step-check"><input type="checkbox"> 6.3 Kiểm tra chuyên ngành / Dùng lại kết quả kiểm định theo Model</label>
-              <label class="step-check"><input type="checkbox"> 6.4 Điều phối xe tải nhận hàng từ cảng về kho tổng 3AE (Gate 6)</label>
-            </div>
-          </div>
-
-          <!-- Phase 7 -->
-          <div class="cost-card" data-cl-phase="7" style="cursor:default;">
-            <div class="batch-top">
-              <div>
-                <div class="batch-code">Giai đoạn 7 • Kho vận &amp; CSKH</div>
-                <div class="batch-name">7. Nhập kho, Tem phụ &amp; Bảo hành điện tử</div>
-              </div>
-              <span class="status-pill" id="cl-pill-7">0/4</span>
-            </div>
-            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="7">
-              <label class="step-check"><input type="checkbox"> 7.1 Kiểm đếm số thùng, khui test ngẫu nhiên 1–2% &amp; lên tồn kho</label>
-              <label class="step-check"><input type="checkbox"> 7.2 Dán Tem nhãn phụ tiếng Việt chuẩn NĐ 43/2017/NĐ-CP</label>
-              <label class="step-check"><input type="checkbox"> 7.3 Dán Tem bảo hành điện tử QR Code (1 đổi 1 trong 30 ngày)</label>
-              <label class="step-check"><input type="checkbox"> 7.4 Chuẩn bị hộp đóng gói sàn &amp; trích 1–2% Buffer Stock (Gate 7)</label>
-            </div>
-          </div>
-
-          <!-- Phase 8 -->
-          <div class="cost-card" data-cl-phase="8" style="cursor:default;">
-            <div class="batch-top">
-              <div>
-                <div class="batch-code">Giai đoạn 8 • Marketing &amp; Sales</div>
-                <div class="batch-name">8. Tung bán (Go-Live) &amp; Đánh giá sau lô</div>
-              </div>
-              <span class="status-pill" id="cl-pill-8">0/4</span>
-            </div>
-            <div class="step-checks" style="grid-template-columns:1fr;" data-phase="8">
-              <label class="step-check"><input type="checkbox"> 8.1 Hoàn thiện bộ ảnh, video unbox &amp; đăng SKU lên Shopee/TikTok</label>
-              <label class="step-check"><input type="checkbox"> 8.2 Gửi mẫu KOL/KOC &amp; chạy Pha 1 Seeding (20–50 đơn lấy 5 sao)</label>
-              <label class="step-check"><input type="checkbox"> 8.3 Scale Pha 2: Giá bán lẻ chuẩn + Ads + chào sỉ đối tác B2B</label>
-              <label class="step-check"><input type="checkbox"> 8.4 Đối chiếu giá vốn thực tế &amp; hiệu quả sau 14–30 ngày (Post-Review)</label>
-            </div>
+            <div class="kanban-list" id="kb-list-done"></div>
           </div>
         </div>
       </section>
@@ -2286,7 +2284,7 @@
     skus: 'Danh Mục 10 Mã Sản Phẩm',
     suppliers: 'Danh Sách 9 Nhà Cung Cấp',
     progress: 'Theo Dõi Tiến Độ Nhập Hàng & Kiểm Định TQ',
-    checklist: 'Checklist Công Việc Dự Án Nhập Hàng (8 Giai Đoạn)'
+    checklist: 'Kanban Checklist Công Việc (8 Giai Đoạn)'
   };
 
   const BATCH_META = {
@@ -2522,68 +2520,136 @@
     });
   })();
 
-  const CL_KEY = '3ae_master_checklist_v1';
-  function updateMasterChecklistUI() {
-    let total = 0, done = 0;
-    document.querySelectorAll('#checklist-grid .step-checks').forEach(box => {
-      const phase = box.dataset.phase;
-      const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
-      const pDone = inputs.filter(i => i.checked).length;
-      total += inputs.length;
-      done += pDone;
-      inputs.forEach(i => i.closest('.step-check').classList.toggle('done', i.checked));
-      const pill = document.getElementById(`cl-pill-${phase}`);
-      if (pill) {
-        pill.textContent = `${pDone}/${inputs.length}`;
-        pill.style.background = pDone === inputs.length ? '#dcfce7' : (pDone > 0 ? 'var(--blue-light)' : 'var(--bg-subtle)');
-        pill.style.color = pDone === inputs.length ? '#15803d' : (pDone > 0 ? 'var(--blue)' : 'var(--text-muted)');
-      }
-    });
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    const totalPill = document.getElementById('cl-total-pill');
-    const totalBar = document.getElementById('cl-total-bar');
-    if (totalPill) totalPill.textContent = `${done} / ${total} việc (${pct}%)`;
-    if (totalBar) totalBar.style.width = pct + '%';
-  }
+  const KB_KEY = '3ae_kanban_v1';
+  const KANBAN_TASKS = [
+    { id: '1.1', phase: '1', owner: 'PKD', text: '1.1 Khảo sát đối thủ Shopee/TikTok & giá bán lẻ', def: 'done' },
+    { id: '1.2', phase: '1', owner: 'PKD', text: '1.2 Xác định USP cốt lõi & mùa vụ mở bán', def: 'done' },
+    { id: '1.3', phase: '1', owner: 'Pháp lý', text: '1.3 Kiểm tra rào cản pháp lý (CR, ATTP, Pin) & bản quyền', def: 'done' },
+    { id: '1.4', phase: '1', owner: 'PKD', text: '1.4 Chốt danh mục 10 mã SKU trọng tâm (Gate 1)', def: 'done' },
 
-  function saveMasterChecklist() {
-    const data = {};
-    document.querySelectorAll('#checklist-grid .step-checks').forEach(box => {
-      data[box.dataset.phase] = [...box.querySelectorAll('input[type="checkbox"]')].map(i => i.checked);
-    });
-    try { localStorage.setItem(CL_KEY, JSON.stringify(data)); } catch (e) {}
-  }
+    { id: '2.1', phase: '2', owner: 'Tài chính', text: '2.1 Tính Full Landed Cost (EXW/FOB, cước, Form E, VAT 8%)', def: 'done' },
+    { id: '2.2', phase: '2', owner: 'Tài chính', text: '2.2 Dự phòng biến động tỷ giá & phát sinh 3%–5%', def: 'done' },
+    { id: '2.3', phase: '2', owner: 'PKD', text: '2.3 Stress-test P&L sàn TMĐT (phí sàn, Ads, hoàn hủy) & giá đối tác', def: 'done' },
+    { id: '2.4', phase: '2', owner: 'Tài chính', text: '2.4 Chốt tổng vốn ứng trước & điểm hòa vốn (Gate 2)', def: 'done' },
 
-  function resetMasterChecklist() {
-    try { localStorage.removeItem(CL_KEY); } catch (e) {}
-    document.querySelectorAll('#checklist-grid .step-checks').forEach(box => {
-      const p = box.dataset.phase;
-      const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
-      inputs.forEach((inp, idx) => {
-        inp.checked = (p === '1' || p === '2' || (p === '3' && idx < 2) || (p === '4' && idx === 0));
+    { id: '3.1', phase: '3', owner: 'Sourcing', text: '3.1 Xác minh pháp nhân xưởng, giấy phép KD & chứng nhận', def: 'done' },
+    { id: '3.2', phase: '3', owner: 'QC / XNK', text: '3.2 Gửi mẫu & làm kiểm định Model (test điện 220V, Inox 316L)', def: 'done' },
+    { id: '3.3', phase: '3', owner: 'Design', text: '3.3 Chốt thiết kế OEM / Tem phụ tiếng Việt / Bao bì', def: 'doing' },
+    { id: '3.4', phase: '3', owner: 'QC', text: '3.4 Ký duyệt & niêm phong 02 bộ Mẫu Vàng (Gate 3)', def: 'doing' },
+
+    { id: '4.1', phase: '4', owner: 'Sourcing', text: '4.1 Chốt PI / Hợp đồng ngoại thương (AQL 1.5, C/O Form E)', def: 'done' },
+    { id: '4.2', phase: '4', owner: 'Pháp lý', text: '4.2 Ghi rõ điều khoản phạt trễ & Reject 100% nếu sai vật liệu', def: 'doing' },
+    { id: '4.3', phase: '4', owner: 'Tài chính', text: '4.3 Thanh toán cọc 30% qua tài khoản công ty đúng pháp nhân', def: 'doing' },
+    { id: '4.4', phase: '4', owner: 'Tài chính', text: '4.4 Lưu giữ ủy nhiệm chi quốc tế phục vụ thông quan (Gate 4)', def: 'todo' },
+
+    { id: '5.1', phase: '5', owner: 'QC', text: '5.1 Kiểm tra nguyên liệu đầu vào IQC (thép, nhựa, cell pin)', def: 'todo' },
+    { id: '5.2', phase: '5', owner: 'QC', text: '5.2 Kiểm tra trên chuyền IPQC (mối hàn, bo mạch, rơ-le)', def: 'todo' },
+    { id: '5.3', phase: '5', owner: 'QC', text: '5.3 Kiểm định xuất xưởng PSI theo AQL & đối chiếu Mẫu Vàng', def: 'todo' },
+    { id: '5.4', phase: '5', owner: 'QC / TC', text: '5.4 Ký Release Shipment & tất toán 70% sau khi đạt QC (Gate 5)', def: 'todo' },
+
+    { id: '6.1', phase: '6', owner: 'XNK', text: '6.1 Kiểm tra bộ chứng từ: Contract, Invoice, PL, B/L, Form E', def: 'todo' },
+    { id: '6.2', phase: '6', owner: 'XNK', text: '6.2 Khai báo hải quan & nộp thuế GTGT nhập khẩu 8%', def: 'todo' },
+    { id: '6.3', phase: '6', owner: 'XNK', text: '6.3 Kiểm tra chuyên ngành / Dùng lại kết quả kiểm định theo Model', def: 'todo' },
+    { id: '6.4', phase: '6', owner: 'Logistics', text: '6.4 Điều phối xe tải nhận hàng từ cảng về kho tổng 3AE (Gate 6)', def: 'todo' },
+
+    { id: '7.1', phase: '7', owner: 'Kho vận', text: '7.1 Kiểm đếm số thùng, khui test ngẫu nhiên 1–2% & lên tồn kho', def: 'todo' },
+    { id: '7.2', phase: '7', owner: 'Kho vận', text: '7.2 Dán Tem nhãn phụ tiếng Việt chuẩn NĐ 43/2017/NĐ-CP', def: 'todo' },
+    { id: '7.3', phase: '7', owner: 'CSKH', text: '7.3 Dán Tem bảo hành điện tử QR Code (1 đổi 1 trong 30 ngày)', def: 'todo' },
+    { id: '7.4', phase: '7', owner: 'Kho vận', text: '7.4 Chuẩn bị hộp đóng gói sàn & trích 1–2% Buffer Stock (Gate 7)', def: 'todo' },
+
+    { id: '8.1', phase: '8', owner: 'MKT', text: '8.1 Hoàn thiện bộ ảnh, video unbox & đăng SKU lên Shopee/TikTok', def: 'todo' },
+    { id: '8.2', phase: '8', owner: 'MKT', text: '8.2 Gửi mẫu KOL/KOC & chạy Pha 1 Seeding (20–50 đơn lấy 5 sao)', def: 'todo' },
+    { id: '8.3', phase: '8', owner: 'Sales', text: '8.3 Scale Pha 2: Giá bán lẻ chuẩn + Ads + chào sỉ đối tác B2B', def: 'todo' },
+    { id: '8.4', phase: '8', owner: 'Tài chính', text: '8.4 Đối chiếu giá vốn thực tế & hiệu quả sau 14–30 ngày (Post-Review)', def: 'todo' }
+  ];
+
+  let kbPhaseFilter = 'all';
+  let kbState = {};
+  try { kbState = JSON.parse(localStorage.getItem(KB_KEY) || '{}'); } catch (e) {}
+
+  function getTaskStatus(t) { return kbState[t.id] || t.def; }
+
+  function renderKanbanBoard() {
+    const lists = {
+      todo: document.getElementById('kb-list-todo'),
+      doing: document.getElementById('kb-list-doing'),
+      done: document.getElementById('kb-list-done')
+    };
+    if (!lists.todo) return;
+    Object.values(lists).forEach(el => { el.innerHTML = ''; });
+
+    const counts = { todo: 0, doing: 0, done: 0 };
+    let totalDone = 0;
+
+    KANBAN_TASKS.forEach(t => {
+      const st = getTaskStatus(t);
+      if (st === 'done') totalDone++;
+      if (kbPhaseFilter !== 'all' && t.phase !== kbPhaseFilter) return;
+      counts[st]++;
+
+      const card = document.createElement('div');
+      card.className = 'kanban-card';
+      card.draggable = true;
+      card.dataset.id = t.id;
+      card.innerHTML = `
+        <div class="kanban-card-top">
+          <span class="kanban-tag">GĐ ${t.phase}</span>
+          <span class="kanban-owner">${t.owner}</span>
+        </div>
+        <div class="kanban-text">${t.text}</div>
+        <div class="kanban-actions">
+          ${st !== 'todo' ? `<button class="kb-move" type="button" onclick="moveKanbanTask('${t.id}','${st === 'done' ? 'doing' : 'todo'}')">← Lùi</button>` : ''}
+          ${st !== 'done' ? `<button class="kb-move" type="button" onclick="moveKanbanTask('${t.id}','${st === 'todo' ? 'doing' : 'done'}')">Tiếp →</button>` : ''}
+        </div>
+      `;
+      card.addEventListener('dragstart', e => {
+        card.classList.add('dragging');
+        e.dataTransfer.setData('text/plain', t.id);
       });
+      card.addEventListener('dragend', () => card.classList.remove('dragging'));
+      lists[st].appendChild(card);
     });
-    updateMasterChecklistUI();
+
+    document.getElementById('kb-count-todo').textContent = counts.todo;
+    document.getElementById('kb-count-doing').textContent = counts.doing;
+    document.getElementById('kb-count-done').textContent = counts.done;
+
+    const pct = Math.round((totalDone / KANBAN_TASKS.length) * 100);
+    document.getElementById('cl-total-pill').textContent = `${totalDone} / ${KANBAN_TASKS.length} hoàn thành (${pct}%)`;
+    document.getElementById('cl-total-bar').style.width = pct + '%';
   }
 
-  (function initMasterChecklist() {
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(CL_KEY) || '{}'); } catch (e) {}
-    document.querySelectorAll('#checklist-grid .step-checks').forEach(box => {
-      const p = box.dataset.phase;
-      const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
-      if (Array.isArray(saved[p])) {
-        inputs.forEach((inp, idx) => { inp.checked = !!saved[p][idx]; });
-      }
-      inputs.forEach(inp => {
-        inp.addEventListener('change', () => {
-          saveMasterChecklist();
-          updateMasterChecklistUI();
-        });
-      });
+  function moveKanbanTask(id, newStatus) {
+    kbState[id] = newStatus;
+    try { localStorage.setItem(KB_KEY, JSON.stringify(kbState)); } catch (e) {}
+    renderKanbanBoard();
+  }
+
+  function filterKanbanPhase(phase, btn) {
+    kbPhaseFilter = phase;
+    document.querySelectorAll('#kanban-phase-pills .pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderKanbanBoard();
+  }
+
+  function resetKanbanBoard() {
+    kbState = {};
+    try { localStorage.removeItem(KB_KEY); } catch (e) {}
+    renderKanbanBoard();
+  }
+
+  document.querySelectorAll('.kanban-col').forEach(col => {
+    col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drag-over'); });
+    col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+    col.addEventListener('drop', e => {
+      e.preventDefault();
+      col.classList.remove('drag-over');
+      const id = e.dataTransfer.getData('text/plain');
+      if (id) moveKanbanTask(id, col.dataset.status);
     });
-    updateMasterChecklistUI();
-  })();
+  });
+
+  renderKanbanBoard();
 </script>
 </body>
 </html>
