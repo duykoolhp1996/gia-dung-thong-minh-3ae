@@ -1694,14 +1694,31 @@
           <div class="modal-kpi-val num" id="modal-warehouse"></div>
         </div>
       </div>
+      <div style="font-size:12.5px; font-weight:800; color:var(--text-primary); text-transform:uppercase; margin-bottom:8px;">1. Bảng tổng hợp lô hàng</div>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table style="min-width:560px;">
+          <thead class="blue">
+            <tr>
+              <th>Tiền hàng</th>
+              <th>Phí vận chuyển</th>
+              <th>Vốn thuần chưa thuế</th>
+              <th>Thuế GTGT NK 8%</th>
+              <th>Tổng về kho (+Thuế)</th>
+            </tr>
+          </thead>
+          <tbody id="modal-summary-tbody"></tbody>
+        </table>
+      </div>
+
+      <div style="font-size:12.5px; font-weight:800; color:var(--text-primary); text-transform:uppercase; margin-bottom:8px;">2. Bảng chi tiết từng sản phẩm</div>
       <div class="table-wrap" style="margin-bottom:12px;">
-        <table>
+        <table style="min-width:560px;">
           <thead class="navy">
             <tr>
               <th>Mã sản phẩm</th>
               <th>Số lượng</th>
-              <th>Về kho / SP</th>
-              <th>Tổng vốn lô (+Thuế)</th>
+              <th>Về kho / 1 SP</th>
+              <th>Tổng vốn mã (+Thuế)</th>
               <th class="th-green">Giá giao đối tác</th>
             </tr>
           </thead>
@@ -1737,28 +1754,40 @@
     '1': {
       title: 'Lô 1: Nồi lẩu & Bếp nướng Anita (3.000 sp)',
       sub: 'Zhejiang Anita • 1 Container 40ft • Cước 4.100 USD (3.950 + 150 USD)',
+      goods: '963.585.000 đ',
+      ship: '106.560.000 đ',
       net: '1.070.145.000 đ',
+      vat: '85.611.000 đ',
       warehouse: '1.155.756.000 đ',
       note: 'Dự phòng phát sinh 3%–5%: 32.104.350 – 53.507.250 đ.'
     },
     '2': {
       title: 'Lô 2: Cốc giữ nhiệt TKK2049-450ML (10.000 sp)',
       sub: 'Xưởng Chaoran TKK • 36 cái/thùng • Cát Lái → Kho 3AE',
+      goods: '1.053.000.000 đ',
+      ship: '63.600.000 đ',
       net: '1.116.600.000 đ',
+      vat: '88.128.000 đ',
       warehouse: '1.204.728.000 đ',
       note: 'Xe tải cảng về kho 15.000.000 đ bao trọn gói (dự trù cho TH đặc biệt). Dự phòng 3%–5%: 33.500.000 – 55.830.000 đ.'
     },
     '3': {
       title: 'Lô 3: Nồi chiên không dầu Ningbo TT (1.280 sp)',
       sub: 'Ningbo TT Smart Tech • 1 Container 40ft (69,28 m³) • 427 + 427 + 426 sp',
+      goods: '682.953.651 đ',
+      ship: '102.661.120 đ',
       net: '785.614.771 đ',
+      vat: '62.848.994 đ',
       warehouse: '848.463.765 đ',
       note: 'Cước 3.950 USD (80.204 đ/sp). Dự phòng 3%–5%: 23.568.443 – 39.280.739 đ.'
     },
     '4': {
       title: 'Lô 4: Quạt mini TEIOE (3.000 sp)',
       sub: 'Teioe (Ningbo) • Đi đơn lẻ (không ghép cont) • H22, H24, H26',
+      goods: '206.190.000 đ',
+      ship: '5.135.000 đ',
       net: '211.325.000 đ',
+      vat: '16.906.000 đ',
       warehouse: '228.231.000 đ',
       note: 'Đi đơn lẻ 3.000 sp (cước 5.135.000 đ). Giá COD đối tác: H22 (89k), H24 (89k), H26 (155k). Dự phòng 3%–5%: 6.339.750 – 10.566.250 đ.'
     }
@@ -1834,6 +1863,16 @@
     document.getElementById('sku-count-label').textContent = `Hiển thị ${visible} / 10 mã sản phẩm`;
   }
 
+  function renderModalSummary(m) {
+    document.getElementById('modal-summary-tbody').innerHTML = `<tr>
+      <td class="num" style="text-align:left;">${m.goods}</td>
+      <td class="num">${m.ship}</td>
+      <td class="num">${m.net}</td>
+      <td class="num">${m.vat}</td>
+      <td class="num text-blue">${m.warehouse}</td>
+    </tr>`;
+  }
+
   function openSkuModal(idx) {
     const s = SKU_LIST[idx];
     if (!s) return;
@@ -1843,6 +1882,7 @@
     document.getElementById('modal-net').textContent = s.unit + ' / sp';
     document.getElementById('modal-warehouse').textContent = s.total;
     document.getElementById('modal-note').textContent = `Giá giao đối tác: ${s.partner}. ${m.note}`;
+    renderModalSummary(m);
 
     const tbody = document.getElementById('modal-sku-tbody');
     tbody.innerHTML = `<tr>
@@ -1866,6 +1906,7 @@
     document.getElementById('modal-net').textContent = m.net;
     document.getElementById('modal-warehouse').textContent = m.warehouse;
     document.getElementById('modal-note').textContent = m.note;
+    renderModalSummary(m);
 
     const tbody = document.getElementById('modal-sku-tbody');
     tbody.innerHTML = '';
