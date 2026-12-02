@@ -654,24 +654,31 @@
   }
   .sku-prices {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
     padding-top: 10px;
     border-top: 1px solid var(--border-default);
   }
   .sku-price-box {
     background: var(--bg-subtle);
     border-radius: 8px;
-    padding: 8px 10px;
+    padding: 7px 8px;
+    min-width: 0;
   }
   .sku-price-box.green {
     background: #dcfce7;
     border: 1px solid #86efac;
   }
-  .sku-price-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+  .sku-price-box.amber {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+  }
+  .sku-price-lbl { font-size: 10.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sku-price-box.green .sku-price-lbl { color: #166534; }
-  .sku-price-val { font-size: 14.5px; font-weight: 800; color: var(--accent-dark); margin-top: 2px; }
+  .sku-price-box.amber .sku-price-lbl { color: #92400e; }
+  .sku-price-val { font-size: 13px; font-weight: 800; color: var(--accent-dark); margin-top: 2px; white-space: nowrap; }
   .sku-price-box.green .sku-price-val { color: #15803d; }
+  .sku-price-box.amber .sku-price-val { color: #b45309; }
 
   .thumb-strip {
     display: flex;
@@ -1415,7 +1422,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">348.439 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">499.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">499.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">799.000 đ</div></div>
                 </div>
               </button>
 
@@ -1429,7 +1437,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">399.411 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">569.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">569.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">899.000 đ</div></div>
                 </div>
               </button>
 
@@ -1443,7 +1452,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">407.906 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">589.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">589.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">949.000 đ</div></div>
                 </div>
               </button>
             </div>
@@ -1466,7 +1476,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">120.473 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">170.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">170.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">299.000 đ</div></div>
                 </div>
               </button>
             </div>
@@ -1489,7 +1500,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">621.823 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">899.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">899.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">1.500.000 đ</div></div>
                 </div>
               </button>
 
@@ -1503,7 +1515,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">677.042 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">949.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">949.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">1.600.000 đ</div></div>
                 </div>
               </button>
 
@@ -1517,7 +1530,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">689.785 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">989.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">989.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">1.699.000 đ</div></div>
                 </div>
               </button>
             </div>
@@ -1540,7 +1554,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">60.354 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">89.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">89.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">179.000 đ</div></div>
                 </div>
               </button>
 
@@ -1554,7 +1569,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">60.583 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">89.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">89.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">179.000 đ</div></div>
                 </div>
               </button>
 
@@ -1568,7 +1584,8 @@
                 </div>
                 <div class="sku-prices">
                   <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">107.294 đ</div></div>
-                  <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">155.000 đ</div></div>
+                  <div class="sku-price-box green"><div class="sku-price-lbl">Giao đối tác</div><div class="sku-price-val num">155.000 đ</div></div>
+                  <div class="sku-price-box amber"><div class="sku-price-lbl">Bán lẻ TT</div><div class="sku-price-val num">319.000 đ</div></div>
                 </div>
               </button>
             </div>
