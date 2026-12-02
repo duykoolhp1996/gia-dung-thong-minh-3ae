@@ -502,6 +502,81 @@
     object-fit: contain;
     padding: 4px;
   }
+  .progress-note-box {
+    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid var(--blue);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .progress-note-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .progress-note-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  .progress-note-list li + li { margin-top: 6px; }
+  .progress-bar-wrap {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 12px;
+    border: 1px solid var(--border-default);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #10b981);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .step-checks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .step-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-default);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+  }
+  .step-check.done {
+    background: #ecfdf5;
+    border-color: #86efac;
+    color: #166534;
+  }
+  .step-check input {
+    accent-color: #16a34a;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  @media (max-width: 600px) {
+    .step-checks { grid-template-columns: 1fr; }
+  }
   .status-pill {
     display: inline-flex;
     align-items: center;
@@ -983,6 +1058,11 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
         Nhà cung cấp
         <span class="nav-badge">9</span>
+      </button>
+      <button class="nav-item" type="button" data-view="progress" onclick="switchView('progress', this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Theo dõi tiến độ TQ
+        <span class="nav-badge">4</span>
       </button>
     </nav>
 
@@ -1840,6 +1920,129 @@
         </div>
       </section>
 
+      <!-- VIEW 5: PROGRESS TQ -->
+      <section id="view-progress" class="view-panel">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Theo dõi tiến độ nhập hàng &amp; kiểm định từ Trung Quốc</div>
+            <div class="card-sub">Cập nhật trạng thái mẫu kiểm định, sản xuất tại xưởng TQ và thông quan về kho VN</div>
+          </div>
+        </div>
+
+        <div class="progress-note-box">
+          <div class="progress-note-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Ghi chú Kiểm định Mẫu &amp; Hiệu lực theo Model (XNK / Kiểm định)
+          </div>
+          <ol class="progress-note-list">
+            <li><strong>Mục đích kiểm định lần này:</strong> Để xem chất lượng sản phẩm của shipper có đạt điều kiện nhập về Việt Nam hay không, làm bàn đạp để bên mình quyết định triển khai các lô hàng sau đó. Sau này tùy theo mặt hàng thì phải làm kiểm định lấy mẫu theo từng lô hoặc <strong>sử dụng lại kết quả kiểm định của lô hàng mẫu này</strong>.</li>
+            <li><strong>Chứng từ nhập khẩu của mẫu &amp; hiệu lực Model:</strong> Việc mẫu kiểm định <strong>không có chứng từ nhập khẩu thì không ảnh hưởng tới kết quả kiểm định</strong>. Sau này với các lô có thể sử dụng lại kết quả kiểm định của lô mẫu này thì <strong>không bị ảnh hưởng</strong> — <strong>kết quả kiểm định cấp theo Model của hàng</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="cost-cards-grid" id="progress-grid">
+          <!-- Batch 1 Progress -->
+          <div class="cost-card" data-prog-batch="1" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 1 • Zhejiang Anita • 3.000 sp (1 Cont 40ft)</div>
+                <div class="batch-name">Nồi lẩu &amp; Bếp nướng (AN-BM3822, AN-GE017, AN-SK3020B)</div>
+              </div>
+              <span class="status-pill prog-pct-pill" id="prog-pct-1">33%</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar-1" style="width:33%;"></div></div>
+            <div class="cost-card-rows">
+              <div class="cost-row"><span>Model kiểm định</span><strong>AN-BM3822 • AN-GE017 • AN-SK3020B</strong></div>
+              <div class="cost-row"><span>Kiểm định / Pháp lý</span><strong>Hợp quy CR điện gia dụng • C/O Form E</strong></div>
+              <div class="cost-row"><span>Ghi chú TQ</span><strong>EXW Wuyi • Cọc 30% • Lead time SX 30 ngày</strong></div>
+            </div>
+            <div class="step-checks" data-batch="1">
+              <label class="step-check done"><input type="checkbox" data-step="0" checked> 1. Chốt giá &amp; PI</label>
+              <label class="step-check done"><input type="checkbox" data-step="1" checked> 2. Gửi mẫu &amp; Kiểm định Model</label>
+              <label class="step-check"><input type="checkbox" data-step="2"> 3. Cọc 30% &amp; SX tại TQ</label>
+              <label class="step-check"><input type="checkbox" data-step="3"> 4. QC xưởng &amp; Đóng Cont</label>
+              <label class="step-check"><input type="checkbox" data-step="4"> 5. Tàu về &amp; Thông quan VN</label>
+              <label class="step-check"><input type="checkbox" data-step="5"> 6. Nhập kho 3AE</label>
+            </div>
+          </div>
+
+          <!-- Batch 2 Progress -->
+          <div class="cost-card" data-prog-batch="2" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 2 • Xưởng TKK • 10.000 sp (Cảng Cát Lái)</div>
+                <div class="batch-name">Cốc giữ nhiệt TKK2049-450ML (3 màu)</div>
+              </div>
+              <span class="status-pill prog-pct-pill" id="prog-pct-2">50%</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar-2" style="width:50%;"></div></div>
+            <div class="cost-card-rows">
+              <div class="cost-row"><span>Model kiểm định</span><strong>TKK2049-450ML (cấp theo Model)</strong></div>
+              <div class="cost-row"><span>Kiểm định / Pháp lý</span><strong>ATTP QCVN 12-3 (Inox 316L) • C/O Form E</strong></div>
+              <div class="cost-row"><span>Ghi chú TQ</span><strong>Đã ký &amp; cọc 30% • Đạt AQL 1.5 (Test 316L OK)</strong></div>
+            </div>
+            <div class="step-checks" data-batch="2">
+              <label class="step-check done"><input type="checkbox" data-step="0" checked> 1. Chốt giá &amp; PI</label>
+              <label class="step-check done"><input type="checkbox" data-step="1" checked> 2. Gửi mẫu &amp; Kiểm định Model</label>
+              <label class="step-check done"><input type="checkbox" data-step="2" checked> 3. Cọc 30% &amp; SX tại TQ</label>
+              <label class="step-check"><input type="checkbox" data-step="3"> 4. QC xưởng &amp; Đóng Cont</label>
+              <label class="step-check"><input type="checkbox" data-step="4"> 5. Tàu về &amp; Thông quan VN</label>
+              <label class="step-check"><input type="checkbox" data-step="5"> 6. Nhập kho 3AE</label>
+            </div>
+          </div>
+
+          <!-- Batch 3 Progress -->
+          <div class="cost-card" data-prog-batch="3" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 3 • Ningbo TT (TYWIT) • 1.280 sp (1 Cont 40ft)</div>
+                <div class="batch-name">Nồi chiên không dầu (503A, 503A-D, 850AST)</div>
+              </div>
+              <span class="status-pill prog-pct-pill" id="prog-pct-3">33%</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar-3" style="width:33%;"></div></div>
+            <div class="cost-card-rows">
+              <div class="cost-row"><span>Model kiểm định</span><strong>503A • 503A-D • 850AST</strong></div>
+              <div class="cost-row"><span>Kiểm định / Pháp lý</span><strong>Hợp quy CR &amp; Hiệu suất NL • Đã có CE/RoHS</strong></div>
+              <div class="cost-row"><span>Ghi chú TQ</span><strong>Hàng tồn kho sẵn tại Ningbo • FOB Ningbo</strong></div>
+            </div>
+            <div class="step-checks" data-batch="3">
+              <label class="step-check done"><input type="checkbox" data-step="0" checked> 1. Chốt giá &amp; PI</label>
+              <label class="step-check done"><input type="checkbox" data-step="1" checked> 2. Gửi mẫu &amp; Kiểm định Model</label>
+              <label class="step-check"><input type="checkbox" data-step="2"> 3. Cọc &amp; Chuẩn bị hàng TQ</label>
+              <label class="step-check"><input type="checkbox" data-step="3"> 4. QC &amp; Đóng Cont tại Simen</label>
+              <label class="step-check"><input type="checkbox" data-step="4"> 5. Tàu về &amp; Thông quan VN</label>
+              <label class="step-check"><input type="checkbox" data-step="5"> 6. Nhập kho 3AE</label>
+            </div>
+          </div>
+
+          <!-- Batch 4 Progress -->
+          <div class="cost-card" data-prog-batch="4" style="cursor:default;">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 4 • Teioe (Ningbo) • 3.000 sp (Đi đơn lẻ)</div>
+                <div class="batch-name">Quạt mini TEIOE (H22, H24, H26)</div>
+              </div>
+              <span class="status-pill prog-pct-pill" id="prog-pct-4">33%</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar-4" style="width:33%;"></div></div>
+            <div class="cost-card-rows">
+              <div class="cost-row"><span>Model kiểm định</span><strong>H22 • H24 • H26 (PI mẫu TO-AL261130)</strong></div>
+              <div class="cost-row"><span>Kiểm định / Pháp lý</span><strong>Test mẫu kiểm định chất lượng &amp; Pin/MSDS</strong></div>
+              <div class="cost-row"><span>Ghi chú TQ</span><strong>Đang gửi mẫu kiểm định làm bàn đạp chốt lô</strong></div>
+            </div>
+            <div class="step-checks" data-batch="4">
+              <label class="step-check done"><input type="checkbox" data-step="0" checked> 1. Chốt giá &amp; PI mẫu</label>
+              <label class="step-check done"><input type="checkbox" data-step="1" checked> 2. Gửi mẫu &amp; Kiểm định Model</label>
+              <label class="step-check"><input type="checkbox" data-step="2"> 3. Cọc &amp; SX 3.000 sp tại TQ</label>
+              <label class="step-check"><input type="checkbox" data-step="3"> 4. QC &amp; Xuất xưởng đơn lẻ</label>
+              <label class="step-check"><input type="checkbox" data-step="4"> 5. Vận chuyển &amp; Thông quan VN</label>
+              <label class="step-check"><input type="checkbox" data-step="5"> 6. Nhập kho 3AE</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 </div>
@@ -1918,7 +2121,8 @@
     dashboard: 'Tổng Quan Nhập Khẩu 4 Lô',
     costs: 'Bảng Chi Phí Nhập Kho 4 Lô',
     skus: 'Danh Mục 10 Mã Sản Phẩm',
-    suppliers: 'Danh Sách 9 Nhà Cung Cấp'
+    suppliers: 'Danh Sách 9 Nhà Cung Cấp',
+    progress: 'Theo Dõi Tiến Độ Nhập Hàng & Kiểm Định TQ'
   };
 
   const BATCH_META = {
@@ -2118,6 +2322,41 @@
     if (e.target.id === 'batch-modal') closeBatchModal();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBatchModal(); });
+
+  (function initProgressTracker() {
+    const KEY = '3ae_tq_progress_v1';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+
+    function updateBatchBar(batch) {
+      const box = document.querySelector(`.step-checks[data-batch="${batch}"]`);
+      if (!box) return;
+      const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
+      const done = inputs.filter(i => i.checked).length;
+      const pct = Math.round((done / inputs.length) * 100);
+      const pill = document.getElementById(`prog-pct-${batch}`);
+      const bar = document.getElementById(`prog-bar-${batch}`);
+      if (pill) pill.textContent = pct + '%';
+      if (bar) bar.style.width = pct + '%';
+      inputs.forEach(i => i.closest('.step-check').classList.toggle('done', i.checked));
+    }
+
+    document.querySelectorAll('.step-checks').forEach(box => {
+      const batch = box.dataset.batch;
+      const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
+      if (Array.isArray(saved[batch])) {
+        inputs.forEach((inp, idx) => { inp.checked = !!saved[batch][idx]; });
+      }
+      updateBatchBar(batch);
+      inputs.forEach(inp => {
+        inp.addEventListener('change', () => {
+          saved[batch] = inputs.map(i => i.checked);
+          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+          updateBatchBar(batch);
+        });
+      });
+    });
+  })();
 </script>
 </body>
 </html>
