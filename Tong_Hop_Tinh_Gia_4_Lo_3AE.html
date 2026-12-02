@@ -907,10 +907,6 @@
         Sản phẩm (SKU)
         <span class="nav-badge">10</span>
       </button>
-      <button class="nav-item" type="button" data-view="simulator" onclick="switchView('simulator', this)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/></svg>
-        Thử giá Lô 4
-      </button>
     </nav>
 
     <div class="sidebar-footer">
@@ -1432,75 +1428,6 @@
         </div>
       </section>
 
-      <!-- VIEW 4: SIMULATOR -->
-      <section id="view-simulator" class="view-panel">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">Thử tính giá bán Lô 4 — Quạt TEIOE (H22, H24, H26)</div>
-              <div class="card-sub">Nhập giá bán (+Thuế 8%) để xem biên lãi gộp tự động</div>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn-ghost" type="button" onclick="applySimPreset(82000, 82000, 145000)">Biên ~25%</button>
-              <button class="btn-ghost" type="button" onclick="applySimPreset(89000, 89000, 159000)">Biên ~30%</button>
-              <button class="btn-ghost" type="button" onclick="applySimPreset(96000, 96000, 169000)">Biên ~35%</button>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead class="blue">
-                <tr>
-                  <th>Mã Quạt (1.000 sp)</th>
-                  <th>Vốn thuần / SP</th>
-                  <th>Về kho (+Thuế) / SP</th>
-                  <th>Giá bán (+Thuế 8%)</th>
-                  <th>Thuế GTGT 8%</th>
-                  <th>Lãi gộp / SP</th>
-                  <th>Tổng lãi lô</th>
-                </tr>
-              </thead>
-              <tbody id="sim-tbody">
-                <tr>
-                  <td>H22 <span class="sub-note">500mAh</span></td>
-                  <td class="num">55.884 đ</td>
-                  <td class="num text-blue">60.354 đ</td>
-                  <td><input id="sim-h22" class="sim-input" type="number" step="1000" value="89000" data-cost="55884" oninput="recalcSim()"></td>
-                  <td class="sim-vat num"></td>
-                  <td class="sim-profit num"></td>
-                  <td class="sim-total num"></td>
-                </tr>
-                <tr>
-                  <td>H24 <span class="sub-note">1200mAh</span></td>
-                  <td class="num">56.095 đ</td>
-                  <td class="num text-blue">60.583 đ</td>
-                  <td><input id="sim-h24" class="sim-input" type="number" step="1000" value="89000" data-cost="56095" oninput="recalcSim()"></td>
-                  <td class="sim-vat num"></td>
-                  <td class="sim-profit num"></td>
-                  <td class="sim-total num"></td>
-                </tr>
-                <tr>
-                  <td>H26 <span class="sub-note">4000mAh</span></td>
-                  <td class="num">99.346 đ</td>
-                  <td class="num text-blue">107.294 đ</td>
-                  <td><input id="sim-h26" class="sim-input" type="number" step="1000" value="159000" data-cost="99346" oninput="recalcSim()"></td>
-                  <td class="sim-vat num"></td>
-                  <td class="sim-profit num"></td>
-                  <td class="sim-total num"></td>
-                </tr>
-                <tr class="row-highlight-blue">
-                  <td colspan="3">Tổng Lô 4 Quạt (3.000 sp)</td>
-                  <td class="num" id="sim-sum-cod"></td>
-                  <td class="num" id="sim-sum-vat"></td>
-                  <td>—</td>
-                  <td class="num" id="sim-sum-profit"></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
     </main>
   </div>
 </div>
@@ -1730,43 +1657,6 @@
     if (e.target.id === 'batch-modal') closeBatchModal();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBatchModal(); });
-
-  function applySimPreset(h22, h24, h26) {
-    document.getElementById('sim-h22').value = h22;
-    document.getElementById('sim-h24').value = h24;
-    document.getElementById('sim-h26').value = h26;
-    recalcSim();
-  }
-
-  function recalcSim() {
-    const rows = document.querySelectorAll('#sim-tbody tr');
-    let sumCod = 0, sumVat = 0, sumProfit = 0;
-    for (let i = 0; i < 3; i++) {
-      const inp = rows[i].querySelector('.sim-input');
-      const cod = Math.max(0, Number(inp.value) || 0);
-      const cost = Number(inp.dataset.cost);
-      const net = cod / 1.08;
-      const vat = cod - net;
-      const profit = net - cost;
-      const margin = net > 0 ? (profit / net * 100).toFixed(1) : '0.0';
-      const total = profit * 1000;
-
-      rows[i].querySelector('.sim-vat').textContent = fmt(vat);
-      rows[i].querySelector('.sim-profit').textContent = (profit >= 0 ? '+' : '') + fmt(profit) + ` (${margin}%)`;
-      rows[i].querySelector('.sim-profit').className = 'sim-profit num ' + (profit >= 0 ? 'text-green' : '');
-      rows[i].querySelector('.sim-total').textContent = (total >= 0 ? '+' : '') + fmt(total);
-      rows[i].querySelector('.sim-total').className = 'sim-total num ' + (total >= 0 ? 'text-green' : '');
-
-      sumCod += cod * 1000;
-      sumVat += vat * 1000;
-      sumProfit += total;
-    }
-    document.getElementById('sim-sum-cod').textContent = fmt(sumCod);
-    document.getElementById('sim-sum-vat').textContent = fmt(sumVat);
-    document.getElementById('sim-sum-profit').textContent = (sumProfit >= 0 ? '+' : '') + fmt(sumProfit);
-  }
-
-  recalcSim();
 </script>
 </body>
 </html>
