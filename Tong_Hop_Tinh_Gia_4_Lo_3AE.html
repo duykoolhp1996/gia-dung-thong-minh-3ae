@@ -481,6 +481,27 @@
   .batch-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .batch-code { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
   .batch-name { font-size: 15px; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
+  .sup-head { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .sup-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: -0.02em;
+    color: #fff;
+    border: 1px solid rgba(15,23,42,0.08);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+  }
+  .sup-logo-img {
+    background: #fff;
+    object-fit: contain;
+    padding: 4px;
+  }
   .status-pill {
     display: inline-flex;
     align-items: center;
@@ -1573,9 +1594,12 @@
           <!-- Supplier 1 -->
           <div class="cost-card" data-sup-group="closed" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Lô 1 • Nồi lẩu &amp; Bếp nướng (3.000 sp)</div>
-                <div class="batch-name">Zhejiang Anita Technology Co., Ltd.</div>
+              <div class="sup-head">
+                <img class="sup-logo sup-logo-img" src="Anita_Quote_PNG/Anita_Logo.png" alt="Logo Anita">
+                <div>
+                  <div class="batch-code">Lô 1 • Nồi lẩu &amp; Bếp nướng (3.000 sp)</div>
+                  <div class="batch-name">Zhejiang Anita Technology Co., Ltd.</div>
+                </div>
               </div>
               <span class="status-pill">✓ Đã chốt</span>
             </div>
@@ -1599,9 +1623,12 @@
           <!-- Supplier 2 -->
           <div class="cost-card" data-sup-group="closed" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Lô 2 • Cốc giữ nhiệt 450ML (10.000 sp)</div>
-                <div class="batch-name">Xưởng TKK (Chaoran TKK2049)</div>
+              <div class="sup-head">
+                <div class="sup-logo" style="background:linear-gradient(135deg,#0f766e,#14b8a6);font-size:13px;">TKK</div>
+                <div>
+                  <div class="batch-code">Lô 2 • Cốc giữ nhiệt 450ML (10.000 sp)</div>
+                  <div class="batch-name">Xưởng TKK (Chaoran TKK2049)</div>
+                </div>
               </div>
               <span class="status-pill">✓ Đã chốt</span>
             </div>
@@ -1623,9 +1650,12 @@
           <!-- Supplier 3 -->
           <div class="cost-card" data-sup-group="closed" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Lô 3 • Nồi chiên không dầu (1.280 sp)</div>
-                <div class="batch-name">Ningbo TT Smart Technology Co., Ltd.</div>
+              <div class="sup-head">
+                <div class="sup-logo" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);font-size:10.5px;">TYWIT</div>
+                <div>
+                  <div class="batch-code">Lô 3 • Nồi chiên không dầu (1.280 sp)</div>
+                  <div class="batch-name">Ningbo TT Smart Technology Co., Ltd.</div>
+                </div>
               </div>
               <span class="status-pill">✓ Đã chốt</span>
             </div>
@@ -1649,9 +1679,12 @@
           <!-- Supplier 4 -->
           <div class="cost-card" data-sup-group="closed" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Lô 4 • Quạt mini (3.000 sp)</div>
-                <div class="batch-name">Teioe (Ningbo) Electric Appliance Tech</div>
+              <div class="sup-head">
+                <div class="sup-logo" style="background:linear-gradient(135deg,#0284c7,#38bdf8);font-size:10.5px;">TEIOE</div>
+                <div>
+                  <div class="batch-code">Lô 4 • Quạt mini (3.000 sp)</div>
+                  <div class="batch-name">Teioe (Ningbo) Electric Appliance Tech</div>
+                </div>
               </div>
               <span class="status-pill">✓ Đã chốt</span>
             </div>
@@ -1675,9 +1708,12 @@
           <!-- Supplier 5 (Visited / Catalog) -->
           <div class="cost-card" data-sup-group="visited" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Đã đi • Bình &amp; Ly giữ nhiệt OEM/ODM (28 dòng)</div>
-                <div class="batch-name">Zhejiang Hongling Industry &amp; Trade Co., Ltd.</div>
+              <div class="sup-head">
+                <div class="sup-logo" style="background:linear-gradient(135deg,#334155,#0f172a);font-size:11px;flex-direction:column;line-height:1.05;">HL<span style="font-size:7.5px;font-weight:700;opacity:.8;">GLOBAL</span></div>
+                <div>
+                  <div class="batch-code">Đã đi • Bình &amp; Ly giữ nhiệt OEM/ODM (28 dòng)</div>
+                  <div class="batch-name">Zhejiang Hongling Industry &amp; Trade Co., Ltd.</div>
+                </div>
               </div>
               <span class="status-pill" style="background:var(--amber-bg);color:var(--amber);">Đã lấy Catalog</span>
             </div>
@@ -1694,9 +1730,12 @@
           <!-- Supplier 6 (Visited / Catalog) -->
           <div class="cost-card" data-sup-group="visited" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Đã đi • Bếp nướng BBQ &amp; Điện không khói (28 mã)</div>
-                <div class="batch-name">Yongkang Shengqi Yu Industrial Co., Ltd.</div>
+              <div class="sup-head">
+                <div class="sup-logo" style="background:linear-gradient(135deg,#c2410c,#f97316);font-size:12px;flex-direction:column;line-height:1.05;">SQY<span style="font-size:7.5px;font-weight:700;opacity:.9;">BBQ</span></div>
+                <div>
+                  <div class="batch-code">Đã đi • Bếp nướng BBQ &amp; Điện không khói (28 mã)</div>
+                  <div class="batch-name">Yongkang Shengqi Yu Industrial Co., Ltd.</div>
+                </div>
               </div>
               <span class="status-pill" style="background:var(--amber-bg);color:var(--amber);">Đã lấy Catalog</span>
             </div>
@@ -1717,9 +1756,12 @@
           <!-- Supplier 7 (Visited / Catalog) -->
           <div class="cost-card" data-sup-group="visited" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Đã đi • Bếp BBQ ngoài trời &amp; Lò Pizza (11 mã)</div>
-                <div class="batch-name">Zhongshan Xuanyu Precision Technology Co., Ltd.</div>
+              <div class="sup-head">
+                <div class="sup-logo" style="background:linear-gradient(135deg,#991b1b,#dc2626);font-size:13px;flex-direction:column;line-height:1.05;">XY<span style="font-size:7.5px;font-weight:700;opacity:.9;">BBQ</span></div>
+                <div>
+                  <div class="batch-code">Đã đi • Bếp BBQ ngoài trời &amp; Lò Pizza (11 mã)</div>
+                  <div class="batch-name">Zhongshan Xuanyu Precision Technology Co., Ltd.</div>
+                </div>
               </div>
               <span class="status-pill" style="background:var(--amber-bg);color:var(--amber);">Đã lấy Catalog</span>
             </div>
@@ -1740,9 +1782,12 @@
           <!-- Supplier 8 (Visited / Quote) -->
           <div class="cost-card" data-sup-group="visited" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Đã đi • Sạc dự phòng OEM/ODM (27 mẫu / 32 mức giá)</div>
-                <div class="batch-name">Shenzhen Baolifeng Opto-Elec Co., Ltd.</div>
+              <div class="sup-head">
+                <div class="sup-logo" style="background:linear-gradient(135deg,#4f46e5,#6366f1);font-size:12.5px;flex-direction:column;line-height:1.05;">BLF<span style="font-size:7px;font-weight:700;opacity:.9;">POWER</span></div>
+                <div>
+                  <div class="batch-code">Đã đi • Sạc dự phòng OEM/ODM (27 mẫu / 32 mức giá)</div>
+                  <div class="batch-name">Shenzhen Baolifeng Opto-Elec Co., Ltd.</div>
+                </div>
               </div>
               <span class="status-pill" style="background:var(--blue-light);color:var(--blue);">Đã nhận báo giá</span>
             </div>
@@ -1758,9 +1803,12 @@
           <!-- Supplier 9 (Visited / Quote) -->
           <div class="cost-card" data-sup-group="visited" style="cursor:default;">
             <div class="batch-top">
-              <div>
-                <div class="batch-code">Đã đi • Sạc dự phòng chính hãng 3C (3 mã)</div>
-                <div class="batch-name">REMAX (Power Bank OEM/Brand)</div>
+              <div class="sup-head">
+                <div class="sup-logo" style="background:linear-gradient(135deg,#eab308,#ca8a04);font-size:10px;color:#111827;">REMAX</div>
+                <div>
+                  <div class="batch-code">Đã đi • Sạc dự phòng chính hãng 3C (3 mã)</div>
+                  <div class="batch-name">REMAX (Power Bank OEM/Brand)</div>
+                </div>
               </div>
               <span class="status-pill" style="background:var(--blue-light);color:var(--blue);">Đã nhận báo giá</span>
             </div>
