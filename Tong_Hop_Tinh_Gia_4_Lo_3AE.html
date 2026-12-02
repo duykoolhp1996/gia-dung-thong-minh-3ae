@@ -675,6 +675,36 @@
   @media (max-width: 960px) {
     .kanban-board { grid-template-columns: 1fr; }
   }
+  .cost-sku-mini {
+    margin-top: 12px;
+    border-top: 1px dashed var(--border-default);
+    padding-top: 10px;
+  }
+  .cost-sku-mini table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .cost-sku-mini th {
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 6px 6px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-default);
+  }
+  .cost-sku-mini th:first-child { text-align: left; }
+  .cost-sku-mini td {
+    padding: 6px 6px;
+    text-align: right;
+    border-bottom: 1px solid #f1f5f9;
+    font-weight: 700;
+  }
+  .cost-sku-mini td:first-child { text-align: left; color: var(--text-primary); }
+  .cost-sku-mini tr:last-child td { border-bottom: none; }
   .status-pill {
     display: inline-flex;
     align-items: center;
@@ -1499,6 +1529,16 @@
               <div class="cost-row highlight"><span>Tổng vốn về kho</span><strong class="num">1.155.756.000 đ</strong></div>
               <div class="cost-row"><span>Dự phòng (3%–5%)</span><strong class="num">32,10 – 53,51 tr</strong></div>
             </div>
+            <div class="cost-sku-mini">
+              <table>
+                <thead><tr><th>Mã SP</th><th>Giá nhập (Landed)</th><th>Bán Đối tác</th><th>Giá bán lẻ</th></tr></thead>
+                <tbody>
+                  <tr><td>AN-BM3822</td><td class="num" style="color:var(--blue)">348.439 đ</td><td class="num" style="color:#15803d">499.000 đ</td><td class="num" style="color:#b45309">799.000 đ</td></tr>
+                  <tr><td>AN-GE017</td><td class="num" style="color:var(--blue)">399.411 đ</td><td class="num" style="color:#15803d">569.000 đ</td><td class="num" style="color:#b45309">899.000 đ</td></tr>
+                  <tr><td>AN-SK3020B</td><td class="num" style="color:var(--blue)">407.906 đ</td><td class="num" style="color:#15803d">589.000 đ</td><td class="num" style="color:#b45309">949.000 đ</td></tr>
+                </tbody>
+              </table>
+            </div>
           </button>
 
           <button class="cost-card" type="button" onclick="openBatchModal('2')">
@@ -1519,6 +1559,14 @@
               <div class="cost-row"><span>Thuế GTGT NK 8%</span><strong class="num">88.128.000 đ</strong></div>
               <div class="cost-row highlight"><span>Tổng vốn về kho</span><strong class="num">1.204.728.000 đ</strong></div>
               <div class="cost-row"><span>Dự phòng (3%–5%)</span><strong class="num">33,50 – 55,83 tr</strong></div>
+            </div>
+            <div class="cost-sku-mini">
+              <table>
+                <thead><tr><th>Mã SP</th><th>Giá nhập (Landed)</th><th>Bán Đối tác</th><th>Giá bán lẻ</th></tr></thead>
+                <tbody>
+                  <tr><td>TKK2049-450ML</td><td class="num" style="color:var(--blue)">120.473 đ</td><td class="num" style="color:#15803d">170.000 đ</td><td class="num" style="color:#b45309">299.000 đ</td></tr>
+                </tbody>
+              </table>
             </div>
           </button>
 
@@ -1542,6 +1590,16 @@
               <div class="cost-row"><span>Thuế GTGT NK 8%</span><strong class="num">62.848.994 đ</strong></div>
               <div class="cost-row highlight"><span>Tổng vốn về kho</span><strong class="num">848.463.765 đ</strong></div>
               <div class="cost-row"><span>Dự phòng (3%–5%)</span><strong class="num">23,57 – 39,28 tr</strong></div>
+            </div>
+            <div class="cost-sku-mini">
+              <table>
+                <thead><tr><th>Mã SP</th><th>Giá nhập (Landed)</th><th>Bán Đối tác</th><th>Giá bán lẻ</th></tr></thead>
+                <tbody>
+                  <tr><td>503A</td><td class="num" style="color:var(--blue)">621.823 đ</td><td class="num" style="color:#15803d">899.000 đ</td><td class="num" style="color:#b45309">1.500.000 đ</td></tr>
+                  <tr><td>503A-D</td><td class="num" style="color:var(--blue)">677.042 đ</td><td class="num" style="color:#15803d">949.000 đ</td><td class="num" style="color:#b45309">1.600.000 đ</td></tr>
+                  <tr><td>850AST</td><td class="num" style="color:var(--blue)">689.785 đ</td><td class="num" style="color:#15803d">989.000 đ</td><td class="num" style="color:#b45309">1.699.000 đ</td></tr>
+                </tbody>
+              </table>
             </div>
           </button>
 
@@ -1567,6 +1625,16 @@
             </div>
             <div style="margin-top:10px; padding:8px 10px; border-radius:8px; background:#fef3c7; border:1px solid #fcd34d; font-size:12px; font-weight:600; color:#92400e;">
               Lưu ý: Lô 4 đi đơn lẻ, hiện <strong>chưa bao gồm phí vận chuyển</strong>.
+            </div>
+            <div class="cost-sku-mini">
+              <table>
+                <thead><tr><th>Mã SP</th><th>Giá nhập (*chưa VC)</th><th>Bán Đối tác</th><th>Giá bán lẻ</th></tr></thead>
+                <tbody>
+                  <tr><td>H22</td><td class="num" style="color:var(--blue)">59.297 đ*</td><td class="num" style="color:#15803d">89.000 đ</td><td class="num" style="color:#b45309">179.000 đ</td></tr>
+                  <tr><td>H24</td><td class="num" style="color:var(--blue)">58.871 đ*</td><td class="num" style="color:#15803d">89.000 đ</td><td class="num" style="color:#b45309">179.000 đ</td></tr>
+                  <tr><td>H26</td><td class="num" style="color:var(--blue)">104.517 đ*</td><td class="num" style="color:#15803d">155.000 đ</td><td class="num" style="color:#b45309">319.000 đ</td></tr>
+                </tbody>
+              </table>
             </div>
           </button>
         </div>
