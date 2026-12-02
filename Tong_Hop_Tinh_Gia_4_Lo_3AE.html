@@ -498,6 +498,146 @@
   .share-track { height: 6px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; margin-top: 4px; }
   .share-fill { height: 100%; background: var(--accent); border-radius: 999px; }
 
+  /* Cost & SKU Cards Grid */
+  .cost-summary-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .cost-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .cs-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .cs-box.blue {
+    background: #1d4ed8;
+    border-color: #60a5fa;
+  }
+  .cs-lbl { font-size: 11px; color: #cbd5e1; font-weight: 600; }
+  .cs-box.blue .cs-lbl { color: #dbeafe; }
+  .cs-val { font-size: 16px; font-weight: 800; color: #ffffff; margin-top: 3px; }
+
+  .cost-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .cost-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  }
+  .cost-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.10);
+    transform: translateY(-2px);
+  }
+  .cost-card-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-default);
+  }
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .cost-row strong { color: var(--text-primary); }
+  .cost-row.highlight {
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-border);
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #1e3a8a;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .cost-row.highlight strong { color: var(--accent-dark); font-size: 15px; }
+
+  .sku-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sku-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  }
+  .sku-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.10);
+    transform: translateY(-2px);
+  }
+  .sku-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .sku-code { font-size: 16px; font-weight: 800; color: var(--text-primary); margin-top: 4px; }
+  .sku-qty-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .sku-prices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-default);
+  }
+  .sku-price-box {
+    background: var(--bg-subtle);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .sku-price-box.green {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+  }
+  .sku-price-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+  .sku-price-box.green .sku-price-lbl { color: #166534; }
+  .sku-price-val { font-size: 14.5px; font-weight: 800; color: var(--accent-dark); margin-top: 2px; }
+  .sku-price-box.green .sku-price-val { color: #15803d; }
+
+  @media (max-width: 1140px) {
+    .sku-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 780px) {
+    .cost-cards-grid { grid-template-columns: 1fr; }
+    .sku-grid { grid-template-columns: 1fr; }
+  }
+
   /* Tables */
   .table-wrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; }
@@ -962,185 +1102,231 @@
         </div>
       </section>
 
-      <!-- VIEW 2: COST COMPARISON TABLE -->
+      <!-- VIEW 2: COST COMPARISON CARDS -->
       <section id="view-costs" class="view-panel">
-        <div class="card">
-          <div class="card-head">
+        <div class="cost-summary-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
-              <div class="card-title">Bảng tổng hợp chi phí nhập kho 4 lô hàng</div>
-              <div class="card-sub">Đơn vị: VNĐ • Thuế nhập khẩu 0% Form E • Xe tải Lô 2 bao trọn gói (dự trù 15tr cho TH đặc biệt)</div>
+              <div style="font-size:17px; font-weight:800;">Tổng Cộng Chi Phí Nhập Kho 4 Lô (17.280 sp)</div>
+              <div style="font-size:12.5px; color:#94a3b8;">Thuế nhập khẩu 0% Form E • Xe tải Lô 2 bao trọn gói (dự trù 15tr cho TH đặc biệt)</div>
             </div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead class="navy">
-                <tr>
-                  <th>Hạng mục chi phí</th>
-                  <th>Lô 1: Bếp Anita (3.000 sp)</th>
-                  <th>Lô 2: Cốc TKK (10.000 sp)</th>
-                  <th>Lô 3: Nồi chiên (1.280 sp)</th>
-                  <th>Lô 4: Quạt TEIOE (3.000 sp)</th>
-                  <th>TỔNG CỘNG (17.280 sp)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Tiền hàng tại nhà máy</td>
-                  <td class="num">963.585.000 đ</td>
-                  <td class="num">1.053.000.000 đ</td>
-                  <td class="num">682.953.651 đ</td>
-                  <td class="num">206.190.000 đ</td>
-                  <td class="num"><strong>2.905.728.651 đ</strong></td>
-                </tr>
-                <tr>
-                  <td>Phí vận chuyển</td>
-                  <td class="num">101.232.000 đ</td>
-                  <td class="num">63.600.000 đ</td>
-                  <td class="num">102.661.120 đ</td>
-                  <td class="num">5.135.000 đ</td>
-                  <td class="num"><strong>272.628.120 đ</strong></td>
-                </tr>
-                <tr>
-                  <td>Vốn thuần chưa thuế</td>
-                  <td class="num">1.064.817.000 đ</td>
-                  <td class="num">1.116.600.000 đ</td>
-                  <td class="num">785.614.771 đ</td>
-                  <td class="num">211.325.000 đ</td>
-                  <td class="num"><strong>3.178.356.771 đ</strong></td>
-                </tr>
-                <tr>
-                  <td>Thuế GTGT nhập khẩu 8%</td>
-                  <td class="num">85.185.000 đ</td>
-                  <td class="num">88.128.000 đ</td>
-                  <td class="num">62.848.994 đ</td>
-                  <td class="num">16.906.000 đ</td>
-                  <td class="num"><strong>253.067.994 đ</strong></td>
-                </tr>
-                <tr class="row-highlight-blue">
-                  <td>Tổng vốn về kho (+Thuế 8%)</td>
-                  <td class="num">1.150.002.000 đ</td>
-                  <td class="num">1.204.728.000 đ</td>
-                  <td class="num">848.463.765 đ</td>
-                  <td class="num">228.231.000 đ</td>
-                  <td class="num">3.431.424.765 đ</td>
-                </tr>
-                <tr>
-                  <td>Dự phòng phát sinh (3%–5%)</td>
-                  <td class="num">31,94 – 53,24 tr</td>
-                  <td class="num">33,50 – 55,83 tr</td>
-                  <td class="num">23,57 – 39,28 tr</td>
-                  <td class="num">6,34 – 10,57 tr</td>
-                  <td class="num"><strong>95.352.703 – 158.917.839 đ</strong></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="cost-summary-grid">
+            <div class="cs-box"><div class="cs-lbl">Tiền hàng tại nhà máy</div><div class="cs-val num">2.905.728.651 đ</div></div>
+            <div class="cs-box"><div class="cs-lbl">Phí vận chuyển</div><div class="cs-val num">272.628.120 đ</div></div>
+            <div class="cs-box"><div class="cs-lbl">Vốn thuần chưa thuế</div><div class="cs-val num">3.178.356.771 đ</div></div>
+            <div class="cs-box"><div class="cs-lbl">Thuế GTGT NK 8%</div><div class="cs-val num">253.067.994 đ</div></div>
+            <div class="cs-box blue"><div class="cs-lbl">Tổng vốn về kho (+Thuế)</div><div class="cs-val num">3.431.424.765 đ</div></div>
+            <div class="cs-box"><div class="cs-lbl">Dự phòng (3%–5%)</div><div class="cs-val num">95,35 – 158,92 tr</div></div>
           </div>
+        </div>
+
+        <div class="section-head">
+          <div class="section-title">Chi tiết chi phí từng lô (Nhấn thẻ để mở Popup)</div>
+        </div>
+
+        <div class="cost-cards-grid">
+          <button class="cost-card" type="button" onclick="openBatchModal('1')">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 1 • 3.000 sp • 95% Cont 40HQ</div>
+                <div class="batch-name">Nồi lẩu &amp; Bếp nướng Anita</div>
+              </div>
+              <span class="status-pill">✓ Đã chốt giá</span>
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row"><span>Tiền hàng</span><strong class="num">963.585.000 đ</strong></div>
+              <div class="cost-row"><span>Phí vận chuyển</span><strong class="num">101.232.000 đ</strong></div>
+              <div class="cost-row"><span>Vốn thuần chưa thuế</span><strong class="num">1.064.817.000 đ</strong></div>
+              <div class="cost-row"><span>Thuế GTGT NK 8%</span><strong class="num">85.185.000 đ</strong></div>
+              <div class="cost-row highlight"><span>Tổng vốn về kho</span><strong class="num">1.150.002.000 đ</strong></div>
+              <div class="cost-row"><span>Dự phòng (3%–5%)</span><strong class="num">31,94 – 53,24 tr</strong></div>
+            </div>
+          </button>
+
+          <button class="cost-card" type="button" onclick="openBatchModal('2')">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 2 • 10.000 sp • Cát Lái</div>
+                <div class="batch-name">Cốc giữ nhiệt TKK2049</div>
+              </div>
+              <span class="status-pill">✓ Đã chốt giá</span>
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row"><span>Tiền hàng</span><strong class="num">1.053.000.000 đ</strong></div>
+              <div class="cost-row"><span>Phí vận chuyển</span><strong class="num">63.600.000 đ</strong></div>
+              <div class="cost-row"><span>Vốn thuần chưa thuế</span><strong class="num">1.116.600.000 đ</strong></div>
+              <div class="cost-row"><span>Thuế GTGT NK 8%</span><strong class="num">88.128.000 đ</strong></div>
+              <div class="cost-row highlight"><span>Tổng vốn về kho</span><strong class="num">1.204.728.000 đ</strong></div>
+              <div class="cost-row"><span>Dự phòng (3%–5%)</span><strong class="num">33,50 – 55,83 tr</strong></div>
+            </div>
+          </button>
+
+          <button class="cost-card" type="button" onclick="openBatchModal('3')">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 3 • 1.280 sp • 1 Cont 40ft</div>
+                <div class="batch-name">Nồi chiên không dầu Ningbo TT</div>
+              </div>
+              <span class="status-pill">✓ Đã chốt giá</span>
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row"><span>Tiền hàng</span><strong class="num">682.953.651 đ</strong></div>
+              <div class="cost-row"><span>Phí vận chuyển</span><strong class="num">102.661.120 đ</strong></div>
+              <div class="cost-row"><span>Vốn thuần chưa thuế</span><strong class="num">785.614.771 đ</strong></div>
+              <div class="cost-row"><span>Thuế GTGT NK 8%</span><strong class="num">62.848.994 đ</strong></div>
+              <div class="cost-row highlight"><span>Tổng vốn về kho</span><strong class="num">848.463.765 đ</strong></div>
+              <div class="cost-row"><span>Dự phòng (3%–5%)</span><strong class="num">23,57 – 39,28 tr</strong></div>
+            </div>
+          </button>
+
+          <button class="cost-card" type="button" onclick="openBatchModal('4')">
+            <div class="batch-top">
+              <div>
+                <div class="batch-code">Lô 4 • 3.000 sp • Ghép 5% Cont</div>
+                <div class="batch-name">Quạt mini TEIOE</div>
+              </div>
+              <span class="status-pill">✓ Đã chốt giá</span>
+            </div>
+            <div class="cost-card-rows">
+              <div class="cost-row"><span>Tiền hàng</span><strong class="num">206.190.000 đ</strong></div>
+              <div class="cost-row"><span>Phí vận chuyển</span><strong class="num">5.135.000 đ</strong></div>
+              <div class="cost-row"><span>Vốn thuần chưa thuế</span><strong class="num">211.325.000 đ</strong></div>
+              <div class="cost-row"><span>Thuế GTGT NK 8%</span><strong class="num">16.906.000 đ</strong></div>
+              <div class="cost-row highlight"><span>Tổng vốn về kho</span><strong class="num">228.231.000 đ</strong></div>
+              <div class="cost-row"><span>Dự phòng (3%–5%)</span><strong class="num">6,34 – 10,57 tr</strong></div>
+            </div>
+          </button>
         </div>
       </section>
 
-      <!-- VIEW 3: 10 SKUs -->
+      <!-- VIEW 3: 10 SKUs AS CARDS -->
       <section id="view-skus" class="view-panel">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">Danh mục 10 mã sản phẩm</div>
-              <div class="card-sub" id="sku-count-label">Hiển thị 10 / 10 mã sản phẩm</div>
+        <div class="section-head">
+          <div>
+            <div class="section-title">Danh mục 10 sản phẩm (Nhấn thẻ để mở Popup)</div>
+            <div class="card-sub" id="sku-count-label">Hiển thị 10 / 10 mã sản phẩm</div>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <button class="pill-btn" type="button" data-batch="all" aria-pressed="true" onclick="setBatchFilter('all')">Tất cả (4 lô)</button>
+          <button class="pill-btn" type="button" data-batch="1" aria-pressed="false" onclick="setBatchFilter('1')">Lô 1: Bếp Anita</button>
+          <button class="pill-btn" type="button" data-batch="2" aria-pressed="false" onclick="setBatchFilter('2')">Lô 2: Cốc TKK2049</button>
+          <button class="pill-btn" type="button" data-batch="3" aria-pressed="false" onclick="setBatchFilter('3')">Lô 3: Nồi chiên</button>
+          <button class="pill-btn" type="button" data-batch="4" aria-pressed="false" onclick="setBatchFilter('4')">Lô 4: Quạt TEIOE</button>
+        </div>
+
+        <div class="sku-grid" id="sku-grid">
+          <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-bm3822 noi lau vi nuong anita" onclick="openSkuModal(0)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 1</span><div class="sku-code">AN-BM3822</div><div class="sub-note">Nồi lẩu + vỉ nướng Anita</div></div>
+              <span class="sku-qty-pill num">1.000 sp</span>
             </div>
-          </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">346.521 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">499.000 đ</div></div>
+            </div>
+          </button>
 
-          <div class="pill-row">
-            <button class="pill-btn" type="button" data-batch="all" aria-pressed="true" onclick="setBatchFilter('all')">Tất cả (4 lô)</button>
-            <button class="pill-btn" type="button" data-batch="1" aria-pressed="false" onclick="setBatchFilter('1')">Lô 1: Bếp Anita</button>
-            <button class="pill-btn" type="button" data-batch="2" aria-pressed="false" onclick="setBatchFilter('2')">Lô 2: Cốc TKK2049</button>
-            <button class="pill-btn" type="button" data-batch="3" aria-pressed="false" onclick="setBatchFilter('3')">Lô 3: Nồi chiên</button>
-            <button class="pill-btn" type="button" data-batch="4" aria-pressed="false" onclick="setBatchFilter('4')">Lô 4: Quạt TEIOE</button>
-          </div>
+          <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-ge017 bep nuong 5 muc anita" onclick="openSkuModal(1)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 1</span><div class="sku-code">AN-GE017</div><div class="sub-note">Bếp nướng 5 mức Anita</div></div>
+              <span class="sku-qty-pill num">1.000 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">397.493 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">569.000 đ</div></div>
+            </div>
+          </button>
 
-          <div class="table-wrap">
-            <table>
-              <thead class="navy">
-                <tr>
-                  <th>Mã sản phẩm</th>
-                  <th>Số lượng</th>
-                  <th>Về kho / SP (+Thuế)</th>
-                  <th>Tổng vốn lô (+Thuế)</th>
-                  <th class="th-green">Giá giao đối tác</th>
-                </tr>
-              </thead>
-              <tbody id="sku-tbody">
-                <tr data-batch="1" data-search="lo 1 an-bm3822 noi lau vi nuong anita">
-                  <td><span class="batch-tag">Lô 1</span>AN-BM3822 <span class="sub-note">Nồi lẩu + vỉ nướng Anita</span></td>
-                  <td class="num">1.000 sp</td>
-                  <td class="num text-blue">346.521 đ</td>
-                  <td class="num">346.521.000 đ</td>
-                  <td class="num td-green-col">499.000 đ</td>
-                </tr>
-                <tr data-batch="1" data-search="lo 1 an-ge017 bep nuong 5 muc anita">
-                  <td><span class="batch-tag">Lô 1</span>AN-GE017 <span class="sub-note">Bếp nướng 5 mức Anita</span></td>
-                  <td class="num">1.000 sp</td>
-                  <td class="num text-blue">397.493 đ</td>
-                  <td class="num">397.493.000 đ</td>
-                  <td class="num td-green-col">569.000 đ</td>
-                </tr>
-                <tr data-batch="1" data-search="lo 1 an-sk3020b noi lau 3.8l anita">
-                  <td><span class="batch-tag">Lô 1</span>AN-SK3020B <span class="sub-note">Nồi lẩu 3.8L Anita</span></td>
-                  <td class="num">1.000 sp</td>
-                  <td class="num text-blue">405.988 đ</td>
-                  <td class="num">405.988.000 đ</td>
-                  <td class="num td-green-col">589.000 đ</td>
-                </tr>
-                <tr data-batch="2" data-search="lo 2 tkk2049-450ml coc giu nhiet 3 mau">
-                  <td><span class="batch-tag">Lô 2</span>TKK2049-450ML <span class="sub-note">Cốc giữ nhiệt 3 màu</span></td>
-                  <td class="num">10.000 sp</td>
-                  <td class="num text-blue">120.473 đ</td>
-                  <td class="num">1.204.728.000 đ</td>
-                  <td class="num td-green-col">170.000 đ</td>
-                </tr>
-                <tr data-batch="3" data-search="lo 3 503a nckd 6.5l led noi chien ningbo">
-                  <td><span class="batch-tag">Lô 3</span>503A <span class="sub-note">Nồi chiên 6.5L LED</span></td>
-                  <td class="num">427 sp</td>
-                  <td class="num text-blue">621.823 đ</td>
-                  <td class="num">265.518.421 đ</td>
-                  <td class="num td-green-col">899.000 đ</td>
-                </tr>
-                <tr data-batch="3" data-search="lo 3 503a-d nckd 6.5l led noi chien ningbo">
-                  <td><span class="batch-tag">Lô 3</span>503A-D <span class="sub-note">Nồi chiên 6.5L LED</span></td>
-                  <td class="num">427 sp</td>
-                  <td class="num text-blue">677.042 đ</td>
-                  <td class="num">289.096.934 đ</td>
-                  <td class="num td-green-col">949.000 đ</td>
-                </tr>
-                <tr data-batch="3" data-search="lo 3 850ast nckd 8.0l kinh noi chien ningbo">
-                  <td><span class="batch-tag">Lô 3</span>850AST <span class="sub-note">Nồi chiên 8.0L kính</span></td>
-                  <td class="num">426 sp</td>
-                  <td class="num text-blue">689.785 đ</td>
-                  <td class="num">293.848.410 đ</td>
-                  <td class="num td-green-col">989.000 đ</td>
-                </tr>
-                <tr data-batch="4" data-search="lo 4 h22 quat teioe 500mah">
-                  <td><span class="batch-tag">Lô 4</span>H22 <span class="sub-note">Quạt TEIOE 500mAh</span></td>
-                  <td class="num">1.000 sp</td>
-                  <td class="num text-blue">60.354 đ</td>
-                  <td class="num">60.354.452 đ</td>
-                  <td class="num td-green-col">Đã chốt giá</td>
-                </tr>
-                <tr data-batch="4" data-search="lo 4 h24 quat teioe 1200mah">
-                  <td><span class="batch-tag">Lô 4</span>H24 <span class="sub-note">Quạt TEIOE 1200mAh</span></td>
-                  <td class="num">1.000 sp</td>
-                  <td class="num text-blue">60.583 đ</td>
-                  <td class="num">60.582.574 đ</td>
-                  <td class="num td-green-col">Đã chốt giá</td>
-                </tr>
-                <tr data-batch="4" data-search="lo 4 h26 quat teioe 4000mah">
-                  <td><span class="batch-tag">Lô 4</span>H26 <span class="sub-note">Quạt TEIOE 4000mAh</span></td>
-                  <td class="num">1.000 sp</td>
-                  <td class="num text-blue">107.294 đ</td>
-                  <td class="num">107.293.974 đ</td>
-                  <td class="num td-green-col">Đã chốt giá</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <button class="sku-card" type="button" data-batch="1" data-search="lo 1 an-sk3020b noi lau 3.8l anita" onclick="openSkuModal(2)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 1</span><div class="sku-code">AN-SK3020B</div><div class="sub-note">Nồi lẩu 3.8L Anita</div></div>
+              <span class="sku-qty-pill num">1.000 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">405.988 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">589.000 đ</div></div>
+            </div>
+          </button>
+
+          <button class="sku-card" type="button" data-batch="2" data-search="lo 2 tkk2049-450ml coc giu nhiet 3 mau" onclick="openSkuModal(3)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 2</span><div class="sku-code">TKK2049-450ML</div><div class="sub-note">Cốc giữ nhiệt 3 màu</div></div>
+              <span class="sku-qty-pill num">10.000 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">120.473 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">170.000 đ</div></div>
+            </div>
+          </button>
+
+          <button class="sku-card" type="button" data-batch="3" data-search="lo 3 503a nckd 6.5l led noi chien ningbo" onclick="openSkuModal(4)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 3</span><div class="sku-code">503A</div><div class="sub-note">Nồi chiên 6.5L LED</div></div>
+              <span class="sku-qty-pill num">427 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">621.823 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">899.000 đ</div></div>
+            </div>
+          </button>
+
+          <button class="sku-card" type="button" data-batch="3" data-search="lo 3 503a-d nckd 6.5l led noi chien ningbo" onclick="openSkuModal(5)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 3</span><div class="sku-code">503A-D</div><div class="sub-note">Nồi chiên 6.5L LED</div></div>
+              <span class="sku-qty-pill num">427 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">677.042 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">949.000 đ</div></div>
+            </div>
+          </button>
+
+          <button class="sku-card" type="button" data-batch="3" data-search="lo 3 850ast nckd 8.0l kinh noi chien ningbo" onclick="openSkuModal(6)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 3</span><div class="sku-code">850AST</div><div class="sub-note">Nồi chiên 8.0L kính</div></div>
+              <span class="sku-qty-pill num">426 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">689.785 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val num">989.000 đ</div></div>
+            </div>
+          </button>
+
+          <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h22 quat teioe 500mah" onclick="openSkuModal(7)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 4</span><div class="sku-code">H22</div><div class="sub-note">Quạt TEIOE 500mAh</div></div>
+              <span class="sku-qty-pill num">1.000 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">60.354 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
+            </div>
+          </button>
+
+          <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h24 quat teioe 1200mah" onclick="openSkuModal(8)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 4</span><div class="sku-code">H24</div><div class="sub-note">Quạt TEIOE 1200mAh</div></div>
+              <span class="sku-qty-pill num">1.000 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">60.583 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
+            </div>
+          </button>
+
+          <button class="sku-card" type="button" data-batch="4" data-search="lo 4 h26 quat teioe 4000mah" onclick="openSkuModal(9)">
+            <div class="sku-card-top">
+              <div><span class="batch-tag">Lô 4</span><div class="sku-code">H26</div><div class="sub-note">Quạt TEIOE 4000mAh</div></div>
+              <span class="sku-qty-pill num">1.000 sp</span>
+            </div>
+            <div class="sku-prices">
+              <div class="sku-price-box"><div class="sku-price-lbl">Về kho / SP</div><div class="sku-price-val num">107.294 đ</div></div>
+              <div class="sku-price-box green"><div class="sku-price-lbl">Giá giao đối tác</div><div class="sku-price-val">Đã chốt giá</div></div>
+            </div>
+          </button>
         </div>
       </section>
 
@@ -1349,16 +1535,53 @@
     filterSkus();
   }
 
+  const SKU_LIST = [
+    { batch: '1', code: 'AN-BM3822', name: 'Nồi lẩu + vỉ nướng Anita', qty: '1.000 sp', unit: '346.521 đ', total: '346.521.000 đ', partner: '499.000 đ' },
+    { batch: '1', code: 'AN-GE017', name: 'Bếp nướng 5 mức Anita', qty: '1.000 sp', unit: '397.493 đ', total: '397.493.000 đ', partner: '569.000 đ' },
+    { batch: '1', code: 'AN-SK3020B', name: 'Nồi lẩu 3.8L Anita', qty: '1.000 sp', unit: '405.988 đ', total: '405.988.000 đ', partner: '589.000 đ' },
+    { batch: '2', code: 'TKK2049-450ML', name: 'Cốc giữ nhiệt 3 màu', qty: '10.000 sp', unit: '120.473 đ', total: '1.204.728.000 đ', partner: '170.000 đ' },
+    { batch: '3', code: '503A', name: 'Nồi chiên 6.5L LED', qty: '427 sp', unit: '621.823 đ', total: '265.518.421 đ', partner: '899.000 đ' },
+    { batch: '3', code: '503A-D', name: 'Nồi chiên 6.5L LED', qty: '427 sp', unit: '677.042 đ', total: '289.096.934 đ', partner: '949.000 đ' },
+    { batch: '3', code: '850AST', name: 'Nồi chiên 8.0L kính', qty: '426 sp', unit: '689.785 đ', total: '293.848.410 đ', partner: '989.000 đ' },
+    { batch: '4', code: 'H22', name: 'Quạt TEIOE 500mAh', qty: '1.000 sp', unit: '60.354 đ', total: '60.354.452 đ', partner: 'Đã chốt giá' },
+    { batch: '4', code: 'H24', name: 'Quạt TEIOE 1200mAh', qty: '1.000 sp', unit: '60.583 đ', total: '60.582.574 đ', partner: 'Đã chốt giá' },
+    { batch: '4', code: 'H26', name: 'Quạt TEIOE 4000mAh', qty: '1.000 sp', unit: '107.294 đ', total: '107.293.974 đ', partner: 'Đã chốt giá' }
+  ];
+
   function filterSkus() {
     let visible = 0;
-    document.querySelectorAll('#sku-tbody tr').forEach(tr => {
-      const okBatch = activeBatch === 'all' || tr.dataset.batch === activeBatch;
-      const okSearch = !searchTerm || (tr.dataset.search || '').includes(searchTerm);
+    document.querySelectorAll('#sku-grid .sku-card').forEach(card => {
+      const okBatch = activeBatch === 'all' || card.dataset.batch === activeBatch;
+      const okSearch = !searchTerm || (card.dataset.search || '').includes(searchTerm);
       const show = okBatch && okSearch;
-      tr.style.display = show ? '' : 'none';
+      card.style.display = show ? '' : 'none';
       if (show) visible++;
     });
     document.getElementById('sku-count-label').textContent = `Hiển thị ${visible} / 10 mã sản phẩm`;
+  }
+
+  function openSkuModal(idx) {
+    const s = SKU_LIST[idx];
+    if (!s) return;
+    const m = BATCH_META[s.batch];
+    document.getElementById('modal-title').textContent = `${s.code} — ${s.name}`;
+    document.getElementById('modal-sub').textContent = `${m.title} • Số lượng: ${s.qty}`;
+    document.getElementById('modal-net').textContent = s.unit + ' / sp';
+    document.getElementById('modal-warehouse').textContent = s.total;
+    document.getElementById('modal-note').textContent = `Giá giao đối tác: ${s.partner}. ${m.note}`;
+
+    const tbody = document.getElementById('modal-sku-tbody');
+    tbody.innerHTML = `<tr>
+      <td><span class="batch-tag">Lô ${s.batch}</span>${s.code} <span class="sub-note">${s.name}</span></td>
+      <td class="num">${s.qty}</td>
+      <td class="num text-blue">${s.unit}</td>
+      <td class="num">${s.total}</td>
+      <td class="num td-green-col">${s.partner}</td>
+    </tr>`;
+
+    document.getElementById('modal-filter-btn').textContent = `Xem toàn bộ Lô ${s.batch}`;
+    document.getElementById('modal-filter-btn').onclick = () => openBatchModal(s.batch);
+    document.getElementById('batch-modal').classList.add('open');
   }
 
   function openBatchModal(id) {
@@ -1372,12 +1595,19 @@
 
     const tbody = document.getElementById('modal-sku-tbody');
     tbody.innerHTML = '';
-    document.querySelectorAll(`#sku-tbody tr[data-batch="${id}"]`).forEach(tr => {
-      const clone = tr.cloneNode(true);
-      clone.style.display = '';
-      tbody.appendChild(clone);
+    SKU_LIST.filter(s => s.batch === id).forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><span class="batch-tag">Lô ${s.batch}</span>${s.code} <span class="sub-note">${s.name}</span></td>
+        <td class="num">${s.qty}</td>
+        <td class="num text-blue">${s.unit}</td>
+        <td class="num">${s.total}</td>
+        <td class="num td-green-col">${s.partner}</td>
+      `;
+      tbody.appendChild(tr);
     });
 
+    document.getElementById('modal-filter-btn').textContent = 'Mở danh sách mã lô này';
     document.getElementById('modal-filter-btn').onclick = () => {
       closeBatchModal();
       switchViewByName('skus');
