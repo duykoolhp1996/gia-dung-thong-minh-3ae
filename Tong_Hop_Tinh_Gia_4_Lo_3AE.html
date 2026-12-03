@@ -1205,7 +1205,7 @@
       <button class="nav-item" type="button" data-view="checklist" onclick="switchView('checklist', this)">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg>
         Kanban công việc
-        <span class="nav-badge">32</span>
+        <span class="nav-badge" id="nav-kanban-badge">0</span>
       </button>
     </nav>
 
@@ -2314,29 +2314,46 @@
       <section id="view-checklist" class="view-panel">
         <div class="section-head">
           <div>
-            <div class="section-title">Kanban Checklist Công Việc (8 Giai đoạn • 32 đầu việc)</div>
-            <div class="card-sub">Kéo thả thẻ hoặc bấm mũi tên để chuyển trạng thái • Tự động lưu trên trình duyệt</div>
+            <div class="section-title">Kanban Công Việc</div>
+            <div class="card-sub">Thêm công việc mới, kéo thả giữa 3 cột hoặc bấm mũi tên để chuyển trạng thái • Tự động lưu trên trình duyệt</div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="status-pill" id="cl-total-pill" style="font-size:12px;padding:5px 12px;">11 / 32 hoàn thành (34%)</span>
-            <button class="btn-ghost" type="button" onclick="resetKanbanBoard()">Đặt lại mặc định</button>
+            <span class="status-pill" id="cl-total-pill" style="font-size:12px;padding:5px 12px;">0 / 0 hoàn thành (0%)</span>
+            <button class="btn-ghost" type="button" onclick="clearKanbanBoard()">Xóa toàn bộ</button>
           </div>
         </div>
 
         <div class="progress-bar-wrap" style="height:10px;margin:0 0 14px;">
-          <div class="progress-bar-fill" id="cl-total-bar" style="width:34%;"></div>
+          <div class="progress-bar-fill" id="cl-total-bar" style="width:0%;"></div>
         </div>
 
+        <form onsubmit="addKanbanTask(event)" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:12px;background:#fff;border:1px solid var(--border-default);border-radius:12px;align-items:center;">
+          <input id="kb-input-text" type="text" placeholder="Nhập tên công việc mới..." required style="flex:1;min-width:220px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;font-family:inherit;">
+          <select id="kb-input-tag" style="padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;font-family:inherit;background:#fff;">
+            <option value="Chung">Chung</option>
+            <option value="Lô 1">Lô 1: Anita</option>
+            <option value="Lô 2">Lô 2: TKK</option>
+            <option value="Lô 3">Lô 3: Nồi chiên</option>
+            <option value="Lô 4">Lô 4: Quạt TEIOE</option>
+            <option value="Lô 5">Lô 5: Pin dự phòng</option>
+          </select>
+          <input id="kb-input-owner" type="text" placeholder="Phụ trách (VD: PKD, XNK)" value="PKD" style="width:140px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;font-family:inherit;">
+          <select id="kb-input-status" style="padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;font-family:inherit;background:#fff;">
+            <option value="todo">Cần làm</option>
+            <option value="doing">Đang thực hiện</option>
+            <option value="done">Hoàn thành</option>
+          </select>
+          <button class="btn-primary" type="submit" style="padding:8px 16px;">+ Thêm việc</button>
+        </form>
+
         <div class="filter-pills" id="kanban-phase-pills" style="margin-bottom:16px;">
-          <button class="pill active" type="button" onclick="filterKanbanPhase('all', this)">Tất cả (8 GĐ)</button>
-          <button class="pill" type="button" onclick="filterKanbanPhase('1', this)">GĐ 1: Nghiên cứu</button>
-          <button class="pill" type="button" onclick="filterKanbanPhase('2', this)">GĐ 2: Tài chính</button>
-          <button class="pill" type="button" onclick="filterKanbanPhase('3', this)">GĐ 3: Mẫu &amp; NCC</button>
-          <button class="pill" type="button" onclick="filterKanbanPhase('4', this)">GĐ 4: Hợp đồng</button>
-          <button class="pill" type="button" onclick="filterKanbanPhase('5', this)">GĐ 5: QC / PSI</button>
-          <button class="pill" type="button" onclick="filterKanbanPhase('6', this)">GĐ 6: Hải quan</button>
-          <button class="pill" type="button" onclick="filterKanbanPhase('7', this)">GĐ 7: Nhập kho</button>
-          <button class="pill" type="button" onclick="filterKanbanPhase('8', this)">GĐ 8: Go-Live</button>
+          <button class="pill active" type="button" onclick="filterKanbanTag('all', this)">Tất cả</button>
+          <button class="pill" type="button" onclick="filterKanbanTag('Chung', this)">Chung</button>
+          <button class="pill" type="button" onclick="filterKanbanTag('Lô 1', this)">Lô 1</button>
+          <button class="pill" type="button" onclick="filterKanbanTag('Lô 2', this)">Lô 2</button>
+          <button class="pill" type="button" onclick="filterKanbanTag('Lô 3', this)">Lô 3</button>
+          <button class="pill" type="button" onclick="filterKanbanTag('Lô 4', this)">Lô 4</button>
+          <button class="pill" type="button" onclick="filterKanbanTag('Lô 5', this)">Lô 5</button>
         </div>
 
         <div class="kanban-board">
@@ -2698,54 +2715,21 @@
     });
   })();
 
-  const KB_KEY = '3ae_kanban_v1';
-  const KANBAN_TASKS = [
-    { id: '1.1', phase: '1', owner: 'PKD', text: '1.1 Khảo sát đối thủ Shopee/TikTok & giá bán lẻ', def: 'done' },
-    { id: '1.2', phase: '1', owner: 'PKD', text: '1.2 Xác định USP cốt lõi & mùa vụ mở bán', def: 'done' },
-    { id: '1.3', phase: '1', owner: 'Pháp lý', text: '1.3 Kiểm tra rào cản pháp lý (CR, ATTP, Pin) & bản quyền', def: 'done' },
-    { id: '1.4', phase: '1', owner: 'PKD', text: '1.4 Chốt danh mục 10 mã SKU trọng tâm (Gate 1)', def: 'done' },
+  const KB_KEY = '3ae_kanban_custom_v1';
+  let kbTagFilter = 'all';
+  let kanbanTasks = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(KB_KEY) || '[]');
+    if (Array.isArray(raw)) kanbanTasks = raw;
+  } catch (e) {}
 
-    { id: '2.1', phase: '2', owner: 'Tài chính', text: '2.1 Tính Full Landed Cost (EXW/FOB, cước, Form E, VAT 8%)', def: 'done' },
-    { id: '2.2', phase: '2', owner: 'Tài chính', text: '2.2 Dự phòng biến động tỷ giá & phát sinh 3%–5%', def: 'done' },
-    { id: '2.3', phase: '2', owner: 'PKD', text: '2.3 Stress-test P&L sàn TMĐT (phí sàn, Ads, hoàn hủy) & giá đối tác', def: 'done' },
-    { id: '2.4', phase: '2', owner: 'Tài chính', text: '2.4 Chốt tổng vốn ứng trước & điểm hòa vốn (Gate 2)', def: 'done' },
+  function saveKanbanTasks() {
+    try { localStorage.setItem(KB_KEY, JSON.stringify(kanbanTasks)); } catch (e) {}
+  }
 
-    { id: '3.1', phase: '3', owner: 'Sourcing', text: '3.1 Xác minh pháp nhân xưởng, giấy phép KD & chứng nhận', def: 'done' },
-    { id: '3.2', phase: '3', owner: 'QC / XNK', text: '3.2 Gửi mẫu & làm kiểm định Model (test điện 220V, Inox 316L)', def: 'done' },
-    { id: '3.3', phase: '3', owner: 'Design', text: '3.3 Chốt thiết kế OEM / Tem phụ tiếng Việt / Bao bì', def: 'doing' },
-    { id: '3.4', phase: '3', owner: 'QC', text: '3.4 Ký duyệt & niêm phong 02 bộ Mẫu Vàng (Gate 3)', def: 'doing' },
-
-    { id: '4.1', phase: '4', owner: 'Sourcing', text: '4.1 Chốt PI / Hợp đồng ngoại thương (AQL 1.5, C/O Form E)', def: 'done' },
-    { id: '4.2', phase: '4', owner: 'Pháp lý', text: '4.2 Ghi rõ điều khoản phạt trễ & Reject 100% nếu sai vật liệu', def: 'doing' },
-    { id: '4.3', phase: '4', owner: 'Tài chính', text: '4.3 Thanh toán cọc 30% qua tài khoản công ty đúng pháp nhân', def: 'doing' },
-    { id: '4.4', phase: '4', owner: 'Tài chính', text: '4.4 Lưu giữ ủy nhiệm chi quốc tế phục vụ thông quan (Gate 4)', def: 'todo' },
-
-    { id: '5.1', phase: '5', owner: 'QC', text: '5.1 Kiểm tra nguyên liệu đầu vào IQC (thép, nhựa, cell pin)', def: 'todo' },
-    { id: '5.2', phase: '5', owner: 'QC', text: '5.2 Kiểm tra trên chuyền IPQC (mối hàn, bo mạch, rơ-le)', def: 'todo' },
-    { id: '5.3', phase: '5', owner: 'QC', text: '5.3 Kiểm định xuất xưởng PSI theo AQL & đối chiếu Mẫu Vàng', def: 'todo' },
-    { id: '5.4', phase: '5', owner: 'QC / TC', text: '5.4 Ký Release Shipment & tất toán 70% sau khi đạt QC (Gate 5)', def: 'todo' },
-
-    { id: '6.1', phase: '6', owner: 'XNK', text: '6.1 Kiểm tra bộ chứng từ: Contract, Invoice, PL, B/L, Form E', def: 'todo' },
-    { id: '6.2', phase: '6', owner: 'XNK', text: '6.2 Khai báo hải quan & nộp thuế GTGT nhập khẩu 8%', def: 'todo' },
-    { id: '6.3', phase: '6', owner: 'XNK', text: '6.3 Kiểm tra chuyên ngành / Dùng lại kết quả kiểm định theo Model', def: 'todo' },
-    { id: '6.4', phase: '6', owner: 'Logistics', text: '6.4 Điều phối xe tải nhận hàng từ cảng về kho tổng 3AE (Gate 6)', def: 'todo' },
-
-    { id: '7.1', phase: '7', owner: 'Kho vận', text: '7.1 Kiểm đếm số thùng, khui test ngẫu nhiên 1–2% & lên tồn kho', def: 'todo' },
-    { id: '7.2', phase: '7', owner: 'Kho vận', text: '7.2 Dán Tem nhãn phụ tiếng Việt chuẩn NĐ 43/2017/NĐ-CP', def: 'todo' },
-    { id: '7.3', phase: '7', owner: 'CSKH', text: '7.3 Dán Tem bảo hành điện tử QR Code (1 đổi 1 trong 30 ngày)', def: 'todo' },
-    { id: '7.4', phase: '7', owner: 'Kho vận', text: '7.4 Chuẩn bị hộp đóng gói sàn & trích 1–2% Buffer Stock (Gate 7)', def: 'todo' },
-
-    { id: '8.1', phase: '8', owner: 'MKT', text: '8.1 Hoàn thiện bộ ảnh, video unbox & đăng SKU lên Shopee/TikTok', def: 'todo' },
-    { id: '8.2', phase: '8', owner: 'MKT', text: '8.2 Gửi mẫu KOL/KOC & chạy Pha 1 Seeding (20–50 đơn lấy 5 sao)', def: 'todo' },
-    { id: '8.3', phase: '8', owner: 'Sales', text: '8.3 Scale Pha 2: Giá bán lẻ chuẩn + Ads + chào sỉ đối tác B2B', def: 'todo' },
-    { id: '8.4', phase: '8', owner: 'Tài chính', text: '8.4 Đối chiếu giá vốn thực tế & hiệu quả sau 14–30 ngày (Post-Review)', def: 'todo' }
-  ];
-
-  let kbPhaseFilter = 'all';
-  let kbState = {};
-  try { kbState = JSON.parse(localStorage.getItem(KB_KEY) || '{}'); } catch (e) {}
-
-  function getTaskStatus(t) { return kbState[t.id] || t.def; }
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
 
   function renderKanbanBoard() {
     const lists = {
@@ -2759,10 +2743,10 @@
     const counts = { todo: 0, doing: 0, done: 0 };
     let totalDone = 0;
 
-    KANBAN_TASKS.forEach(t => {
-      const st = getTaskStatus(t);
+    kanbanTasks.forEach(t => {
+      const st = t.status || 'todo';
       if (st === 'done') totalDone++;
-      if (kbPhaseFilter !== 'all' && t.phase !== kbPhaseFilter) return;
+      if (kbTagFilter !== 'all' && t.tag !== kbTagFilter) return;
       counts[st]++;
 
       const card = document.createElement('div');
@@ -2771,11 +2755,12 @@
       card.dataset.id = t.id;
       card.innerHTML = `
         <div class="kanban-card-top">
-          <span class="kanban-tag">GĐ ${t.phase}</span>
-          <span class="kanban-owner">${t.owner}</span>
+          <span class="kanban-tag">${escapeHtml(t.tag || 'Chung')}</span>
+          <span class="kanban-owner">${escapeHtml(t.owner || '')}</span>
         </div>
-        <div class="kanban-text">${t.text}</div>
+        <div class="kanban-text">${escapeHtml(t.text)}</div>
         <div class="kanban-actions">
+          <button class="kb-move" type="button" onclick="deleteKanbanTask('${t.id}')" style="margin-right:auto;color:#dc2626;" title="Xóa thẻ">✕ Xóa</button>
           ${st !== 'todo' ? `<button class="kb-move" type="button" onclick="moveKanbanTask('${t.id}','${st === 'done' ? 'doing' : 'todo'}')">← Lùi</button>` : ''}
           ${st !== 'done' ? `<button class="kb-move" type="button" onclick="moveKanbanTask('${t.id}','${st === 'todo' ? 'doing' : 'done'}')">Tiếp →</button>` : ''}
         </div>
@@ -2788,31 +2773,63 @@
       lists[st].appendChild(card);
     });
 
+    Object.keys(lists).forEach(st => {
+      if (counts[st] === 0) {
+        lists[st].innerHTML = '<div style="text-align:center;padding:24px 10px;font-size:12px;color:var(--text-muted);border:1px dashed var(--border-default);border-radius:10px;">Chưa có công việc</div>';
+      }
+    });
+
     document.getElementById('kb-count-todo').textContent = counts.todo;
     document.getElementById('kb-count-doing').textContent = counts.doing;
     document.getElementById('kb-count-done').textContent = counts.done;
 
-    const pct = Math.round((totalDone / KANBAN_TASKS.length) * 100);
-    document.getElementById('cl-total-pill').textContent = `${totalDone} / ${KANBAN_TASKS.length} hoàn thành (${pct}%)`;
+    const total = kanbanTasks.length;
+    const pct = total ? Math.round((totalDone / total) * 100) : 0;
+    document.getElementById('cl-total-pill').textContent = `${totalDone} / ${total} hoàn thành (${pct}%)`;
     document.getElementById('cl-total-bar').style.width = pct + '%';
+    const navBadge = document.getElementById('nav-kanban-badge');
+    if (navBadge) navBadge.textContent = total;
   }
 
-  function moveKanbanTask(id, newStatus) {
-    kbState[id] = newStatus;
-    try { localStorage.setItem(KB_KEY, JSON.stringify(kbState)); } catch (e) {}
+  function addKanbanTask(e) {
+    e.preventDefault();
+    const input = document.getElementById('kb-input-text');
+    const text = (input.value || '').trim();
+    if (!text) return;
+    const tag = document.getElementById('kb-input-tag').value;
+    const owner = (document.getElementById('kb-input-owner').value || '').trim() || 'PKD';
+    const status = document.getElementById('kb-input-status').value;
+    kanbanTasks.unshift({ id: 'kb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), text, tag, owner, status });
+    input.value = '';
+    saveKanbanTasks();
     renderKanbanBoard();
   }
 
-  function filterKanbanPhase(phase, btn) {
-    kbPhaseFilter = phase;
+  function moveKanbanTask(id, newStatus) {
+    const t = kanbanTasks.find(x => x.id === id);
+    if (!t) return;
+    t.status = newStatus;
+    saveKanbanTasks();
+    renderKanbanBoard();
+  }
+
+  function deleteKanbanTask(id) {
+    kanbanTasks = kanbanTasks.filter(x => x.id !== id);
+    saveKanbanTasks();
+    renderKanbanBoard();
+  }
+
+  function filterKanbanTag(tag, btn) {
+    kbTagFilter = tag;
     document.querySelectorAll('#kanban-phase-pills .pill').forEach(p => p.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderKanbanBoard();
   }
 
-  function resetKanbanBoard() {
-    kbState = {};
-    try { localStorage.removeItem(KB_KEY); } catch (e) {}
+  function clearKanbanBoard() {
+    if (kanbanTasks.length && !confirm('Xóa toàn bộ công việc trong Kanban?')) return;
+    kanbanTasks = [];
+    saveKanbanTasks();
     renderKanbanBoard();
   }
 
