@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Báo Cáo Thị Trường Gia Dụng Đa Kênh — 3AE Research Hub</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1280px;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    padding: 28px;
+    line-height: 1.45;
+  }
+  .sheet {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .badge-3ae {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+  }
+  h1 { font-size: 24px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+  .sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+  .meta-box { text-align: right; font-size: 12px; color: #475569; }
+  .meta-pill {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .kpi-lbl { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 26px; font-weight: 800; color: #0f172a; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi-note { font-size: 12px; color: #334155; }
+
+  .section-h {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2563eb; display: inline-block; }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .ch-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #ffffff;
+  }
+  .ch-card.tiktok { border-top: 4px solid #0f172a; }
+  .ch-card.fb { border-top: 4px solid #2563eb; }
+  .ch-card.ads { border-top: 4px solid #dc2626; }
+  .ch-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+  .ch-stat { font-size: 12px; color: #475569; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; }
+  .ch-stat strong { color: #0f172a; }
+  .ch-list { padding-left: 16px; font-size: 12px; color: #334155; }
+  .ch-list li { margin-bottom: 4px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    font-variant-numeric: tabular-nums;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .t-org { background: #ecfdf5; color: #047857; }
+  .t-ads { background: #fef2f2; color: #b91c1c; }
+  .t-mix { background: #eff6ff; color: #1d4ed8; }
+
+  .win-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #f8fafc;
+  }
+  .win-item {
+    padding: 7px 0;
+    border-bottom: 1px dashed #cbd5e1;
+    font-size: 12px;
+  }
+  .win-item:last-child { border-bottom: none; }
+  .win-item strong { color: #0f172a; }
+
+  .footer-bar {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+  .footer-bar strong { color: #93c5fd; }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="header">
+      <div class="brand">
+        <div class="badge-3ae">3AE</div>
+        <div>
+          <h1>BÁO CÁO ĐÁNH GIÁ THỊ TRƯỜNG GIA DỤNG ĐA KÊNH</h1>
+          <p class="sub">Phân tích từ 405 mẫu thực chiến: TikTok Organic • Facebook Organic (24 Fanpage &amp; KOLs) • Meta Ad Library</p>
+        </div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-pill">Ngày báo cáo: 06/12/2026</div>
+        <div>Dashboard: duykoolhp1996.github.io/gia-dung-thong-minh-3ae/web/</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-lbl">Tổng dữ liệu phân tích</div>
+        <div class="kpi-val">405</div>
+        <div class="kpi-note">265 FB Organic • 128 Ads • 12 TikTok</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Kênh Viral mạnh nhất</div>
+        <div class="kpi-val">TikTok</div>
+        <div class="kpi-note">TB 23,310đ • Share/Like đạt 9.78%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Kênh Chốt đơn (Comment)</div>
+        <div class="kpi-val">Meta Ads</div>
+        <div class="kpi-note">Cmt/Like 17.6% • 44 Winning Ads</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Độ bền Ads lâu nhất</div>
+        <div class="kpi-val">487 ngày</div>
+        <div class="kpi-note">UNIE (487d) • Olivo (483d) • Kalite (371d)</div>
+      </div>
+    </div>
+
+    <div class="section-h"><span class="dot"></span> 1. Đánh giá 3 thị trường kênh (TikTok vs Facebook Organic vs Meta Paid Ads)</div>
+    <div class="grid-3">
+      <div class="ch-card tiktok">
+        <div class="ch-title">1. Thị trường TikTok Organic</div>
+        <div class="ch-stat">TB: <strong>23,310 điểm</strong> | Top: <strong>134,702đ</strong> (`samhome_`)</div>
+        <ul class="ch-list">
+          <li><strong>Hành vi:</strong> Tỷ lệ Share/Like cao nhất (<strong>9.78%</strong>), khách thích lưu/gửi cho người thân.</li>
+          <li><strong>Thắng lớn:</strong> Listicle 5–6 món đồ tiện ích, video giải ngố so sánh (Nồi chiên vs Lò nướng), POV chống "mua về vứt xó".</li>
+          <li><strong>Cảnh báo:</strong> Video sặc mùi quảng cáo sẽ bị lướt trong 2 giây đầu.</li>
+        </ul>
+      </div>
+      <div class="ch-card fb">
+        <div class="ch-title">2. Thị trường Facebook Organic</div>
+        <div class="ch-stat">TB: <strong>687.9 điểm</strong> | Cmt/Like: <strong>17.87%</strong></div>
+        <ul class="ch-list">
+          <li><strong>Nghịch lý 11/39:</strong> Minigame + Storytelling chỉ chiếm <strong>11.2%</strong> số bài nhưng tạo ra <strong>39.4%</strong> tổng tương tác Organic.</li>
+          <li><strong>Thắng lớn:</strong> KOL Review so sánh 3–4 mã (HannahOlala 3,500 cmt), Reels POV (Châu muối 15.1K react), Minigame thêm giỏ Shopee.</li>
+          <li><strong>Điểm yếu:</strong> 47% bài Fanpage chỉ đăng thông số khô khan nên tương tác rất thấp.</li>
+        </ul>
+      </div>
+      <div class="ch-card ads">
+        <div class="ch-title">3. Thị trường Meta Winning Ads</div>
+        <div class="ch-stat"><strong>44 Winning Ads</strong> | Chạy bền tới <strong>487 ngày</strong></div>
+        <ul class="ch-list">
+          <li><strong>Phễu &lt;500K (Nổ đơn):</strong> Bếp Tatami (4,514 cmt), Đèn Đào (3K cmt), Máy gọt hành tỏi (1.3K cmt) — giá rẻ + freeship + kiểm hàng.</li>
+          <li><strong>Evergreen 500K–15M:</strong> Đánh nỗi sợ bong chống dính (Olivo 483d), bảo hành trọn đời (Kalite 371d), giảm 5.3tr (Nagakawa).</li>
+          <li><strong>Chìa khóa:</strong> Offer Stack 4 lớp + 1 đổi 1 giảm rủi ro về 0.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="section-h"><span class="dot"></span> 2. Xếp hạng thị trường theo Nhóm sản phẩm (Product Catalog)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Ngành hàng / Nhóm sản phẩm</th>
+              <th>Số mẫu</th>
+              <th>Tổng Score</th>
+              <th>Cmt</th>
+              <th>Kênh tối ưu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Gia dụng tiện ích (&lt;500K)</strong></td><td>11</td><td>264,607</td><td>6,526</td><td><span class="tag t-mix">TikTok + Ads</span></td></tr>
+            <tr><td><strong>Nồi, Chảo &amp; Bếp (Từ/Hồng ngoại)</strong></td><td>24</td><td>61,475</td><td>4,658</td><td><span class="tag t-ads">Ads + Organic</span></td></tr>
+            <tr><td><strong>Nồi chiên không dầu / Hấp</strong></td><td>53</td><td>47,143</td><td>1,637</td><td><span class="tag t-mix">Cả 2 kênh</span></td></tr>
+            <tr><td><strong>Robot hút bụi &amp; Lau sàn</strong></td><td>11</td><td>40,026</td><td>4,048</td><td><span class="tag t-org">KOL Review + Ads</span></td></tr>
+            <tr><td><strong>Máy xay, Ép &amp; Sữa hạt</strong></td><td>13</td><td>33,714</td><td>1,301</td><td><span class="tag t-org">Organic / POV</span></td></tr>
+            <tr><td><strong>Bếp từ / Hút mùi / Bếp âm</strong></td><td>25</td><td>13,916</td><td>716</td><td><span class="tag t-ads">Ads Inbox</span></td></tr>
+            <tr><td><strong>Bộ nồi chảo Inox / Dụng cụ bếp</strong></td><td>27</td><td>6,899</td><td>873</td><td><span class="tag t-ads">Evergreen Ads</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="win-box">
+        <div class="section-h"><span class="dot"></span> 3. Công thức Winning Thực Chiến Cần Nhân Bản</div>
+        <div class="win-item"><strong>1. TikTok Listicle &amp; Anti-Regret:</strong> Quay góc nhìn thứ nhất, chứng minh <em>"mua về ngày nào cũng xài, máy tự rửa"</em> — kéo Share 8–10%.</div>
+        <div class="win-item"><strong>2. Ads Phễu Giải Phóng Sức Lao Động:</strong> Bỏ 3s đầu quay cảnh cực nhọc (bóc tỏi, cọ xoong) → giải quyết tức thì + Giá &lt;300K + Freeship.</div>
+        <div class="win-item"><strong>3. Ads Chủ Lực "Sức Khỏe &amp; Độ Bền":</strong> Đánh mạnh Inox 304 không chống dính, bảo hành 24–36 tháng, lỗi 1 đổi 1 (UNIE, Olivo, Kalite).</div>
+        <div class="win-item"><strong>4. FB Minigame + Giỏ Hàng Sàn:</strong> Chơi minigame bắt buộc <em>Thêm giỏ hàng Shopee + chụp ảnh</em> để vừa kéo reach FB vừa đẩy traffic sàn.</div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <div><strong>KHUYẾN NGHỊ HÀNH ĐỘNG CHO 3AE:</strong> Tách rõ tuyến bài — TikTok làm POV &amp; Listicle; FB Organic giữ 15% Minigame + 25% Storytelling; Meta Ads dồn ngân sách vào Đồ tiện ích &lt;500K &amp; Nồi/Chảo/Nồi chiên Inox 304.</div>
+      <div>3AE Research Hub • 100% Rust</div>
+    </div>
+  </div>
+</body>
+</html>
