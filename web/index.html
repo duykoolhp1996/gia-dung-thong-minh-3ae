@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3AE Research Hub — Dashboard Nghiên Cứu Content Gia Dụng</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">3AE</div>
+        <div>
+          <h1 class="brand-title">3AE Research Hub</h1>
+          <p class="brand-sub" id="dataset-subtitle">Đang tải dữ liệu thị trường gia dụng...</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="engine-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="engine-label">Đang kiểm tra Rust Engine...</span>
+        </span>
+        <span class="status-pill" id="zalo-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="zalo-label">Zalo Bot: Đang kiểm tra...</span>
+        </span>
+        <a class="btn btn-sm" href="/Bao_Cao_Visual_227_Bai.html" target="_blank" rel="noopener">
+          Báo cáo cũ
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Điều hướng chính">
+      <button class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview">
+        Tổng quan &amp; Nội dung
+      </button>
+      <button class="tab-btn" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1">
+        Trợ lý AI Research
+      </button>
+      <button class="tab-btn" role="tab" id="tab-zalo" aria-selected="false" aria-controls="panel-zalo" tabindex="-1">
+        Zalo Bot &amp; Phát tin
+      </button>
+      <button class="tab-btn" role="tab" id="tab-analytics" aria-selected="false" aria-controls="panel-analytics" tabindex="-1">
+        Phân tích Organic vs Ads
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-wrap">
+    <!-- TAB 1: OVERVIEW & CONTENT EXPLORER -->
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <h2 class="sr-only">Chỉ số tổng quan</h2>
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card"><div class="skeleton" style="height:64px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:64px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:64px"></div></div>
+        <div class="kpi-card"><div class="skeleton" style="height:64px"></div></div>
+      </div>
+
+      <section class="panel" aria-labelledby="filter-heading">
+        <h2 id="filter-heading" class="section-title">Bộ lọc &amp; Khám phá nội dung</h2>
+        <div class="toolbar-grid">
+          <div class="field">
+            <label for="f-search">Tìm kiếm (Hook, Caption, Page, Sản phẩm)</label>
+            <input id="f-search" class="input" type="search" placeholder="Ví dụ: nồi chiên, robot, bảo hành, giảm giá...">
+          </div>
+          <div class="field">
+            <label for="f-page">Fanpage</label>
+            <select id="f-page" class="select"><option value="">Tất cả Page</option></select>
+          </div>
+          <div class="field">
+            <label for="f-prod">Danh mục sản phẩm</label>
+            <select id="f-prod" class="select"><option value="">Tất cả sản phẩm</option></select>
+          </div>
+          <div class="field">
+            <label for="f-tier">Hạng (Tier)</label>
+            <select id="f-tier" class="select">
+              <option value="">Tất cả Tier</option>
+              <option value="S">Tier S (Viral / Đột phá)</option>
+              <option value="A">Tier A (Hiệu quả cao)</option>
+              <option value="B">Tier B (Ổn định)</option>
+              <option value="C">Tier C (Thấp)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-ads">Trạng thái Ads</label>
+            <select id="f-ads" class="select">
+              <option value="">Tất cả</option>
+              <option value="winning">Winning Ads (≥14 ngày / ≥50 cmt)</option>
+              <option value="ads">Đang chạy Ads</option>
+              <option value="organic">Organic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-sort">Sắp xếp theo</label>
+            <select id="f-sort" class="select">
+              <option value="score_desc">Weighted Score (Cao → Thấp)</option>
+              <option value="ad_days_desc">Số ngày chạy Ads (Lâu nhất)</option>
+              <option value="reactions_desc">Reactions (Cao → Thấp)</option>
+              <option value="comments_desc">Comments (Cao → Thấp)</option>
+              <option value="shares_desc">Shares (Cao → Thấp)</option>
+              <option value="stt_asc">STT (Cũ → Mới)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-footer">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <span id="result-count" class="brand-sub" role="status" aria-live="polite">Đang tải...</span>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-winning-ads">Săn Winning Ads</button>
+            <button type="button" class="btn btn-sm" id="btn-reset-filters">Xóa bộ lọc</button>
+          </div>
+          <div class="view-switch" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" id="view-table-btn" aria-pressed="true">Bảng dữ liệu</button>
+            <button type="button" id="view-grid-btn" aria-pressed="false">Lưới Visual</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="posts-container" aria-live="polite"></div>
+
+      <nav class="pagination" id="pagination" aria-label="Phân trang bài viết"></nav>
+    </section>
+
+    <!-- TAB 2: AI RESEARCH ASSISTANT -->
+    <section id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+      <div class="split-grid">
+        <div class="panel">
+          <h2 class="section-title">Trợ lý AI Research (Omni API + 314 bài viết)</h2>
+          <div class="prompt-chips" aria-label="Câu hỏi gợi ý">
+            <button type="button" class="btn btn-sm chip-prompt">Top 5 bài viết điểm cao nhất và điểm chung của Hook?</button>
+            <button type="button" class="btn btn-sm chip-prompt">Các Page nào đang chạy Ads mạnh nhất?</button>
+            <button type="button" class="btn btn-sm chip-prompt">Gợi ý 3 kịch bản Reels 9:16 cho nồi chiên/máy ép từ dữ liệu?</button>
+          </div>
+          <div id="ai-chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Lịch sử hỏi đáp AI">
+            <div class="chat-msg is-ai">Xin chào! Tôi là trợ lý AI của 3AE Research Hub, sử dụng dữ liệu thực tế từ 314 bài viết và API LLM bạn đã cấu hình. Hãy đặt câu hỏi về xu hướng content, hook hiệu quả, hoặc đối thủ!</div>
+          </div>
+          <form id="ai-chat-form" class="chat-form">
+            <label for="ai-input" class="sr-only">Nhập câu hỏi nghiên cứu</label>
+            <input id="ai-input" class="input" type="text" placeholder="Hỏi AI về xu hướng content, hook, hoặc đề xuất bài viết..." required>
+            <button type="submit" class="btn btn-primary" id="ai-submit-btn">Gửi câu hỏi</button>
+          </form>
+        </div>
+
+        <aside class="panel">
+          <h2 class="section-title">Bảng xếp hạng Fanpage (Top 10)</h2>
+          <p class="brand-sub" style="margin-bottom:12px">Xếp theo tổng Weighted Score trong dữ liệu hiện tại.</p>
+          <div id="page-leaderboard"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: ZALO BOT CONTROL -->
+    <section id="panel-zalo" role="tabpanel" aria-labelledby="tab-zalo" hidden>
+      <div class="split-grid">
+        <div class="panel">
+          <h2 class="section-title">Gửi báo cáo / tin nhắn qua Zalo Bot</h2>
+          <form id="zalo-send-form">
+            <div class="field" style="margin-bottom:12px">
+              <label for="zalo-target">Chọn nhóm / người nhận</label>
+              <select id="zalo-target" class="select"></select>
+            </div>
+            <div class="field" style="margin-bottom:12px">
+              <label for="zalo-message">Nội dung tin nhắn</label>
+              <textarea id="zalo-message" class="textarea" placeholder="Nhập nội dung gửi vào Zalo Bot..." required></textarea>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary" id="zalo-send-btn">Gửi tin nhắn Zalo</button>
+              <button type="button" class="btn" id="zalo-fill-top">Điền nhanh Top 3 bài hiệu quả nhất</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="panel">
+          <h2 class="section-title">Trạng thái kết nối Bot</h2>
+          <div id="zalo-details" class="brand-sub">Đang tải thông tin Bot...</div>
+        </aside>
+      </div>
+    </section>
+    <!-- TAB 4: ORGANIC VS ADS ANALYTICS -->
+    <section id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" hidden>
+      <div id="analytics-container"></div>
+    </section>
+  </main>
+
+  <dialog id="post-modal" class="modal" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title" class="section-title" style="margin:0">Chi tiết bài viết</h2>
+      <button type="button" class="btn btn-sm" id="modal-close" aria-label="Đóng hộp thoại">Đóng (Esc)</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

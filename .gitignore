@@ -117,3 +117,19 @@ Wiki_*
 !automation/chay_zalo_gateway.bat
 !automation/server.ps1
 
+# 3AE Research Hub (Rust + Web Dashboard for GitHub Pages)
+*.exe
+.wrangler/
+rust_research_app/target/
+!web/
+!web/**
+!web/index.html
+!web/data/*.json
+!rust_research_app/
+!rust_research_app/Cargo.toml
+!rust_research_app/Cargo.lock
+!rust_research_app/src/
+!rust_research_app/src/**
+!media_cache/
+!media_cache/**
+
